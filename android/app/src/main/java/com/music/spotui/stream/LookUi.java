@@ -353,14 +353,10 @@ public final class LookUi {
         return -1;
     }
 
-    /** The tabs in the order the bar's style asks for: a split bar puts Search last. */
+    /** The tabs of the bar in the order given; a split bar shows the last one apart from the others. */
     public static List<Routes> tabs(List<? extends Routes> list) {
         Restyle.read();
         List<Routes> tabs = new ArrayList<>(list);
-        if (isSplit() && tabs.size() > 1) {
-            int search = indexOf(tabs, "search");
-            if (search >= 0) tabs.add(tabs.remove(search));
-        }
         lastTab = tabs.isEmpty() ? null : tabs.get(tabs.size() - 1);
         return tabs;
     }

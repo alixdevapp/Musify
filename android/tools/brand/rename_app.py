@@ -13,10 +13,12 @@ import os, re, subprocess
 KEEP = re.compile(r"""(?x)
     (?:/\*|<!--)(?:(?!\*/|-->).)*?open\ music\ player\ framework(?:(?!\*/|-->).)*?(?:\*/|-->)   # header
   | (?:^\#[^\n]*\n)*^\#[^\n]*open\ music\ player\ framework[^\n]*\n(?:^\#[^\n]*\n)*             # header
+  | (?:^//[^\n]*\n)*^//[^\n]*open\ music\ player\ framework[^\n]*\n(?:^//[^\n]*\n)*             # header
+  | ^[^\n]*Copyright\ \(C\)[^\n]*
   | https?://[^\s"'<>)]+
   | ^\ \ "Based\ on\ Spotishit[^\n]*
   | (?:Based\ on|modified\ version\ of|Basé\ sur)\ Spotishit
-  | com\.music\.spotishit\.(?:action|plugin)\.[\w.]+
+  | com\.music\.spotishit\.(?:action|plugin|permission)\.[\w.]+
   | spotishit\.(?:auth|host|plugin)\.\w+
   | spotishit-plugin-api | \w*SpotishitPluginService | \bISpotishitPlugin | \bSpotishitDangerousHost\b
   | \bspotishitTrackId | getSpotishitTrackId
@@ -26,9 +28,10 @@ KEEP = re.compile(r"""(?x)
   | Spotishit-Extension(?:Host|Store) | "spotishit-"\ \+\ BuildConfig
 """, re.S | re.M)
 WORDS = [("com.music.spotishit", "app.musify.player"), ("Spotishit", "Musify"), ("spotishit", "musify"), ("SPOTISHIT", "MUSIFY")]
-SKIP = ("libs/", "tools/brand/", "tools/ffmpeg/")
+SKIP = ("LICENSE", "NOTICE.md", "README.md", "licenses/", "docs/legal/", "server/", "android/app/src/main/cpp/",
+        "android/libs/", "android/tools/brand/", "android/tools/ffmpeg/")
 TEXT = (".kt", ".kts", ".java", ".xml", ".json", ".js", ".html", ".css", ".txt", ".pro", ".properties", ".py", ".md",
-        ".toml", ".cmd", "-release", "-NOTICE")
+        ".toml", ".yml", ".mjs", ".rs", ".proto", ".h", ".cc", ".cmd", "-release", "-NOTICE")
 
 
 def new_name(text):
@@ -46,7 +49,8 @@ def rename(text):
 
 
 def main():
-    files = subprocess.run(["git", "ls-files", ".", "../modules"], capture_output=True, text=True, check=True).stdout.split("\n")
+    os.chdir(subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, check=True).stdout.strip())
+    files = subprocess.run(["git", "ls-files"], capture_output=True, text=True, check=True).stdout.split("\n")
     for path in filter(None, files):
         if path.startswith(SKIP) or not os.path.isfile(path):
             continue

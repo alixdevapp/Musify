@@ -53,7 +53,7 @@ Rules for reading, on both sides:
 - A field that is missing has its default value: 0, `false`, empty. Fields with a default value are not written.
 - `int32` and `int64` may be negative and then take 10 bytes. `state_hash` is unsigned.
 - Damaged bytes must not end the app or the server. The server answers `invalid_message` or `invalid_payload` and goes on.
-- A field number is never given to another field. Additions by Spotishit have numbers from 100 on.
+- A field number is never given to another field. Additions to the original have numbers from 100 on.
 
 ## 3. Hello and features
 
@@ -63,8 +63,8 @@ The first message of every connection is `client_capabilities`; the server answe
 | --- | --- |
 | `supports_protobuf` | Always `true` |
 | `supports_compression` | `true` |
-| `client_version` | App and version, for example `spotishit 2.4.0`. The server does not store or evaluate it. |
-| `protocol` | `1`. If a change ever breaks old apps, the server asks for a higher number and answers `client_too_old`: the app then shows "Update Spotishit to join". |
+| `client_version` | App and version, for example `musify 2.4.0`. The server does not store or evaluate it. |
+| `protocol` | `1`. If a change ever breaks old apps, the server asks for a higher number and answers `client_too_old`: the app then shows "Update Musify to join". |
 | `guest_only` | `true` on a television: this device is never made host. `server_capabilities.can_host` confirms it. |
 | `features` | What the app understands, see below. The answer lists those that both have. |
 
@@ -355,7 +355,7 @@ An address is a whole IPv4 address, or the first 64 bits of an IPv6 address (48 
 | Code | Meaning | What the app does |
 | --- | --- | --- |
 | **Connection** | | |
-| `client_too_old` | `protocol` is too low, or no `client_capabilities` came first. The connection closes. | "Update Spotishit to join" |
+| `client_too_old` | `protocol` is too low, or no `client_capabilities` came first. The connection closes. | "Update Musify to join" |
 | `blocked_client` | This kind of client is refused. The connection closes. | "Listen together isn't available right now" |
 | `rate_limited` | Too much in too little time | Waits `retry_after_ms`, then sends the current state again |
 | `invalid_message`, `message_too_large`, `unknown_message_type`, `invalid_payload` | The message could not be read | A mistake in the app: note it, go on |

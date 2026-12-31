@@ -34,6 +34,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.SavedStateHandle;
 import androidx.navigation.NavController;
+import com.music.spotui.BuildConfig;
 import com.music.spotui.accounts.SpotifyAccountsActivity;
 import com.music.spotui.diag.DiagnosticLog;
 import com.music.spotui.modes.AppModes;
@@ -45,6 +46,7 @@ import com.music.spotui.ui.components.Haptics;
 import com.music.spotui.ui.navigation.Routes;
 import com.music.spotui.ui.plugins.PluginsActivity;
 import com.music.spotui.ui.window.PageScrollView;
+import com.music.spotui.update.UpdateNotice;
 import com.music.spotui.vibes.Customize;
 import com.music.spotui.vibes.Vibes;
 import java.io.BufferedReader;
@@ -132,6 +134,9 @@ public final class SettingsHome {
             return content;
         }
     };
+
+    /** Where the source code of this app is, which its licence asks to offer. */
+    private static final String SOURCE = "https://github.com/alixdevapp/Musify";
 
     private final SettingsWindow window;
     private final SettingsResults results;
@@ -714,25 +719,50 @@ public final class SettingsHome {
 
     private void about() {
         page("About");
-        String version = versionName();
-        if (!version.isEmpty()) SettingsKit.row(content, null, "Version", version, false, () -> {});
-        linkRow("GitHub", "Based on Spotishit", "https://github.com/obeliskbots/spotishit");
-        SettingsKit.group(content);
-        SettingsKit.row(content, null, "Share log", "", () -> DiagnosticLog.share(context));
-        SettingsKit.footer(content, "Based on Spotishit by O.B.L.");
-    }
-
-    private void linkRow(String title, String value, String address) {
-        SettingsKit.row(content, null, title, value, () -> openLink(address));
-    }
-
-    /** Opens [address] in the browser. A device without one shows a notice. */
-    private void openLink(String address) {
-        try {
-            context.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(address)));
-        } catch (ActivityNotFoundException error) {
-            SettingsRows.toast(context, "No browser found");
+        // The log helps to find the cause of a fault but is of no use otherwise, so only a long press shares it.
+        tappedRow(SettingsKit.row(content, null, "Version", versionName(), false, () -> {})).setOnLongClickListener(row -> {
+            DiagnosticLog.share(context);
+            return true;
+        });
+        if (!BuildConfig.IS_TV) {
+            TextView[] state = new TextView[1];
+            state[0] = SettingsKit.row(content, null, "Check for updates", "", () -> {
+                Lang.setText(state[0], "Checking…");
+                UpdateNotice.checkNow(context, answer -> {
+                    Lang.setText(state[0], "");
+                    if (!answer.isEmpty()) SettingsRows.toast(context, answer);
+                });
+            });
         }
+        SettingsKit.row(content, null, "Licenses", "", () -> host.open("Licenses", "About", this::buildLicenses));
+    }
+
+    /** The licence of the app, whose work it is based on, and where its source code is. */
+    private void buildLicenses() {
+        linkRow("Source code", SOURCE);
+        linkRow("License", SOURCE + "/blob/main/LICENSE");
+        linkRow("Authors", SOURCE + "/blob/main/NOTICE.md");
+        SettingsKit.footer(content, "Musify is free software under the GNU AGPL 3.0 license. You may share and change it under that license. It comes without any warranty.");
+        SettingsKit.footer(content, "Based on Spotishit by O.B.L.");
+        SettingsKit.footer(content, "Copyright (C) 2026 Spotishit contributors");
+    }
+
+    /** A row that opens [address] in the browser. A device without one shows a notice. */
+    private void linkRow(String title, String address) {
+        SettingsKit.row(content, null, title, "", () -> {
+            try {
+                context.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(address)));
+            } catch (ActivityNotFoundException error) {
+                SettingsRows.toast(context, "No browser found");
+            }
+        });
+    }
+
+    /** The row that takes the taps for [value], which is shown on it. */
+    private static View tappedRow(View value) {
+        View row = value;
+        while (!row.isClickable() && row.getParent() instanceof View) row = (View) row.getParent();
+        return row;
     }
 
     // ---- Search ----

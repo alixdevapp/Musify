@@ -59,7 +59,6 @@ object ExtensionOverlays {
         val backgroundArgb: Int? = null,
         val surfaceArgb: Int? = null,
         val hiddenParts: Set<String> = emptySet(),
-        val navOrder: List<String> = emptyList(),
         val textScale: Float = 1.0f,
         val homeCards: List<HomeCardEntry> = emptyList(),
         val blocksEnabled: Boolean = false,
@@ -99,7 +98,6 @@ object ExtensionOverlays {
         var bgArgb: Int? = null
         var surfaceArgb: Int? = null
         val hidden = LinkedHashSet<String>()
-        var navOrder: List<String> = emptyList()
         var textScale = 1.0f
         var scaleSet = false
         val homeCards = mutableListOf<HomeCardEntry>()
@@ -131,9 +129,7 @@ object ExtensionOverlays {
                     }
                 }
                 hidden.addAll(ui.hide)
-                if (navOrder.isEmpty() && ui.navOrder.size == 3) {
-                    navOrder = ui.navOrder
-                }
+                // The order of the tabs that a look asks for ([BundleUiStyle.navOrder]) is not followed: it is the listener's.
                 if (!scaleSet && ui.textScale != null) {
                     textScale = ui.textScale!!.coerceIn(
                         BundleUiStyle.MIN_TEXT_SCALE,
@@ -167,7 +163,6 @@ object ExtensionOverlays {
             backgroundArgb = bgArgb,
             surfaceArgb = surfaceArgb,
             hiddenParts = hidden.toSet(),
-            navOrder = navOrder,
             textScale = textScale,
             homeCards = homeCards,
             blocksEnabled = blocksId != null,
@@ -179,9 +174,6 @@ object ExtensionOverlays {
 
     @JvmStatic
     fun isHidden(partKey: String): Boolean = partKey in _state.value.hiddenParts
-
-    @JvmStatic
-    fun navTabOrder(): List<String> = _state.value.navOrder
 
     @JvmStatic
     fun textScale(): Float = _state.value.textScale

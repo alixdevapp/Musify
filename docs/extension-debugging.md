@@ -1,6 +1,6 @@
 # Debugging extensions
 
-Spotishit keeps a debug journal for every extension: sandboxed `.sxt` bundles, extensions
+Musify keeps a debug journal for every extension: sandboxed `.sxt` bundles, extensions
 installed as separate apps, and built-in providers such as Orpheon scripts. Use it to find out
 why an extension was not asked, what it answered, how long it took, and what it fetched.
 
@@ -27,7 +27,7 @@ The console shows:
 - **Extension log**: the lines the extension wrote with `context.log` (`ExtensionLogger`) and
   anything it printed to standard output or standard error. Sandboxed extensions run in isolated
   processes, so these lines are not in the app's own log; the slot keeps them in
-  `spotishit-diag/log.txt` in the extension's storage (256 KiB, then started again).
+  `musify-diag/log.txt` in the extension's storage (256 KiB, then started again).
 - **Process**: slot loads, load failures, lost connections, the system's exit record for the
   isolated process (crash, native crash, low memory, ...) and uncaught exception traces.
 
@@ -48,17 +48,17 @@ The journal holds the newest 400 events per extension and lasts until the app pr
 
 ```sh
 # Live journal for all extensions
-adb logcat -s SpotishitExt
+adb logcat -s MusifyExt
 
 # A sandboxed extension's own log lines, as written in its isolated process
 adb logcat -s Ext.<last part of the extension id>
 
 # One report file per extension, rewritten 1.5 s after a warning, error, crash or
 # process event, and at most once a minute for routine calls and requests
-adb pull /sdcard/Android/data/com.music.spotishit/files/extension-debug/
+adb pull /sdcard/Android/data/app.musify.player/files/extension-debug/
 ```
 
-Extension process exits are also written to the app log under the tag `SpotishitPlugins`.
+Extension process exits are also written to the app log under the tag `MusifyPlugins`.
 
 ## For extension authors
 

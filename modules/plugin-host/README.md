@@ -10,7 +10,7 @@ sponsored by any music streaming service.
 
 # Musify Plugin Host (`modules/plugin-host`)
 
-Android library module (`com.music.spotui.plugin.host`) implementing the host side of the Musify plugin architecture defined in `docs/plugins/ARCHITECTURE.md`.
+Android library module (`com.music.spotui.plugin.host`) implementing the host side of the Musify plugin architecture.
 
 ## Responsibilities
 

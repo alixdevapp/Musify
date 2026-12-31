@@ -29,7 +29,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-PACKAGE = "com.music.spotishit"
+PACKAGE = "app.musify.player"
 ANDROID_9, ANDROID_12, ANDROID_15 = 28, 31, 35
 
 
