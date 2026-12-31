@@ -1,0 +1,128 @@
+# Builds Musify for phones, signs it and publishes it as a release, from which installed apps update.
+#
+# Started by hand only: Actions > Publish a version > Run workflow. The number comes from
+# android/app/src/main/assets/musify-release, which has to be raised before each release.
+#
+# The signing key is the repository secret MUSIFY_KEYSTORE (the file in Base64). Only the last job gets
+# it, and that job runs no Gradle and nothing from a dependency. Pull requests cannot start this workflow.
+name: Publish a version
+
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: What is new (optional)
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read the version number
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(tr -d '[:space:]' < android/app/src/main/assets/musify-release)"
+          if ! [[ "$version" =~ ^[0-9]+(\.[0-9]+){1,3}$ ]]; then
+            echo "::error::musify-release holds no version number."; exit 1
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$version" > /dev/null 2>&1; then
+            echo "::error::Version $version is published already. Raise the number in musify-release and versionCode first."; exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up the Android SDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+          # The heaps in gradle.properties are for a larger computer than this one.
+          mkdir -p ~/.gradle
+          printf '%s\n' \
+            'org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC -Dfile.encoding=UTF-8' \
+            'kotlin.daemon.jvmargs=-Xmx6g -XX:+UseParallelGC' \
+            'org.gradle.workers.max=3' > ~/.gradle/gradle.properties
+
+      # Without the key the APK gets a throwaway signature, which the next job replaces.
+      - name: Build the APK
+        working-directory: android
+        run: ./gradlew :app:phone --console=plain
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-phone
+          path: out-share/musify-phone-arm64.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Sign and publish
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      # The certificate of the installed app. Android refuses an update with another one.
+      CERTIFICATE: b459558b42f13a774da5158b2611f9457f3dd41f34541a385eb1c229fd65ca9e
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned-phone
+          path: out-share
+
+      - name: Sign the APK
+        env:
+          MUSIFY_KEYSTORE: ${{ secrets.MUSIFY_KEYSTORE }}
+        run: |
+          if [ -z "$MUSIFY_KEYSTORE" ]; then
+            echo "::error::The secret MUSIFY_KEYSTORE is missing. Add it under Settings > Secrets and variables > Actions."; exit 1
+          fi
+          key="$RUNNER_TEMP/musify-update.keystore"
+          trap 'rm -f "$key"' EXIT
+          umask 077
+          if ! printf '%s' "$MUSIFY_KEYSTORE" | tr -d '[:space:]' | base64 --decode > "$key" 2> /dev/null; then
+            echo "::error::The secret MUSIFY_KEYSTORE is not complete. Copy the whole text again."; exit 1
+          fi
+          android/tools/release/sign.sh "$key" out-share/musify-phone-arm64.apk "$CERTIFICATE"
+
+      - name: Write update.json
+        working-directory: android
+        run: python3 tools/release/update_feed.py ../out-share/musify-phone-arm64.apk
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          gh release create "v$VERSION" out-share/musify-phone-arm64.apk out-share/update.json \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Musify $VERSION" \
+            --notes "${NOTES:-Musify $VERSION pour téléphone Android 64 bits (Android 8 ou plus).}" --latest
