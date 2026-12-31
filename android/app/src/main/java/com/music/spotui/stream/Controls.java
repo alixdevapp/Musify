@@ -34,7 +34,6 @@ import androidx.media3.session.SessionCommands;
 import androidx.media3.session.SessionError;
 import androidx.media3.session.SessionResult;
 import com.music.spotui.R;
-import com.music.spotui.extensions.ExtensionOverlays;
 import com.music.spotui.podcast.PodcastExtras;
 import com.music.spotui.ui.components.Haptics;
 import com.music.spotui.ui.navigation.Routes;
@@ -172,6 +171,8 @@ public final class Controls {
     };
     private static final List<String> USUAL_TABS = List.of(HOME, "search", "library");
     private static final String TABS_CHOSEN = "tabs";
+    /** Set when the order of the tabs was chosen in version 2.3.2 or later. */
+    private static final String OWN_ORDER = "own_order";
     private static final String START_TAB = "start";
     private static final int MOST_TABS = 5;
     private static final int FEWEST_TABS = 2;
@@ -648,13 +649,11 @@ public final class Controls {
 
     /**
      * The ids of the tabs in the bar, in their order: those the listener chose, or the usual three.
-     * An extension with a look of its own may arrange the usual three, but not what was chosen.
+     * The usual three in an order saved by a version before 2.3.2 are put back in their usual order;
+     * an order chosen from then on is kept.
      */
     static List<String> tabNames(Context c) {
-        if (!prefs(c).contains(TABS_CHOSEN)) {
-            List<String> arranged = ExtensionOverlays.navTabOrder();
-            return arranged.size() == USUAL_TABS.size() ? clean(arranged) : clean(USUAL_TABS);
-        }
+        if (!prefs(c).contains(TABS_CHOSEN)) return clean(USUAL_TABS);
         List<String> saved = new ArrayList<>();
         try {
             JSONArray tabs = new JSONArray(prefs(c).getString(TABS_CHOSEN, "[]"));
@@ -664,11 +663,13 @@ public final class Controls {
         } catch (Exception ignored) {
             // What was read so far counts.
         }
-        return clean(saved);
+        List<String> tabs = clean(saved);
+        boolean usual = tabs.size() == USUAL_TABS.size() && tabs.containsAll(USUAL_TABS);
+        return usual && !prefs(c).getBoolean(OWN_ORDER, false) ? clean(USUAL_TABS) : tabs;
     }
 
     static void setTabs(Context c, List<String> tabs) {
-        prefs(c).edit().putString(TABS_CHOSEN, new JSONArray(clean(tabs)).toString()).apply();
+        prefs(c).edit().putString(TABS_CHOSEN, new JSONArray(clean(tabs)).toString()).putBoolean(OWN_ORDER, true).apply();
         Restyle.changed();
     }
 

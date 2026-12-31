@@ -12,14 +12,11 @@
 package com.music.spotui.ui.navigation
 
 import android.app.Application
-import com.music.spotui.extensions.ExtensionOverlays
-import com.music.spotui.extensions.ExtensionOverlays.OverlaySnapshot
 import com.music.spotui.stream.Controls
 import com.music.spotui.stream.LookUi
 import com.music.spotui.stream.Looks
 import com.music.spotui.stream.Restyle
 import com.music.spotui.stream.SoundFx
-import kotlinx.coroutines.flow.MutableStateFlow
 import org.json.JSONArray
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -32,13 +29,12 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 
-/** Checks whose order the tabs of the bottom bar have: the listener's, an extension's or the usual one. */
+/** Checks the order of the tabs of the bottom bar: the listener's or the usual one. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class ChosenTabsTest {
     private val app = RuntimeEnvironment.getApplication()
     private val saved = app.getSharedPreferences("musify_controls", 0)
-    private val look = ReflectionHelpers.getField<MutableStateFlow<OverlaySnapshot>>(ExtensionOverlays, "_state")
 
     @Before
     fun oneRowOfTabs() {
@@ -51,7 +47,6 @@ class ChosenTabsTest {
     fun nothingChosen() {
         Looks.prefs(app).edit().clear().commit()
         LookUi.init(app)
-        look.value = OverlaySnapshot()
         saved.edit().clear().commit()
     }
 
@@ -66,11 +61,20 @@ class ChosenTabsTest {
         )
     }
 
-    /** The listener's order was lost to that of an extension with a look of its own, whatever Settings showed. */
+    /** An install from before 2.3.2 gets Home, Search and Library in that order; what is chosen since then stays. */
     @Test
-    fun theChosenOrderComesBeforeThatOfAnExtension() {
-        look.value = OverlaySnapshot(navOrder = listOf("library", "home", "search"))
+    fun anOrderSavedByAnEarlierVersionIsPutBackOnce() {
+        saved.edit().putString("tabs", JSONArray(listOf("library", "home", "search")).toString()).commit()
+        assertEquals(listOf("home", "search", "library"), shown())
+        choose("library", "home", "search")
         assertEquals(listOf("library", "home", "search"), shown())
+        // Another set of tabs was put together on purpose, so it is left alone.
+        saved.edit().clear().putString("tabs", JSONArray(listOf("search", "home")).toString()).commit()
+        assertEquals(listOf("search", "home"), shown())
+    }
+
+    @Test
+    fun theChosenTabsAreShownInTheirOrder() {
         choose("home", "search", "library", "liked", "history")
         assertEquals(listOf(Routes.Home, Routes.Search, Routes.Library, Routes.Liked, Routes.History).map { it.route }, shown())
         choose("home", "search", "library")

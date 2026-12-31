@@ -66,7 +66,7 @@ class UpdateWindowTest {
 
     private fun reset() {
         // The tests have no assets, where the app finds its own number.
-        mapOf<String, Any?>("current" to "2.3.1", "feed" to UpdateNotice.FEED, "offered" to "", "dismissed" to "", "told" to "", "link" to "", "sum" to "", "checkedNow" to false, "running" to false, "asked" to null)
+        mapOf<String, Any?>("current" to "2.3.2", "feed" to UpdateNotice.FEED, "offered" to "", "dismissed" to "", "told" to "", "link" to "", "sum" to "", "checkedNow" to false, "running" to false, "asked" to null)
             .forEach { (name, value) -> ReflectionHelpers.setStaticField(UpdateNotice::class.java, name, value) }
     }
 

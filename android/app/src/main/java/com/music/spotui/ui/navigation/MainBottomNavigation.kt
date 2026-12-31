@@ -108,11 +108,10 @@ private val RailWidth: Dp = 88.dp
 @Composable
 private fun rememberTabs(): List<Routes> {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val overlayState by com.music.spotui.extensions.ExtensionOverlays.state.collectAsState()
     val spotifyOn = com.music.spotui.modes.AppModes.spotifyEnabled(context)
     // Counts changes of the tabs in Settings and of the bar's style.
     val style = com.music.spotui.stream.Restyle.count()
-    return androidx.compose.runtime.remember(overlayState.navOrder, spotifyOn, style) {
+    return androidx.compose.runtime.remember(spotifyOn, style) {
         LookUi.tabs(Controls.tabs(listOf(Routes.Home, Routes.Search, Routes.Library)))
             .filter { spotifyOn || it != Routes.Liked }
     }

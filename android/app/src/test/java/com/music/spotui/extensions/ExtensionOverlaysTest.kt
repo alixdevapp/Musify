@@ -54,7 +54,6 @@ class ExtensionOverlaysTest {
     @Test
     fun defaultOverlaySnapshotLeavesHostDefaultsUntouched() {
         assertFalse(ExtensionOverlays.isHidden("home.dj"))
-        assertTrue(ExtensionOverlays.navTabOrder().isEmpty())
         assertEquals(1.0f, ExtensionOverlays.textScale(), 0.0001f)
         assertNull(ExtensionOverlays.creditLineFor("spotify:track:abc"))
     }
