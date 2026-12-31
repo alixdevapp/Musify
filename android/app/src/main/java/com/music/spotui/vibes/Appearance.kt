@@ -44,6 +44,8 @@ internal data class AppearanceSnapshot(
     val pages: PageStyle = PageStyle(),
     /** Whether Your Library is shown as a grid. */
     val grid: Boolean = false,
+    /** The colours of an extension that the listener's own replaced ([ThemeStore.pickedOver]). */
+    val pickedOver: String = "",
 ) : java.io.Serializable
 
 /** Reads, changes and restores the appearance stores for the Customize editor. */
@@ -68,6 +70,7 @@ internal object Appearance {
             fonts = AppFonts.let { it.load(context); it.choice },
             pages = PageStyles.let { it.load(context); it.current },
             grid = PageStyles.grid,
+            pickedOver = ThemeStore.pickedOver(context),
         )
     }
 
@@ -77,6 +80,7 @@ internal object Appearance {
         if (ThemeStore.current(context) != snapshot.palette || ThemeStore.currentName(context) != snapshot.paletteName) {
             ThemeStore.apply(context, snapshot.paletteName, snapshot.palette)
         }
+        if (ThemeStore.pickedOver(context) != snapshot.pickedOver) ThemeStore.pickedOver(context, snapshot.pickedOver)
         if (ThemeStore.amoled(context) != snapshot.amoled) ThemeStore.amoled(context, snapshot.amoled)
         val looks = Looks.prefs(context)
         if (looks.getString(LOOK_KEY, null) != snapshot.look) {
@@ -172,7 +176,8 @@ internal object Appearance {
 
     /** Applies the colours [palette] (in [ThemeStore] text format) under [name]. */
     fun applyPalette(context: Context, name: String, palette: String) {
-        if (ThemeStore.current(context) != palette || ThemeStore.currentName(context) != name) ThemeStore.apply(context, name, palette)
+        val shown = ThemeStore.current(context) == palette && ThemeStore.currentName(context) == name && !ThemeStore.showsExtension(context)
+        if (!shown) ThemeStore.apply(context, name, palette)
     }
 
     /** A glow colour for a hue picked on the glow strip, from 0 to 360. */

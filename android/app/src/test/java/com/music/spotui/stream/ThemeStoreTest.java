@@ -70,6 +70,32 @@ public class ThemeStoreTest {
         assertEquals(DAYLIGHT, ThemeStore.encode(shown()));
     }
 
+    /** With a look extension on, nothing that was picked under Colours could be seen. */
+    @Test
+    public void pickedColoursReplaceThoseOfAnExtension() {
+        String forest = ThemeStore.paletteNamed("Forest Glass");
+        ThemeStore.apply(context, "Forest Glass", forest);
+        ThemeStore.setExtensionOverlay(context, 0xff140c08, 0xff2a1a12, 0xffff9e3d);
+        assertEquals(0xffff9e3d, ThemeStore.map(ThemeStore.DEFAULT[6]));
+        assertTrue(ThemeStore.showsExtension(context));
+
+        ThemeStore.apply(context, "Forest Glass", forest);
+        assertEquals(forest, ThemeStore.encode(shown()));
+
+        // The next start: the palette is read first and the extension comes after it.
+        ThemeStore.clearExtensionOverlay(context);
+        ThemeStore.init(context);
+        ThemeStore.setExtensionOverlay(context, 0xff140c08, 0xff2a1a12, 0xffff9e3d);
+        assertEquals(forest, ThemeStore.encode(shown()));
+
+        // Another look shows its colours, and so does this one once it is switched on again.
+        ThemeStore.setExtensionOverlay(context, null, null, 0xff00ff00);
+        assertEquals(0xff00ff00, ThemeStore.map(ThemeStore.DEFAULT[6]));
+        ThemeStore.setExtensionOverlay(context, 0xff140c08, 0xff2a1a12, 0xffff9e3d);
+        ThemeStore.pickedOver(context, "");
+        assertEquals(0xffff9e3d, ThemeStore.map(ThemeStore.DEFAULT[6]));
+    }
+
     private static final String DAYLIGHT =
             "FFFFFF F5F5F7 ECECEF E0E0E5 111113 66666C 1A1A1D D2D2D8 E5484D 4E4E54";
 
