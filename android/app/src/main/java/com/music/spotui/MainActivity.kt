@@ -45,7 +45,6 @@ import com.music.spotui.modes.AppModes
 import com.music.spotui.lyrics.ForegroundTrim
 import com.music.spotui.lyrics.SpicyPerformance
 import com.music.spotui.play.SearchBoost
-import com.music.spotui.stream.GithubNudge
 import com.music.spotui.stream.Lang
 import com.music.spotui.stream.LanguagePicker
 import com.music.spotui.stream.LookUi
@@ -152,7 +151,6 @@ class MainActivity : ComponentActivity() {
         } else {
             if (welcomeDone) {
                 WhatsNew.launched(this, savedInstanceState)
-                GithubNudge.launched(this, savedInstanceState)
                 LanguagePicker.welcome(this)
             }
             AppWindow.orient(this)

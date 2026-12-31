@@ -79,7 +79,7 @@ public final class WhatsNew {
     }
 
     /** Whether this start opens one of the pages. */
-    static boolean pageDue(Context context) {
+    public static boolean pageDue(Context context) {
         return !closedOne && (notesDue(context) || christmasDue(context) || DriveActivity.introDue(context));
     }
 

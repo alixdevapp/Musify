@@ -108,7 +108,6 @@ import com.music.spotui.local.LocalSongRow
 import com.music.spotui.local.playLocalSongs
 import com.music.spotui.modes.AppModes
 import com.music.spotui.play.TextFit
-import com.music.spotui.stream.supportCard
 import com.music.spotui.stream.HomeGlow
 import com.music.spotui.stream.HomeLayout
 import com.music.spotui.stream.Lang
@@ -692,7 +691,6 @@ private fun HomeFeedList(
             UpdateNoticeCard()
         }
         if (showFeed) {
-            supportCard()
             // The blocks in the listener's order (Customize Home); hidden blocks are left out.
             shown.forEachIndexed { position, module ->
                 when (module) {

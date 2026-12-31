@@ -13,6 +13,7 @@ package com.music.spotui.update;
 
 import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -33,21 +34,26 @@ import android.view.animation.PathInterpolator;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
+import com.music.spotui.stream.AppAlert;
 import com.music.spotui.stream.Lang;
 import com.music.spotui.stream.PlaybackSettingsUi;
 import com.music.spotui.stream.ThemeStore;
+import com.music.spotui.stream.WhatsNew;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.lang.ref.WeakReference;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.function.Consumer;
 import org.json.JSONObject;
 
 /**
  * Checks the published release feed and offers a newer version as a themed card in the Home feed.
  * The feed is read each time the app starts. The card is hidden while the installed version is
  * current; one that is closed returns at the next start, so that nobody stays on an old version.
+ * A window also tells about the new version once in each start, and when the listener asks for it.
  *
  * The feed may list one direct download per build under "downloads", keyed by {@link #buildKey()}
  * ("phone-arm64", "phone-armv7", "tv-arm64", "tv-armv7"), and the SHA-256 of each under "sums".
@@ -78,6 +84,10 @@ public final class UpdateNotice {
     private static boolean checkedNow;
     /** The version whose card was closed since the app started, or an empty text. */
     private static String dismissed = "";
+    /** The version the window told about since the app started, or an empty text. */
+    private static String told = "";
+    /** Gets the answer when the listener asked for the check that is running. */
+    private static Consumer<String> asked;
     private static boolean inFront;
     private static String current;
     private static String feed = FEED;
@@ -260,12 +270,41 @@ public final class UpdateNotice {
         handler().postDelayed(tick, PERIOD);
     }
 
-    private static void check(Activity activity) {
+    /**
+     * Reads the feed because the listener asked for it. A newer version is shown in the window, also
+     * when its card was closed before. {@code answer} gets the text to show, which is empty then.
+     */
+    public static void checkNow(Context context, Consumer<String> answer) {
+        if (feed.isEmpty()) {
+            answer.accept("No update address is set yet");
+            return;
+        }
+        asked = answer;
+        check(context);
+    }
+
+    /** Answers the listener who asked for a check. {@code found} is null when the feed could not be read. */
+    private static void answer(Context context, String found) {
+        Consumer<String> answer = asked;
+        asked = null;
+        if (answer == null) return;
+        if (found == null) {
+            answer.accept("Couldn't check for updates");
+        } else if (!newer(current(context), found)) {
+            answer.accept("Musify is up to date");
+        } else {
+            dismissed = "";
+            told = "";
+            answer.accept("");
+        }
+    }
+
+    private static void check(Context context) {
         if (running || feed.isEmpty()) {
             return;
         }
         running = true;
-        final Context app = activity.getApplicationContext();
+        final Context app = context.getApplicationContext();
         final String source = feed;
         new Thread(new Runnable() {
             public void run() {
@@ -290,6 +329,7 @@ public final class UpdateNotice {
                                     .putLong("checked", System.currentTimeMillis()).apply();
                         }
                         schedule();
+                        answer(app, found);
                         Activity a = host.get();
                         if (a != null && found != null) {
                             show(a, found);
@@ -374,6 +414,46 @@ public final class UpdateNotice {
         }
         if (changed) {
             notifyOfferListeners();
+        }
+        if (offer) handler().postDelayed(() -> tell(activity, latest), REVEAL_DELAY);
+    }
+
+    /** Shows the window about {@code version}, once in each start and not over a page that opens by itself. */
+    private static void tell(Activity activity, String version) {
+        if (!inFront || activity.isFinishing() || activity.isDestroyed()) return;
+        if (!version.equals(offered) || version.equals(told) || WhatsNew.pageDue(activity)) return;
+        told = version;
+        try {
+            AlertDialog.Builder window = Lang.title(AppAlert.builder(activity), "Musify v" + version + " is available");
+            Lang.message(window, "You're on v" + current(activity) + ". Get the latest version.");
+            Lang.negative(window, "Later", null);
+            Lang.positive(window, "Update", (dialog, which) -> {
+                // The card on Home shows how far the download is; elsewhere this tells that it began.
+                if (!link.isEmpty() && AppUpdate.INSTANCE.getPhase() == AppUpdate.Phase.IDLE) {
+                    Lang.toast(activity, "Downloading…", Toast.LENGTH_SHORT).show();
+                }
+                if (AppUpdate.INSTANCE.getPhase() != AppUpdate.Phase.LOADING) update(activity, version);
+            }).show();
+        } catch (RuntimeException error) {
+            Log.w("UpdateNotice", "window failed " + error);
+        }
+    }
+
+    /** Loads and installs {@code version}, or opens its page when the feed has no file for this build. */
+    private static void update(Context context, String version) {
+        // The answer may come after the window is gone, so neither it nor its views are held for it.
+        Context app = context.getApplicationContext();
+        String address = link;
+        if (address.isEmpty()) {
+            if (!PAGE.isEmpty()) open(app, PAGE);
+        } else AppUpdate.press(app, new AppRelease(version, address, sum), () -> open(app, address));
+    }
+
+    private static void open(Context app, String address) {
+        try {
+            app.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(address)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Throwable error) {
+            Log.w("UpdateNotice", "open failed " + error);
         }
     }
 
@@ -500,14 +580,8 @@ public final class UpdateNotice {
             filled.setLevel(AppUpdate.INSTANCE.getPhase() == AppUpdate.Phase.LOADING ? AppUpdate.INSTANCE.getPercent() * 100 : 10_000);
         }
 
-        /** Loads and installs the offered version, or opens its page when the feed has no file for this build. */
         private void update() {
-            // The answer may come after the window is gone, so neither it nor this card is held for it.
-            Context app = context.getApplicationContext();
-            String address = link;
-            if (address.isEmpty()) {
-                if (!PAGE.isEmpty()) open(app, PAGE);
-            } else AppUpdate.press(app, new AppRelease(latest, address, sum), () -> open(app, address));
+            UpdateNotice.update(context, latest);
         }
 
         /** Shows the card for the given versions, or hides it when {@code to} is empty. */
@@ -580,14 +654,6 @@ public final class UpdateNotice {
                     if (offered.isEmpty()) notifyOfferListeners();
                 }
             }, HIDE + 50L);
-        }
-
-        private static void open(Context app, String address) {
-            try {
-                app.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(address)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            } catch (Throwable error) {
-                Log.w("UpdateNotice", "open failed " + error);
-            }
         }
 
         private int dp(float n) {

@@ -19,10 +19,13 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.TextView
 import androidx.lifecycle.SavedStateHandle
+import com.music.spotui.BuildConfig
 import com.music.spotui.modes.AppModes
+import com.music.spotui.update.UpdateNotice
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -30,21 +33,30 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.util.ReflectionHelpers
 
-/** Checks the links on the About page, and which page Settings shows when the listener comes back to it. */
+/** Checks the About page, and which page Settings shows when the listener comes back to it. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class SettingsLinksTest {
 
+    /** The credit of the original authors is on the page Licenses; the log is only behind a long press on the version. */
     @Test
-    fun aLinkOnADeviceWithoutABrowserDoesNotEndTheApp() {
-        // From here on starting an activity that no installed app handles throws, as on a device.
-        shadowOf(RuntimeEnvironment.getApplication()).checkActivities(true)
+    fun theAboutPageHasTheVersionTheUpdateCheckAndTheLicenses() {
         val page = settings(SavedStateHandle(mapOf("page" to "About")))
-
-        listOf("GitHub").forEach { name ->
-            press(page, name)
-        }
+        listOf("Version", "Check for updates", "Licenses").forEach { assertNotNull(it, find(page, it)) }
+        listOf("GitHub", "Share log").forEach { assertNull(it, find(page, it)) }
+        val version = generateSequence<View>(find(page, "Version")) { it.parent as? View }.first { it.isClickable }
+        assertTrue(version.isLongClickable)
+        ReflectionHelpers.setStaticField(UpdateNotice::class.java, "feed", "")
+        press(page, "Check for updates")
+        ReflectionHelpers.setStaticField(UpdateNotice::class.java, "feed", BuildConfig.UPDATE_FEED)
+        press(page, "Licenses")
+        assertNotNull(find(page, "Based on Spotishit by O.B.L."))
+        assertNotNull(find(page, "Copyright (C) 2026 Spotishit contributors"))
+        // From here on starting an activity that no installed app handles throws, as on a device without a browser.
+        shadowOf(RuntimeEnvironment.getApplication()).checkActivities(true)
+        listOf("Source code", "License", "Authors").forEach { press(page, it) }
     }
 
     @Test

@@ -317,8 +317,8 @@ public final class SettingsIndex {
         b.row("Log out", ACCOUNT, "sign out logout", account);
 
         // About.
-        b.row("GitHub", ABOUT, "source code open source", about);
-        b.row("Share log", ABOUT, "debug logs diagnostics bug report troubleshooting", about);
+        if (!com.music.spotui.BuildConfig.IS_TV) b.row("Check for updates", ABOUT, "update new version upgrade release", about);
+        b.row("Licenses", ABOUT, "license source code open source authors credits copyright", about);
         return b.out;
     }
 }

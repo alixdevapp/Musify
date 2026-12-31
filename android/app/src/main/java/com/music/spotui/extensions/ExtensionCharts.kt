@@ -33,7 +33,7 @@ import org.json.JSONObject
  * listed it as installed in the last 30 days ([CHARTS_URL]). The store orders Top charts by these
  * counts and falls back to the figures in the catalog while none are known.
  *
- * Musify only reads the counts. The report of the installed extensions that Spotishit sends to the
+ * Musify only reads the counts. The report of the installed extensions that was sent to the
  * same site was removed on purpose; do not port it back.
  */
 object ExtensionCharts {

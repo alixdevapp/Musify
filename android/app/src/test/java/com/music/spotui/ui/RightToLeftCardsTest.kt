@@ -12,7 +12,6 @@
 package com.music.spotui.ui
 
 import android.app.Application
-import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -32,7 +31,6 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import com.music.spotui.runLeftoverComposeWork
-import com.music.spotui.stream.GithubNudge
 import com.music.spotui.ui.onboarding.Wordmark
 import com.music.spotui.update.UpdateNotice
 import java.time.Duration
@@ -46,8 +44,6 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowChoreographer
-import org.robolectric.util.ReflectionHelpers
-import org.robolectric.util.ReflectionHelpers.ClassParameter
 
 /** The cards and the name of the app on a phone whose language is written from right to left. */
 @RunWith(RobolectricTestRunner::class)
@@ -95,11 +91,6 @@ class RightToLeftCardsTest {
     @Test
     fun theCardsStandTheOtherWayRound() {
         mirrored("update") { UpdateNotice.card(activity) }
-        mirrored("GitHub") {
-            val type = Class.forName(GithubNudge::class.java.name + "\$Card")
-            val stage = ClassParameter.from(Int::class.java, 1)
-            ReflectionHelpers.getField(ReflectionHelpers.callConstructor(type, ClassParameter.from(Context::class.java, activity), stage), "root")
-        }
     }
 
     /** Checks that every text and row of the view stands as far from the right as it stood from the left. */
