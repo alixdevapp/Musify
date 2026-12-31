@@ -317,9 +317,7 @@ public final class SettingsIndex {
         b.row("Log out", ACCOUNT, "sign out logout", account);
 
         // About.
-        b.row("Website", ABOUT, "obeliskbots", about);
         b.row("GitHub", ABOUT, "source code open source", about);
-        b.row("Discord", ABOUT, "community server chat support", about);
         b.row("Share log", ABOUT, "debug logs diagnostics bug report troubleshooting", about);
         return b.out;
     }

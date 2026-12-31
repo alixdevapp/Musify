@@ -46,8 +46,8 @@ import org.json.JSONObject;
 
 /**
  * Checks the published release feed and offers a newer version as a themed card in the Home feed.
- * The card is hidden while the installed version is current, and a dismissed version stays hidden
- * until the feed publishes a newer one.
+ * The feed is read each time the app starts. The card is hidden while the installed version is
+ * current; one that is closed returns at the next start, so that nobody stays on an old version.
  *
  * The feed may list one direct download per build under "downloads", keyed by {@link #buildKey()}
  * ("phone-arm64", "phone-armv7", "tv-arm64", "tv-armv7"), and the SHA-256 of each under "sums".
@@ -55,15 +55,18 @@ import org.json.JSONObject;
  * offered the 32-bit APK; without a link for this build the card opens the download page.
  */
 public final class UpdateNotice {
-    /** Empty: Musify has no release feed, and Musify's would offer builds that cannot be installed over it. */
-    static final String FEED = "";
-    static final String PAGE = "https://obeliskbots.us/spotishit";
+    /**
+     * Where Musify's own versions are listed, from the Gradle property musify.updateFeed. No check is
+     * made while it is empty. The feed of the original project must not stand here: its builds have
+     * another application id and signing key and cannot be installed over this app.
+     */
+    static final String FEED = com.music.spotui.BuildConfig.UPDATE_FEED;
+    static final String PAGE = com.music.spotui.BuildConfig.UPDATE_PAGE;
     static final long PERIOD = 6L * 60L * 60L * 1000L;
     static final long REVEAL = 520L;
     static final long HIDE = 380L;
     static final long REVEAL_DELAY = 650L;
     private static final String PREFS = "musify_update";
-    private static final String DISMISSED = "dismissed";
     private static final String DOWNLOAD = "download";
     private static final String SUM = "download_sum";
     private static final int SURFACE = 0xff202b2f, RAISED = 0xff2b363a, TEXT = 0xffc8ecfa, TEXT2 = 0xff829aa5, HIGH = 0xffff5364;
@@ -71,6 +74,10 @@ public final class UpdateNotice {
     private static WeakReference<Activity> host = new WeakReference<>(null);
     private static WeakReference<Notice> notice = new WeakReference<>(null);
     private static boolean running;
+    /** Whether the feed was read since the app started. */
+    private static boolean checkedNow;
+    /** The version whose card was closed since the app started, or an empty text. */
+    private static String dismissed = "";
     private static boolean inFront;
     private static String current;
     private static String feed = FEED;
@@ -141,7 +148,7 @@ public final class UpdateNotice {
         try {
             host = new WeakReference<>(activity);
             SharedPreferences p = prefs(activity);
-            boolean due = !FEED.equals(feed) || Math.abs(System.currentTimeMillis() - p.getLong("checked", 0L)) >= PERIOD;
+            boolean due = !checkedNow || !FEED.equals(feed) || Math.abs(System.currentTimeMillis() - p.getLong("checked", 0L)) >= PERIOD;
             if (due) {
                 check(activity);
             } else {
@@ -274,6 +281,7 @@ public final class UpdateNotice {
                     public void run() {
                         running = false;
                         if (found != null) {
+                            checkedNow = true;
                             link = foundLink;
                             sum = foundSum;
                         }
@@ -351,11 +359,10 @@ public final class UpdateNotice {
 
     /**
      * Decides whether the feed's version is offered. A version the user dismissed is not offered
-     * again; only a version newer than the dismissed one is.
+     * again before the next start; a version newer than the dismissed one is.
      */
     private static void show(Activity activity, String latest) {
         String installed = current(activity);
-        String dismissed = prefs(activity).getString(DISMISSED, "");
         boolean offer = !activity.isFinishing() && newer(installed, latest)
                 && (dismissed.isEmpty() || newer(dismissed, latest));
         String next = offer ? latest : "";
@@ -498,8 +505,9 @@ public final class UpdateNotice {
             // The answer may come after the window is gone, so neither it nor this card is held for it.
             Context app = context.getApplicationContext();
             String address = link;
-            if (address.isEmpty()) open(app, PAGE);
-            else AppUpdate.press(app, new AppRelease(latest, address, sum), () -> open(app, address));
+            if (address.isEmpty()) {
+                if (!PAGE.isEmpty()) open(app, PAGE);
+            } else AppUpdate.press(app, new AppRelease(latest, address, sum), () -> open(app, address));
         }
 
         /** Shows the card for the given versions, or hides it when {@code to} is empty. */
@@ -562,13 +570,9 @@ public final class UpdateNotice {
             setMeasuredDimension(getMeasuredWidth(), Math.round(getMeasuredHeight() * progress));
         }
 
-        /** Hides the card and remembers this version, so it is not offered again until a newer one is published. */
+        /** Hides the card until the app starts again or a newer version is published. */
         private void dismiss() {
-            try {
-                prefs(context).edit().putString(DISMISSED, latest).apply();
-            } catch (Throwable error) {
-                Log.w("UpdateNotice", "dismiss failed " + error);
-            }
+            dismissed = latest;
             offered = "";
             bind("", "");
             handler().postDelayed(new Runnable() {

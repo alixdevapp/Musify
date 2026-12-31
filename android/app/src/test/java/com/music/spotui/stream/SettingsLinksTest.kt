@@ -42,7 +42,7 @@ class SettingsLinksTest {
         shadowOf(RuntimeEnvironment.getApplication()).checkActivities(true)
         val page = settings(SavedStateHandle(mapOf("page" to "About")))
 
-        listOf("Website", "GitHub", "Discord").forEach { name ->
+        listOf("GitHub").forEach { name ->
             press(page, name)
         }
     }

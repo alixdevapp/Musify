@@ -88,6 +88,13 @@ android {
         buildConfigField("String", "LASTFM_API_KEY", "\"$lastfmApiKey\"")
         buildConfigField("String", "LASTFM_SECRET", "\"$lastfmSecret\"")
 
+        // Where the app looks for its own new versions; empty turns the check off.
+        for ((field, property) in listOf("UPDATE_FEED" to "musify.updateFeed", "UPDATE_PAGE" to "musify.updatePage")) {
+            val address = providers.gradleProperty(property).orNull.orEmpty().trim()
+            require(address.isEmpty() || address.startsWith("https://")) { "$property must be an https address." }
+            buildConfigField("String", field, "\"$address\"")
+        }
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
@@ -149,7 +156,7 @@ android {
             // The intermediate APK is debug-signed so it can be installed for checks.
             // Release signing with tools/signing/musify-update.keystore is applied by
             // tools/direct/inject.py --release after the APK is assembled.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("update") ?: signingConfigs.getByName("debug")
         }
         // A release build without R8: the same code paths as release, but dexed incrementally, so
         // a phone build after a small change takes seconds instead of the minute R8 needs. Used by
