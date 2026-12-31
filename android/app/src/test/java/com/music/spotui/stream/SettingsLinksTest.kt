@@ -44,13 +44,18 @@ class SettingsLinksTest {
     @Test
     fun theAboutPageHasTheVersionTheUpdateCheckAndTheLicenses() {
         val page = settings(SavedStateHandle(mapOf("page" to "About")))
-        listOf("Version", "Check for updates", "Licenses").forEach { assertNotNull(it, find(page, it)) }
+        listOf("Version", "Licenses").forEach { assertNotNull(it, find(page, it)) }
         listOf("GitHub", "Share log").forEach { assertNull(it, find(page, it)) }
         val version = generateSequence<View>(find(page, "Version")) { it.parent as? View }.first { it.isClickable }
         assertTrue(version.isLongClickable)
-        ReflectionHelpers.setStaticField(UpdateNotice::class.java, "feed", "")
-        press(page, "Check for updates")
-        ReflectionHelpers.setStaticField(UpdateNotice::class.java, "feed", BuildConfig.UPDATE_FEED)
+        // Updates are published for the phone only.
+        if (BuildConfig.IS_TV) {
+            assertNull(find(page, "Check for updates"))
+        } else {
+            ReflectionHelpers.setStaticField(UpdateNotice::class.java, "feed", "")
+            press(page, "Check for updates")
+            ReflectionHelpers.setStaticField(UpdateNotice::class.java, "feed", BuildConfig.UPDATE_FEED)
+        }
         press(page, "Licenses")
         assertNotNull(find(page, "Based on Spotishit by O.B.L."))
         assertNotNull(find(page, "Copyright (C) 2026 Spotishit contributors"))

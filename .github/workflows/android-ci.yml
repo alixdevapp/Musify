@@ -45,4 +45,4 @@ jobs:
 
       - name: Run release lint
         working-directory: android
-        run: eval "./gradlew :app:lintVitalMobileRelease $GRADLE_FLAGS"
+        run: eval "./gradlew :app:lintMobileRelease $GRADLE_FLAGS"
