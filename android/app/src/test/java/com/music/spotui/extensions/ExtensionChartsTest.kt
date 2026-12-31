@@ -11,7 +11,6 @@
 
 package com.music.spotui.extensions
 
-import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -43,22 +42,5 @@ class ExtensionChartsTest {
     @Test
     fun aDocumentWithoutExtensionsGivesNoCounts() {
         assertTrue(ExtensionCharts.parseCharts("""{"generatedAt":"x"}""").isEmpty())
-    }
-
-    @Test
-    fun onlyIdsTheServiceAcceptsAreReportedOnceAndSorted() {
-        val ids = listOf(" com.b ", "com.a", "com.a", "has space", "slash/id", "x".repeat(129), "")
-        assertEquals(listOf("com.a", "com.b"), ExtensionCharts.cleanIds(ids))
-        val many = (0 until 300).map { "id%03d".format(it) }
-        assertEquals(ExtensionCharts.MAX_IDS, ExtensionCharts.cleanIds(many).size)
-    }
-
-    @Test
-    fun theReportCarriesOnlyTheInstanceTheAppAndTheIds() {
-        val body = JSONObject(ExtensionCharts.inventoryBody("ab".repeat(16), "musify-" + "9".repeat(40), listOf("com.a", "com.b")))
-        assertEquals(setOf("instance", "app", "installed"), body.keys().asSequence().toSet())
-        assertEquals("ab".repeat(16), body.getString("instance"))
-        assertEquals(32, body.getString("app").length)
-        assertEquals(listOf("com.a", "com.b"), (0 until 2).map { body.getJSONArray("installed").getString(it) })
     }
 }

@@ -189,7 +189,6 @@ public interface ProviderBridge {
 
     default void pushConfiguration() { }
     default void syncStarted(Context context) { }
-    default void sessionEvent(Object session, String event, boolean wasReady) { }
 
     /** Provides the unavailable responses before plugin host integration. */
     final class Unavailable implements ProviderBridge {

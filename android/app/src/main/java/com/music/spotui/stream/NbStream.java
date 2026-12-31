@@ -13,7 +13,7 @@ package com.music.spotui.stream;
 
 import android.content.Context;
 
-/** Routes playback session events to the optional playback service. */
+/** Names playing sources and routes the operations of protected playback. */
 public final class NbStream {
     /**
      * Legacy state the frozen playback classes reach by name through {@code PlaybackReflect}: the
@@ -45,14 +45,6 @@ public final class NbStream {
     }
 
     static String bearer() { return PlaybackDownloadAuth.streamSnapshot(); }
-
-    /**
-     * The client version named in this source's requests. It is a constant of that protocol and
-     * does not follow the app's release number.
-     */
-    static String versionName(Context context) {
-        return "1.3.2";
-    }
 
     static Object call(Object target, String name) throws Exception {
         return target.getClass().getMethod(name).invoke(target);
@@ -93,11 +85,5 @@ public final class NbStream {
             // position here as well (see ResumePoint.playerReady).
             if (!value) com.music.spotui.di.ResumePoint.playerReady();
         });
-    }
-
-    static void onDone(StreamSession session) { ProviderBridge.current().sessionEvent(session, "done", false); }
-    static void onReady(StreamSession session) { ProviderBridge.current().sessionEvent(session, "ready", true); }
-    static void onFailed(StreamSession session, boolean wasReady) {
-        ProviderBridge.current().sessionEvent(session, "failed", wasReady);
     }
 }

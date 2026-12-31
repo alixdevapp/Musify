@@ -3124,8 +3124,6 @@
   "A .sxt extension or an Orpheon .zip saved on this phone.": "このスマホに保存された.sxt拡張機能またはOrpheon .zip。",
   "Install from a GitHub, GitLab, Codeberg or .zip address.": "GitHub、GitLab、Codeberg、または.zipのアドレスからインストール。",
   "Warning dots": "警告ドット",
-  "Count my extensions in Top charts": "トップチャートに自分の拡張機能を集計する",
-  "Sends the ids of your installed extensions with a random id, so Top charts show what people use.": "インストール済み拡張機能のIDをランダムIDとともに送信し、人気の拡張機能をトップチャートに反映します。",
   "Translate extensions": "拡張機能を翻訳",
   "Shows text written by extensions in your app language, translated by {}.": "拡張機能のテキストを{}で翻訳し、アプリの言語で表示します。",
   "No audio in {} tries": "{}回試行しても音声なし",

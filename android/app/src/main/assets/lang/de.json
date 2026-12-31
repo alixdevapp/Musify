@@ -3068,8 +3068,6 @@
   "A .sxt extension or an Orpheon .zip saved on this phone.": "Eine .sxt-Erweiterung oder ein Orpheon-.zip auf diesem Handy.",
   "Install from a GitHub, GitLab, Codeberg or .zip address.": "Von einer GitHub-, GitLab-, Codeberg- oder .zip-Adresse installieren.",
   "Warning dots": "Warnpunkte",
-  "Count my extensions in Top charts": "Meine Erweiterungen in Top-Charts zählen",
-  "Sends the ids of your installed extensions with a random id, so Top charts show what people use.": "Sendet die IDs deiner installierten Erweiterungen mit einer zufälligen ID, damit die Top-Charts zeigen, was genutzt wird.",
   "Translate extensions": "Erweiterungen übersetzen",
   "Shows text written by extensions in your app language, translated by {}.": "Zeigt Texte von Erweiterungen in deiner App-Sprache, übersetzt von {}.",
   "No audio in {} tries": "Kein Audio in {} Versuchen",

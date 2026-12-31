@@ -31,3 +31,11 @@ Fusionner la nouvelle version, puis lancer depuis `android/` :
 python tools/brand/rename_app.py   # remplace le nom, sauf dans les mentions légales et ce qu'utilisent les extensions
 python tools/brand/make_icons.py   # redessine les icônes
 ```
+
+Deux parties de Spotishit ont été retirées exprès et ne doivent pas revenir avec une fusion :
+
+- l'envoi de la liste des extensions installées (`ExtensionCharts.kt`, adresse `/api/extensions/inventory`) et son
+  réglage « Count my extensions in Top charts » ; la lecture du classement reste ;
+- `StreamSession.java` et `Mp4Cenc.java`, qui prévoyaient d'envoyer un identifiant du téléphone à `k.audiokit.cn`.
+
+Pour vérifier : `git grep -nE 'audiokit|extensions/inventory|noteInstalled' -- android modules` ne doit rien trouver.

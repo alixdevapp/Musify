@@ -3082,8 +3082,6 @@
   "A .sxt extension or an Orpheon .zip saved on this phone.": "ส่วนขยาย .sxt หรือ .zip ของ Orpheon ที่บันทึกในโทรศัพท์เครื่องนี้",
   "Install from a GitHub, GitLab, Codeberg or .zip address.": "ติดตั้งจากที่อยู่ GitHub, GitLab, Codeberg หรือ .zip",
   "Warning dots": "จุดเตือน",
-  "Count my extensions in Top charts": "นับส่วนขยายของฉันในอันดับยอดนิยม",
-  "Sends the ids of your installed extensions with a random id, so Top charts show what people use.": "ส่งรหัสของส่วนขยายที่คุณติดตั้งพร้อมรหัสสุ่ม เพื่อให้อันดับยอดนิยมแสดงสิ่งที่ผู้คนใช้",
   "Translate extensions": "แปลส่วนขยาย",
   "Shows text written by extensions in your app language, translated by {}.": "แสดงข้อความที่ส่วนขยายเขียนเป็นภาษาของแอป แปลโดย {}",
   "No audio in {} tries": "ไม่มีเสียงในการลอง {} ครั้ง",

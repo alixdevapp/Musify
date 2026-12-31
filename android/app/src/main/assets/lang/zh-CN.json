@@ -3127,8 +3127,6 @@
   "A .sxt extension or an Orpheon .zip saved on this phone.": "保存在此手机上的 .sxt 扩展或 Orpheon .zip 文件。",
   "Install from a GitHub, GitLab, Codeberg or .zip address.": "从 GitHub、GitLab、Codeberg 或 .zip 网址安装。",
   "Warning dots": "提示红点",
-  "Count my extensions in Top charts": "将我的扩展计入热门排行",
-  "Sends the ids of your installed extensions with a random id, so Top charts show what people use.": "发送已安装扩展的 ID 及随机 ID，以便热门排行展示大家常用的扩展。",
   "Translate extensions": "翻译扩展文本",
   "Shows text written by extensions in your app language, translated by {}.": "使用 {} 将扩展自带的文本翻译为你的应用语言。",
   "No audio in {} tries": "尝试 {} 次均无音频",

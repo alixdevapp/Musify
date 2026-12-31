@@ -10,7 +10,7 @@ App classes call each other directly, except in the places listed below. Write n
 
 | Where | What it reaches | Why by name |
 | --- | --- | --- |
-| The Direct classes in `stream/` (`Direct*`, `Drmare*`, `Protected*`, `StreamSession`, `StandbyDirect`, `PlaybackStart`, `NativePrefetch`, `DownloadReuse`, `DownloadRequest`, `PlaybackDownloadAuth`, `PlaybackBrowserDownloads`, `PlaybackAccounts`), the Direct parts of `CrossfadeStart`, `SpotishitPlugins.protectedClientToken`, `DownloadMetadata` (`runFfmpeg`) | `SongPlayer`, `SpotifyWebPlayer`, settings, the download list and each other | Not converted. `PlaybackReflect`, `LookupLog`, `NbStream.legacy` and `call`, `SoundFx.staticField` and `PlayerVolume.intercept` exist for them |
+| The Direct classes in `stream/` (`Direct*`, `Drmare*`, `Protected*`, `StandbyDirect`, `PlaybackStart`, `NativePrefetch`, `DownloadReuse`, `DownloadRequest`, `PlaybackDownloadAuth`, `PlaybackBrowserDownloads`, `PlaybackAccounts`), the Direct parts of `CrossfadeStart`, `SpotishitPlugins.protectedClientToken`, `DownloadMetadata` (`runFfmpeg`) | `SongPlayer`, `SpotifyWebPlayer`, settings, the download list and each other | Not converted. `PlaybackReflect`, `LookupLog`, `NbStream.legacy` and `call`, `SoundFx.staticField` and `PlayerVolume.intercept` exist for them |
 | `AppContext`, `Foreground` | `ActivityThread` | Hidden Android class |
 | `HiddenUiRelease` | `WindowManagerGlobal` | Hidden Android class |
 | `TvLanDiscovery` | `SystemProperties` | Hidden Android class |

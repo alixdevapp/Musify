@@ -3112,8 +3112,6 @@
   "A .sxt extension or an Orpheon .zip saved on this phone.": "Файл .sxt или архив Orpheon .zip на этом телефоне.",
   "Install from a GitHub, GitLab, Codeberg or .zip address.": "Установить по ссылке GitHub, GitLab, Codeberg или .zip.",
   "Warning dots": "Индикаторы предупреждений",
-  "Count my extensions in Top charts": "Учитывать мои расширения в чартах",
-  "Sends the ids of your installed extensions with a random id, so Top charts show what people use.": "Отправляет идентификаторы установленных расширений со случайным ID, чтобы чарты показывали популярные расширения.",
   "Translate extensions": "Переводить расширения",
   "Shows text written by extensions in your app language, translated by {}.": "Показывает тексты расширений на языке приложения (перевод: {}).",
   "No audio in {} tries": "Нет звука за {} попыток",

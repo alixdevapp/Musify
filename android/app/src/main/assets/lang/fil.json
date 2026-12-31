@@ -3020,8 +3020,6 @@
   "A .sxt extension or an Orpheon .zip saved on this phone.": "Isang .sxt extension o Orpheon .zip na naka-save sa phone na ito.",
   "Install from a GitHub, GitLab, Codeberg or .zip address.": "Mag-install mula sa address ng GitHub, GitLab, Codeberg o .zip.",
   "Warning dots": "Mga tuldok ng babala",
-  "Count my extensions in Top charts": "Bilangin ang mga extension ko sa “Mga nangungunang chart”",
-  "Sends the ids of your installed extensions with a random id, so Top charts show what people use.": "Ipinapadala ang mga id ng mga naka-install mong extension kasama ng random na id, para maipakita ng “Mga nangungunang chart” ang ginagamit ng mga tao.",
   "Translate extensions": "Isalin ang mga extension",
   "Shows text written by extensions in your app language, translated by {}.": "Ipinapakita sa wika ng app mo ang text na isinulat ng mga extension, isinalin ng {}.",
   "No audio in {} tries": "Walang audio sa {} subok",

@@ -3133,8 +3133,6 @@
   "A .sxt extension or an Orpheon .zip saved on this phone.": "儲存在這支手機上的 .sxt 擴充功能或 Orpheon .zip 檔案。",
   "Install from a GitHub, GitLab, Codeberg or .zip address.": "從 GitHub、GitLab、Codeberg 或 .zip 網址安裝。",
   "Warning dots": "警示紅點",
-  "Count my extensions in Top charts": "將我的擴充功能計入熱門排行",
-  "Sends the ids of your installed extensions with a random id, so Top charts show what people use.": "傳送已安裝擴充功能的 ID 及隨機 ID，讓熱門排行呈現大家常用的擴充功能。",
   "Translate extensions": "翻譯擴充功能",
   "Shows text written by extensions in your app language, translated by {}.": "使用 {} 將擴充功能提供的文字翻譯成你的應用程式語言。",
   "No audio in {} tries": "嘗試 {} 次皆無音訊",

@@ -3131,8 +3131,6 @@
   "A .sxt extension or an Orpheon .zip saved on this phone.": "이 휴대폰에 저장된 .sxt 확장 프로그램 또는 Orpheon .zip 파일.",
   "Install from a GitHub, GitLab, Codeberg or .zip address.": "GitHub, GitLab, Codeberg 또는 .zip 주소에서 설치.",
   "Warning dots": "경고 점",
-  "Count my extensions in Top charts": "인기 차트에 내 확장 프로그램 집계",
-  "Sends the ids of your installed extensions with a random id, so Top charts show what people use.": "인기 차트에 많이 쓰이는 확장 프로그램이 반영되도록 설치된 확장 프로그램 ID를 무작위 ID와 함께 전송합니다.",
   "Translate extensions": "확장 프로그램 번역",
   "Shows text written by extensions in your app language, translated by {}.": "확장 프로그램의 텍스트를 {} 번역으로 앱 언어에 맞춰 표시합니다.",
   "No audio in {} tries": "{}회 시도 동안 오디오 없음",

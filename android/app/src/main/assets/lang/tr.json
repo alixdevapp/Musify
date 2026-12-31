@@ -3117,8 +3117,6 @@
   "A .sxt extension or an Orpheon .zip saved on this phone.": "Bu telefonda kayıtlı bir .sxt uzantısı veya Orpheon .zip dosyası.",
   "Install from a GitHub, GitLab, Codeberg or .zip address.": "GitHub, GitLab, Codeberg veya .zip adresinden yükle.",
   "Warning dots": "Uyarı noktaları",
-  "Count my extensions in Top charts": "Uzantılarımı En Popüler listelerinde say",
-  "Sends the ids of your installed extensions with a random id, so Top charts show what people use.": "En Popüler listelerinin insanların ne kullandığını göstermesi için yüklü uzantılarının kimliklerini rastgele bir kimlikle gönderir.",
   "Translate extensions": "Uzantıları çevir",
   "Shows text written by extensions in your app language, translated by {}.": "Uzantı metinlerini {} çevirisiyle uygulama dilinde gösterir.",
   "No audio in {} tries": "{} denemede ses yok",

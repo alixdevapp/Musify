@@ -3093,8 +3093,6 @@
   "A .sxt extension or an Orpheon .zip saved on this phone.": "Ekstensi .sxt atau .zip Orpheon yang tersimpan di ponsel ini.",
   "Install from a GitHub, GitLab, Codeberg or .zip address.": "Pasang dari alamat GitHub, GitLab, Codeberg, atau .zip.",
   "Warning dots": "Titik peringatan",
-  "Count my extensions in Top charts": "Hitung ekstensiku di Tangga teratas",
-  "Sends the ids of your installed extensions with a random id, so Top charts show what people use.": "Mengirim ID ekstensi terpasangmu dengan ID acak agar Tangga teratas menampilkan yang dipakai orang lain.",
   "Translate extensions": "Terjemahkan ekstensi",
   "Shows text written by extensions in your app language, translated by {}.": "Menampilkan teks dari ekstensi dalam bahasa aplikasimu, diterjemahkan oleh {}.",
   "No audio in {} tries": "Tidak ada audio dalam {} percobaan",

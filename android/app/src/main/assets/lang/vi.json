@@ -3114,8 +3114,6 @@
   "A .sxt extension or an Orpheon .zip saved on this phone.": "Tiện ích .sxt hoặc tệp Orpheon .zip lưu trên điện thoại này.",
   "Install from a GitHub, GitLab, Codeberg or .zip address.": "Cài đặt từ địa chỉ GitHub, GitLab, Codeberg hoặc .zip.",
   "Warning dots": "Chấm cảnh báo",
-  "Count my extensions in Top charts": "Tính tiện ích của tôi vào Bảng xếp hạng",
-  "Sends the ids of your installed extensions with a random id, so Top charts show what people use.": "Gửi ID các tiện ích đã cài kèm một ID ngẫu nhiên để Bảng xếp hạng hiển thị những tiện ích được dùng nhiều.",
   "Translate extensions": "Dịch tiện ích",
   "Shows text written by extensions in your app language, translated by {}.": "Hiển thị văn bản do tiện ích cung cấp bằng ngôn ngữ ứng dụng của bạn, dịch bởi {}.",
   "No audio in {} tries": "Không có âm thanh sau {} lần thử",

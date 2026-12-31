@@ -77,7 +77,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.music.spotui.extensions.CatalogStatus
 import com.music.spotui.extensions.ExtensionAccount
-import com.music.spotui.extensions.ExtensionCharts
 import com.music.spotui.extensions.ExtensionFeature
 import com.music.spotui.extensions.ExtensionIssues
 import com.music.spotui.extensions.ExtensionListing
@@ -1059,8 +1058,6 @@ private fun StoreInstalled(
             StoreGroup {
                 SwitchRow(Lang.t("Automatic updates"), null, state.autoUpdate) { scope.launch { store.setAutoUpdate(it) } }
                 StoreGroupLine()
-                ChartsSharingRow()
-                StoreGroupLine()
                 TranslateExtensionsRow()
                 StoreGroupLine()
                 LocalNetworkRow()
@@ -1300,24 +1297,6 @@ private fun InstalledRow(
             }
         },
     )
-}
-
-/**
- * Lets the listener choose whether this phone's installed extension ids are counted in Top charts.
- * The choice is stored by [ExtensionCharts] and read again when the row is shown.
- */
-@Composable
-private fun ChartsSharingRow() {
-    val context = LocalContext.current
-    var sharing by remember { mutableStateOf(ExtensionCharts.sharing(context)) }
-    SwitchRow(
-        Lang.t("Count my extensions in Top charts"),
-        Lang.t("Sends the ids of your installed extensions with a random id, so Top charts show what people use."),
-        sharing,
-    ) { on ->
-        sharing = on
-        ExtensionCharts.setSharing(context, on)
-    }
 }
 
 /** Turns the translation of extension-written text ([ExtensionTexts]) on or off. */

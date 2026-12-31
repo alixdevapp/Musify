@@ -412,8 +412,6 @@ class BundleExtensionStore(
         val build = builds.incrementAndGet()
         val bundles = host.bundleRepository.listInstalled()
         val lists = listings.all(host, plugins, bundles, statuses)
-        // Counts this installation's extensions in the store's Top charts (see ExtensionCharts).
-        if (chartsEnabled) ExtensionCharts.noteInstalled(appContext, lists.installed.map { it.id })
         val working = lists.installed
             .filter { it.kind == ExtensionKind.Sandboxed && it.enabled && it.phase !is ExtensionPhase.Broken }
             .mapTo(mutableSetOf()) { it.id }

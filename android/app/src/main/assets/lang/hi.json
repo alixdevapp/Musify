@@ -3131,8 +3131,6 @@
   "A .sxt extension or an Orpheon .zip saved on this phone.": "इस फ़ोन पर सेव .sxt एक्सटेंशन या Orpheon .zip।",
   "Install from a GitHub, GitLab, Codeberg or .zip address.": "GitHub, GitLab, Codeberg या .zip पते से इंस्टॉल करें।",
   "Warning dots": "चेतावनी बिंदु",
-  "Count my extensions in Top charts": "टॉप चार्ट में मेरे एक्सटेंशन गिनें",
-  "Sends the ids of your installed extensions with a random id, so Top charts show what people use.": "एक रैंडम ID के साथ आपके इंस्टॉल किए गए एक्सटेंशन की ID भेजता है, ताकि टॉप चार्ट दिखाएँ कि लोग क्या इस्तेमाल करते हैं।",
   "Translate extensions": "एक्सटेंशन का अनुवाद करें",
   "Shows text written by extensions in your app language, translated by {}.": "एक्सटेंशन का टेक्स्ट आपकी ऐप भाषा में दिखाता है, {} द्वारा अनुवादित।",
   "No audio in {} tries": "{} प्रयासों में कोई ऑडियो नहीं",

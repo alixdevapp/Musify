@@ -3096,8 +3096,6 @@
   "A .sxt extension or an Orpheon .zip saved on this phone.": "Ett .sxt-tillägg eller en Orpheon .zip sparad på den här telefonen.",
   "Install from a GitHub, GitLab, Codeberg or .zip address.": "Installera från en GitHub-, GitLab-, Codeberg- eller .zip-adress.",
   "Warning dots": "Varningsprickar",
-  "Count my extensions in Top charts": "Räkna mina tillägg i Topplistor",
-  "Sends the ids of your installed extensions with a random id, so Top charts show what people use.": "Skickar id:n för dina installerade tillägg med ett slumpmässigt id, så att Topplistor visar vad folk använder.",
   "Translate extensions": "Översätt tillägg",
   "Shows text written by extensions in your app language, translated by {}.": "Visar text från tillägg på ditt appspråk, översatt av {}.",
   "No audio in {} tries": "Inget ljud på {} försök",
