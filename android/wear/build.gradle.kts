@@ -31,7 +31,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.music.spotishit"
+        applicationId = "app.musicfy.player"
         minSdk = 30
         targetSdk = 34
         versionCode = 15

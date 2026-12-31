@@ -199,7 +199,7 @@ final class SettingsResults {
             case "Account" -> "account";
             case "Language" -> "language";
             case "Extensions" -> "extensions";
-            case "Spotishit TV" -> "tv";
+            case "Musicfy TV" -> "tv";
             default -> "about";
         });
     }

@@ -78,23 +78,23 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Signature red of the Spotishit brand, used for primary buttons and the glow. */
-internal val BrandRed = Color(0xFFE22134)
+/** Signature coral pink of the Spotishit brand, used for primary buttons and the glow. */
+internal val BrandRed = Color(0xFFE8405F)
 
-/** Brighter red used at the hot centre of the glow. */
-internal val BrandRedHot = Color(0xFFFF3B4E)
+/** Orange coral used at the hot centre of the glow. */
+internal val BrandRedHot = Color(0xFFFF6B4A)
 
 /** Deep crimson the glow fades through before reaching the page background. */
-internal val BrandCrimson = Color(0xFF7A1428)
+internal val BrandCrimson = Color(0xFF7A1F45)
 
 /** Near-black page background of the welcome screens. */
-internal val BrandNight = Color(0xFF0B0507)
+internal val BrandNight = Color(0xFF0D0710)
 
 /** Raised surface colour of cards on the welcome screens. */
-internal val BrandSurface = Color(0xFF1A0B10)
+internal val BrandSurface = Color(0xFF1C1020)
 
 /** Outline colour of unselected cards on the welcome screens. */
-internal val BrandOutline = Color(0xFF3A1D25)
+internal val BrandOutline = Color(0xFF3D2440)
 
 /** Secondary text colour on the welcome screens. */
 internal val BrandMuted = Color(0xFFD9BCC3)
@@ -215,7 +215,7 @@ internal fun DiscoBall(
         }
         Image(
             painter = painterResource(R.mipmap.ic_launcher_foreground),
-            contentDescription = "Spotishit",
+            contentDescription = "Musicfy",
             modifier = Modifier
                 .size(size * 1.5f)
                 .graphicsLayer {

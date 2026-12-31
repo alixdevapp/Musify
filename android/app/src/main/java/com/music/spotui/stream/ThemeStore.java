@@ -58,11 +58,11 @@ public final class ThemeStore {
     /** Name of the black and green palette, which the Customize editor offers first. */
     public static final String OG_SPOTIFY = "OG Spotify";
 
-    /** The palette a new install starts with: Midnight Iris. */
-    public static final String DEFAULT_NAME = "Midnight Iris";
+    /** The palette a new install starts with, in the colours of the Musicfy logo. */
+    public static final String DEFAULT_NAME = "Musicfy";
 
     public static final String DEFAULT_PALETTE =
-            "10101C 191928 25253B 303048 F2EEFF B2ACCC BBA5FF 49435F F397CB C7C0DD";
+            "140F1A 1E1727 2A2036 392C48 FFF2F0 BCA8C0 FF7D61 52405F FF5C8D D4C2D6";
 
     /** The name the teal palette was saved under before it was renamed. */
     private static final String OLD_TEAL_NAME = "Default";
@@ -84,6 +84,7 @@ public final class ThemeStore {
     /** The names of the palettes that come with the app, in the order of {@link #PALETTES}. */
     public static final String[] NAMES = {
         "Teal",
+        "Musicfy",
         "Midnight Iris",
         "Forest Glass",
         "Warm Vinyl",
@@ -115,6 +116,7 @@ public final class ThemeStore {
 
     public static final String[] PALETTES = {
         "182225 202B2F 2B363A 344044 C8ECFA 829AA5 BEEBFF 405158 FF5364 A6BCC6",
+        "140F1A 1E1727 2A2036 392C48 FFF2F0 BCA8C0 FF7D61 52405F FF5C8D D4C2D6",
         "10101C 191928 25253B 303048 F2EEFF B2ACCC BBA5FF 49435F F397CB C7C0DD",
         "0C1815 14251F 20362C 2A4438 E7F5EB 9EBDAA 87DBAD 3E5C4B EABF85 B6CFC0",
         "1C1513 291F1B 382B24 48362C FBEBDD C7AA94 EDB781 68503E E99785 D7BDAB",
@@ -637,7 +639,7 @@ public final class ThemeStore {
         } catch (Exception ignored) {
             // Text that is no JSON document is no theme either.
         }
-        throw new IllegalArgumentException("That file isn't a Spotishit theme");
+        throw new IllegalArgumentException("That file isn't a Musicfy theme");
     }
 
     private static void setName(String[] holder, String name) {
@@ -647,7 +649,7 @@ public final class ThemeStore {
     /** A theme as text that can be sent in a message. */
     public static String share(String name, int[] colors) {
         String quoted = name.replace('"', '\'');
-        return "Spotishit theme \"" + quoted + "\"\n" + join(colors, "#%06X");
+        return "Musicfy theme \"" + quoted + "\"\n" + join(colors, "#%06X");
     }
 
     /** The name in a text of {@link #share}. */

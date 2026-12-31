@@ -371,7 +371,7 @@ public final class Backup extends FilePage {
     /** Puts the settings on the clipboard as a code. Returns whether it worked. */
     static boolean copy(Context c) {
         try {
-            ClipData clip = ClipData.newPlainText("Spotishit settings", encode(export(c)));
+            ClipData clip = ClipData.newPlainText("Musicfy settings", encode(export(c)));
             c.getSystemService(ClipboardManager.class).setPrimaryClip(clip);
             return true;
         } catch (Throwable error) {
@@ -473,7 +473,7 @@ public final class Backup extends FilePage {
                 SettingsRows.recreate(page);
             }
         } catch (Throwable error) {
-            Lang.toast(app, "Not a Spotishit backup", Toast.LENGTH_LONG).show();
+            Lang.toast(app, "Not a Musicfy backup", Toast.LENGTH_LONG).show();
         }
     }
 }

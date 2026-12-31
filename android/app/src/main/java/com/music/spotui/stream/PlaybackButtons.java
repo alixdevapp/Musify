@@ -19,9 +19,9 @@ import java.util.List;
 
 /** Framework component for playback buttons. */
 public final class PlaybackButtons {
-    static final String LIKE = "com.music.spotishit.LIKE";
-    static final String SHUFFLE = "com.music.spotishit.SHUFFLE";
-    static final String SMART = "com.music.spotishit.SMART_SHUFFLE";
+    static final String LIKE = "app.musicfy.player.LIKE";
+    static final String SHUFFLE = "app.musicfy.player.SHUFFLE";
+    static final String SMART = "app.musicfy.player.SMART_SHUFFLE";
 
     private PlaybackButtons() { }
 

@@ -91,8 +91,8 @@ object ExtensionCharts {
     /** The count of installations of [id] in Top charts, or [fallback] while the charts are unknown. */
     fun installs(context: Context, id: String, fallback: Long): Long = loaded(context)[id] ?: fallback
 
-    /** Whether this installation's extensions are counted in Top charts. */
-    fun sharing(context: Context): Boolean = prefs(context).getBoolean(KEY_SHARE, true)
+    /** Whether this installation's extensions are counted in Spotishit's Top charts. Off unless turned on. */
+    fun sharing(context: Context): Boolean = prefs(context).getBoolean(KEY_SHARE, false)
 
     /** Turns the report of this installation's extensions on or off. */
     fun setSharing(context: Context, on: Boolean) {

@@ -214,7 +214,7 @@ private val LOGIN_DNS_RETRY_DELAYS_MS = longArrayOf(1500L, 3000L, 6000L)
 private const val ERROR_HOST_LOOKUP = -2
 
 /** Stylesheet applied to Spotify's login page to match the Spotishit login screen. */
-private const val LOGIN_THEME_CSS = ":root { color-scheme: dark; --spotishit-accent: #e22134; }\n" +
+private const val LOGIN_THEME_CSS = ":root { color-scheme: dark; --spotishit-accent: #e8405f; }\n" +
     "html, body {\n" +
     "  background: radial-gradient(circle at 50% -10%, #5a101d 0, #12060a 38%, #080304 100%) !important;\n" +
     "  color: #fff7f8 !important;\n" +

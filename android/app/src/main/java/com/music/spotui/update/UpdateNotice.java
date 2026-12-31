@@ -55,7 +55,8 @@ import org.json.JSONObject;
  * offered the 32-bit APK; without a link for this build the card opens the download page.
  */
 public final class UpdateNotice {
-    static final String FEED = "https://obeliskbots.us/spotishit/version.json";
+    /** Empty: Musicfy has no release feed, and Spotishit's would offer builds that cannot be installed over it. */
+    static final String FEED = "";
     static final String PAGE = "https://obeliskbots.us/spotishit";
     static final long PERIOD = 6L * 60L * 60L * 1000L;
     static final long REVEAL = 520L;
@@ -253,7 +254,7 @@ public final class UpdateNotice {
     }
 
     private static void check(Activity activity) {
-        if (running) {
+        if (running || feed.isEmpty()) {
             return;
         }
         running = true;
@@ -506,7 +507,7 @@ public final class UpdateNotice {
             boolean show = !to.isEmpty();
             if (show) {
                 latest = to;
-                Lang.setText(title, "Spotishit v" + to + " is available");
+                Lang.setText(title, "Musicfy v" + to + " is available");
                 Lang.setText(body, "You're on v" + installed + ". Get the latest version.");
             }
             if (show == visible) {

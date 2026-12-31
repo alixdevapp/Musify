@@ -716,12 +716,10 @@ public final class SettingsHome {
         page("About");
         String version = versionName();
         if (!version.isEmpty()) SettingsKit.row(content, null, "Version", version, false, () -> {});
-        linkRow("Website", "obeliskbots.us", "https://obeliskbots.us/");
-        linkRow("GitHub", "obeliskbots", "https://github.com/obeliskbots");
-        linkRow("Discord", "Join the community", GithubNudge.DISCORD_URL);
+        linkRow("GitHub", "Based on Spotishit", "https://github.com/obeliskbots/spotishit");
         SettingsKit.group(content);
         SettingsKit.row(content, null, "Share log", "", () -> DiagnosticLog.share(context));
-        SettingsKit.footer(content, "Made by O.B.L.");
+        SettingsKit.footer(content, "Based on Spotishit by O.B.L.");
     }
 
     private void linkRow(String title, String value, String address) {

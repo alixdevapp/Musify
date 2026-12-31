@@ -28,7 +28,7 @@ import android.widget.TextView;
 public final class AppIcons {
     private static final String PREFS = "spotishit_app_icon";
     static final String[] IDS = {"Default", "Midnight", "Light", "Violet", "Ocean", "Gold", "Mono"};
-    static final String[] NAMES = {"Disco", "Midnight", "Daylight", "Violet", "Ocean", "Gold", "Silver"};
+    static final String[] NAMES = {"Musicfy", "Midnight", "Daylight", "Violet", "Ocean", "Gold", "Silver"};
     private static final String ALIAS = "com.music.spotui.icon.";
 
     private AppIcons() { }

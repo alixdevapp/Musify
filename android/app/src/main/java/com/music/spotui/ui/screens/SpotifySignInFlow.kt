@@ -91,8 +91,8 @@ import com.music.spotui.ui.onboarding.riseIn
 import com.music.spotui.ui.theme.AppTitle
 import kotlinx.coroutines.delay
 
-/** Accent colour (#E22134) used for the login buttons, progress indicator and error state. */
-private const val LOGIN_ACCENT = 0xFFE22134L
+/** Accent colour (#E8405F) used for the login buttons, progress indicator and error state. */
+private const val LOGIN_ACCENT = 0xFFE8405FL
 
 /** Solid background behind the login WebView, the status bar and the welcome overlay. */
 private const val LOGIN_BACKGROUND = 0xFF0B0507L
@@ -129,7 +129,7 @@ internal class SignInProgress(
 internal fun SpotifySignInFlow(
     onSession: (spDc: String, spKey: String, progress: SignInProgress) -> Unit,
     title: String = "Connect Spotify",
-    subtitle: String = "Sign in to bring your playlists, likes and Home into Spotishit.",
+    subtitle: String = "Sign in to bring your playlists, likes and Home into Musicfy.",
     badge: String? = null,
     signUpLabel: String = "Don't have an account? Sign up",
     onClose: (() -> Unit)? = null,

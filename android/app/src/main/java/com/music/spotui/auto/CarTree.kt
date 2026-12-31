@@ -105,7 +105,7 @@ class CarTree(
     // Root
 
     /** The library root. */
-    fun root(): MediaItem = folder(CarIds.ROOT, "Spotishit")
+    fun root(): MediaItem = folder(CarIds.ROOT, "Musicfy")
 
     /**
      * The extras returned with the root: by default folders show as a grid and songs as a list.

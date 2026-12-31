@@ -98,7 +98,7 @@ class SpotishitTileService : TileService() {
             .build()
         return PrimaryLayout.Builder(device)
             .setPrimaryLabelTextContent(
-                Text.Builder(this, if (playing) "Spotishit · ${getString(R.string.playing).lowercase()}" else "Spotishit")
+                Text.Builder(this, if (playing) "Musicfy · ${getString(R.string.playing).lowercase()}" else "Musicfy")
                     .setTypography(Typography.TYPOGRAPHY_CAPTION1)
                     .setColor(argb(ACCENT))
                     .build(),

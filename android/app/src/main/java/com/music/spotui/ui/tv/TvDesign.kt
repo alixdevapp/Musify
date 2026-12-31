@@ -38,7 +38,7 @@ object TvColors {
     fun onAccent(): Color = if (AppPalette.luminance() > 0.45f) Color(0xFF0C0F11) else Color.White
 
     /** Spotishit brand red, taken from the application icon. */
-    val brandRed = Color(0xFFE3141F)
+    val brandRed = Color(0xFFE8405F)
 
     /** Deep brand red used for the far end of brand gradients. */
     val brandRedDeep = Color(0xFF5A0610)
