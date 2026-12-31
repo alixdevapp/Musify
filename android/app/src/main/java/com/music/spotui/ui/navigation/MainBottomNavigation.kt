@@ -110,7 +110,7 @@ private fun rememberTabs(): List<Routes> {
     val context = androidx.compose.ui.platform.LocalContext.current
     val overlayState by com.music.spotui.extensions.ExtensionOverlays.state.collectAsState()
     val spotifyOn = com.music.spotui.modes.AppModes.spotifyEnabled(context)
-    // Counts changes of the tabs in Settings and of the bar's style: a split bar puts Search last.
+    // Counts changes of the tabs in Settings and of the bar's style.
     val style = com.music.spotui.stream.Restyle.count()
     return androidx.compose.runtime.remember(overlayState.navOrder, spotifyOn, style) {
         LookUi.tabs(Controls.tabs(listOf(Routes.Home, Routes.Search, Routes.Library)))
@@ -179,7 +179,7 @@ fun MainBottomNavigation(
             contentAlignment = Alignment.BottomCenter,
             modifier = Modifier
                 // Measured after every layout pass, so the value follows the mini player
-                // appearing, the Look's bar height and the split Search bubble.
+                // appearing, the Look's bar height and the bubble of a split bar.
                 .onSizeChanged { size -> chrome.report(with(density) { size.height.toDp() }) }
                 .fillMaxWidth()
                 .background(

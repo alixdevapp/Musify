@@ -40,7 +40,6 @@ class ChosenTabsTest {
     private val saved = app.getSharedPreferences("musify_controls", 0)
     private val look = ReflectionHelpers.getField<MutableStateFlow<OverlaySnapshot>>(ExtensionOverlays, "_state")
 
-    /** The Classic look, whose bar leaves the order alone: a split bar shows Search by itself at the end. */
     @Before
     fun oneRowOfTabs() {
         SoundFx.init(app)
@@ -76,6 +75,29 @@ class ChosenTabsTest {
         assertEquals(listOf(Routes.Home, Routes.Search, Routes.Library, Routes.Liked, Routes.History).map { it.route }, shown())
         choose("home", "search", "library")
         assertEquals(listOf("home", "search", "library"), shown())
+    }
+
+    @Test
+    fun everyLookShowsHomeSearchAndLibraryInThatOrder() {
+        for (preset in Looks.PRESETS.indices) {
+            val style = Looks.preset(preset)
+            assertNotEquals(style.name, Looks.SPLIT, style.i(Looks.NAV_LAYOUT))
+            for (layout in listOf(style.i(Looks.NAV_LAYOUT), Looks.SPLIT)) {
+                Looks.save(app, style.copy(style.name).set(Looks.NAV_LAYOUT, layout.toFloat()))
+                LookUi.init(app)
+                assertEquals(style.name, listOf("home", "search", "library"), shown())
+            }
+        }
+    }
+
+    /** The bar of an install that saved its look before gets one row; a split bar chosen since then stays. */
+    @Test
+    fun aSplitBarSavedByAnEarlierVersionBecomesOneRow() {
+        Looks.save(app, Looks.preset(1).set(Looks.NAV_LAYOUT, Looks.SPLIT.toFloat()))
+        assertEquals(Looks.SPLIT, Looks.active(app).i(Looks.NAV_LAYOUT))
+        Looks.prefs(app).edit().remove("one_row").commit()
+        assertEquals(Looks.FLOATING, Looks.active(app).i(Looks.NAV_LAYOUT))
+        assertEquals(Looks.ALWAYS, Looks.active(app).i(Looks.NAV_LABELS))
     }
 
     @Test

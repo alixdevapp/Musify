@@ -276,6 +276,9 @@ public final class Looks {
     /** The name of the setting that holds the look in use. */
     private static final String ACTIVE = "active";
 
+    /** Set when the look in use was saved by a version whose usual styles have one row of tabs. */
+    private static final String ONE_ROW = "one_row";
+
     /** Two values that differ by less are the same. */
     private static final float SAME = 1e-3f;
 
@@ -368,10 +371,10 @@ public final class Looks {
     }
 
     private static void setBubblegum(Look look) {
-        look.set(NAV_LAYOUT, SPLIT);
+        look.set(NAV_LAYOUT, FLOATING);
         look.set(NAV_MATERIAL, OUTLINE);
         look.set(NAV_INDICATOR, CAPSULE);
-        look.set(NAV_LABELS, SELECTED);
+        look.set(NAV_LABELS, ALWAYS);
         look.set(NAV_HEIGHT, 68);
         look.set(NAV_MARGIN, 18);
         look.set(NAV_LIFT, 8);
@@ -392,7 +395,7 @@ public final class Looks {
     }
 
     private static void setLiquidGlass(Look look) {
-        look.set(NAV_LAYOUT, SPLIT);
+        look.set(NAV_LAYOUT, FLOATING);
         look.set(NAV_MATERIAL, GLASSY);
         look.set(NAV_INDICATOR, CAPSULE);
         look.set(NAV_LABELS, ALWAYS);
@@ -532,7 +535,16 @@ public final class Looks {
     public static Look active(Context c) {
         try {
             String saved = prefs(c).getString(ACTIVE, null);
-            if (saved != null) return parse(new JSONObject(saved));
+            if (saved != null) {
+                Look look = parse(new JSONObject(saved));
+                // Up to 2.3.0 the usual styles had a split bar, which showed one tab apart from the
+                // others and without its name. A look saved then gets one row of named tabs.
+                if (look.i(NAV_LAYOUT) == SPLIT && !prefs(c).getBoolean(ONE_ROW, false)) {
+                    look.set(NAV_LAYOUT, FLOATING);
+                    look.set(NAV_LABELS, ALWAYS);
+                }
+                return look;
+            }
         } catch (Throwable ignored) {
             // A look that cannot be read is replaced by the default one.
         }
@@ -541,7 +553,7 @@ public final class Looks {
 
     /** Saves the look in use; {@link LookUi#init} shows it. */
     public static boolean save(Context c, Look look) {
-        return prefs(c).edit().putString(ACTIVE, json(look).toString()).commit();
+        return prefs(c).edit().putString(ACTIVE, json(look).toString()).putBoolean(ONE_ROW, true).commit();
     }
 
     /** The looks that were saved under a name with earlier versions. */
