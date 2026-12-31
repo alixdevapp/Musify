@@ -14,6 +14,7 @@ KEEP = re.compile(r"""(?x)
     (?:/\*|<!--)(?:(?!\*/|-->).)*?open\ music\ player\ framework(?:(?!\*/|-->).)*?(?:\*/|-->)   # header
   | (?:^\#[^\n]*\n)*^\#[^\n]*open\ music\ player\ framework[^\n]*\n(?:^\#[^\n]*\n)*             # header
   | https?://[^\s"'<>)]+
+  | ^\ \ "Based\ on\ Spotishit[^\n]*
   | (?:Based\ on|modified\ version\ of|Basé\ sur)\ Spotishit
   | com\.music\.spotishit\.(?:action|plugin)\.[\w.]+
   | spotishit\.(?:auth|host|plugin)\.\w+
