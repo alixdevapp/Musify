@@ -369,7 +369,7 @@ class DesktopTakeoverTest {
         Thread.sleep(1_800)
         rig.drain()
         assertEquals(1, pauses())
-        assertEquals("Playing on Spotify as Musicfy", rig.coordinator.queryStatus().statusText)
+        assertEquals("Playing on Spotify as Musify", rig.coordinator.queryStatus().statusText)
     }
 
     /** The last song of the phone still plays for a moment when the takeover arrives at its end. */

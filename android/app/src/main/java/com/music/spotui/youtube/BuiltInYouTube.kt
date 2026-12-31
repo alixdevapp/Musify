@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
  * ([com.music.spotui.additions.EngineSongs]).
  */
 internal object BuiltInYouTube {
-    private const val TAG = "SpotishitYouTube"
+    private const val TAG = "MusifyYouTube"
 
     /** Keeps the source up to date with the verdict on Direct and with the installed extensions. */
     fun install(context: Context, catalog: PluginCatalog, registry: ProviderRegistry, scope: CoroutineScope) {

@@ -24,7 +24,7 @@ internal interface CatchupHost : MainThread {
     /** The signed-in account, or an empty text. */
     fun owner(): String
 
-    /** The speed Spotishit's player plays at. */
+    /** The speed Musify's player plays at. */
     fun localSpeed(): Float
 
     /** Title, artist and cover of [trackId] while the player shows that track, or null. */

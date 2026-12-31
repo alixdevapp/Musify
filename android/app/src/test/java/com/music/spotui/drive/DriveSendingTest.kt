@@ -46,7 +46,7 @@ import com.music.spotui.plugin.host.dispatch.SourceTimings
 import com.music.spotui.plugin.host.registry.BuiltInProvider
 import com.music.spotui.plugin.host.registry.ProviderCapability
 import com.music.spotui.plugin.host.registry.ProviderDefaults
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.PluginProviderBridge
 import com.music.spotui.stream.PluginRoutes
 import com.music.spotui.stream.ProviderBridge
@@ -112,7 +112,7 @@ class DriveSendingTest {
             previous = facade.get(PlaybackCache)
             facade.set(PlaybackCache, cache)
         }
-        context.getSharedPreferences("spotishit_drive", 0).edit().clear().commit()
+        context.getSharedPreferences("musify_drive", 0).edit().clear().commit()
         DriveStore.resetForTest()
         DriveSongs.forget(context)
         DriveStore.update(context) { it.copy(connected = true) }
@@ -404,16 +404,16 @@ class DriveSendingTest {
                 PluginHostResult.Failure(PluginHostError.PluginReported(providerId, PluginError(code = code!!, message = "")))
         }
         val host = PluginHost(context, builtInProviders = if (code == null) emptyList() else listOf(source))
-        ReflectionHelpers.setField(SpotishitPlugins, "started", host)
+        ReflectionHelpers.setField(MusifyPlugins, "started", host)
         ProviderBridge.install(PluginProviderBridge(host))
         try {
             assertEquals(0, runBlocking { DriveTasks.send(context, listOf(song("rare")), DriveWish("320", chosen = true), most = 10) })
             return DriveNotFound.contains(context, id("rare"))
         } finally {
             ProviderBridge.install(null)
-            ReflectionHelpers.setField(SpotishitPlugins, "started", null)
+            ReflectionHelpers.setField(MusifyPlugins, "started", null)
             host.close()
-            context.getSharedPreferences("spotishit_drive_not_found", 0).edit().clear().commit()
+            context.getSharedPreferences("musify_drive_not_found", 0).edit().clear().commit()
         }
     }
 
@@ -633,7 +633,7 @@ class DriveSendingTest {
     /** Puts a wish for the song [name] into the list of songs that wait for a copy in Drive. */
     private fun wish(name: String, waitedMs: Long = 0L) {
         val song = song(name)
-        val prefs = context.getSharedPreferences("spotishit_drive_wishes", 0)
+        val prefs = context.getSharedPreferences("musify_drive_wishes", 0)
         val held = prefs.all.keys
         if (held.size >= 200 && song.spotifyTrackId !in held) {
             DriveWishes.all(context).firstOrNull()?.let { DriveWishes.remove(context, it.song) }
@@ -676,13 +676,13 @@ class DriveSendingTest {
     /** Runs [work] with [sources] installed as the only ones that songs are downloaded from. */
     private fun <T> with(vararg sources: BuiltInProvider, work: () -> T): T {
         val host = PluginHost(context, builtInProviders = sources.toList())
-        ReflectionHelpers.setField(SpotishitPlugins, "started", host)
+        ReflectionHelpers.setField(MusifyPlugins, "started", host)
         ProviderBridge.install(PluginProviderBridge(host))
         try {
             return work()
         } finally {
             ProviderBridge.install(null)
-            ReflectionHelpers.setField(SpotishitPlugins, "started", null)
+            ReflectionHelpers.setField(MusifyPlugins, "started", null)
             host.close()
         }
     }
@@ -889,7 +889,7 @@ class DriveSendingTest {
             heard("before", ProviderDefaults.YOUTUBE_ID, 300L)
             assertTrue(DriveWishes.any(context))
             // The switch of the source on the page Playback sources.
-            val switches = context.getSharedPreferences("spotishit_tune", 0)
+            val switches = context.getSharedPreferences("musify_tune", 0)
             for (network in listOf("wifi", "cell")) switches.edit().putBoolean("src_${network}_${ProviderDefaults.QOBUZ_ID}", false).commit()
             try {
                 heard("after", ProviderDefaults.YOUTUBE_ID, 300L)

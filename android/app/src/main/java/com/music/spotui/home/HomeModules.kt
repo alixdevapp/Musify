@@ -27,7 +27,7 @@ import org.json.JSONArray
  * exist: [Layout.FEED], the scrolling Home made of the blocks, and [Layout.MINIMAL], which shows
  * only the pinned playlists as pills and a full player under them, with no other rows.
  *
- * The choices are kept in the existing `spotishit_home_layout` preferences, so the older Home
+ * The choices are kept in the existing `musify_home_layout` preferences, so the older Home
  * layout settings page and this editor stay in step: the greeting is the `greeting` switch, the
  * shortcut pills are `grid`, `grid_size` and `grid_liked`, and the per-section order of Spotify's own rows is
  * still kept by [com.music.spotui.stream.HomeLayout]. New keys: `modules` (order), `modules_hidden`
@@ -111,7 +111,7 @@ object HomeModules {
     val TILE_COUNTS = intArrayOf(2, 4, 6, 8)
 
     val PRESETS = listOf(
-        Preset("Musicfy", DEFAULT),
+        Preset("Musify", DEFAULT),
         Preset(
             "Minimal",
             Arrangement(Layout.MINIMAL, DEFAULT_ORDER, setOf(Module.NOW_PLAYING), 8),
@@ -151,7 +151,7 @@ object HomeModules {
         ),
     )
 
-    private const val PREFS = "spotishit_home_layout"
+    private const val PREFS = "musify_home_layout"
     private const val KEY_ORDER = "modules"
     private const val KEY_HIDDEN = "modules_hidden"
     private const val KEY_LAYOUT = "layout"

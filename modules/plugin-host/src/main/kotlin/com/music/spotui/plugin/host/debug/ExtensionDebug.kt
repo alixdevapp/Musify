@@ -45,11 +45,11 @@ import kotlinx.coroutines.flow.StateFlow
  * values and query values are never recorded.
  */
 object ExtensionDebug {
-    /** Log tag for every journal line, so `adb logcat -s SpotishitExt` shows the journal live. */
-    const val TAG = "SpotishitExt"
+    /** Log tag for every journal line, so `adb logcat -s MusifyExt` shows the journal live. */
+    const val TAG = "MusifyExt"
 
     /** Path, relative to an extension's brokered files, of the log its isolated slot writes. */
-    const val EXTENSION_LOG_FILE = "spotishit-diag/log.txt"
+    const val EXTENSION_LOG_FILE = "musify-diag/log.txt"
 
     /** Size at which the slot starts the extension log file again. */
     const val EXTENSION_LOG_MAX_BYTES = 256 * 1024
@@ -312,7 +312,7 @@ object ExtensionDebug {
     private fun Writer.writeLines(extensionId: String, header: String = "") {
         val stats = stats(extensionId)
         val format = SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US)
-        append("Musicfy extension debug report\n")
+        append("Musify extension debug report\n")
         append("Extension: ").append(extensionId).append('\n')
         append("Written: ").append(format.format(Date())).append('\n')
         if (header.isNotBlank()) append(header.trimEnd()).append('\n')

@@ -28,7 +28,7 @@ class WidgetLikeButtonTest {
 
     /** Reports a song as the player does, and returns whether a widget with [style] shows Like for it. */
     private fun shown(savable: Boolean, style: WidgetStyle = WidgetStyle()): Boolean {
-        SpotishitWidgets.update(
+        MusifyWidgets.update(
             app,
             WidgetSnapshot(title = "Title", artist = "Artist", playing = true, hasPrevious = false, art = "", songId = 7, savable = savable),
         )

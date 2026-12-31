@@ -49,7 +49,7 @@ internal fun likedSongs(context: Context): Flow<Response<List<SongsModel>>> = fl
     val lastUpdated = catalog.likedSongsUpdatedAtMs(account.key)
     val outdated = cached != null && ListFreshness.outdatedRows(cached)
     if (cached != null && !outdated && ListFreshness.isFresh(now, lastUpdated)) {
-        Log.i("SpotishitCache", "likedSongs revisit within freshness window (${now - lastUpdated}ms): cache=hit items=${cached.size} pageFetches=0")
+        Log.i("MusifyCache", "likedSongs revisit within freshness window (${now - lastUpdated}ms): cache=hit items=${cached.size} pageFetches=0")
         return@flow
     }
     if (cached != null && NetworkNotice.isPoorOrOffline(context)) return@flow
@@ -91,7 +91,7 @@ private suspend fun mayHaveChanged(account: AccountRequest, cached: List<SongsMo
     HomeCache.saveProbeIfQuiet(account.context, account.key, account.generation, HomeCache.LIKED_LIST_KEY, seen) {
         account.catalog.saveLikedSongsMeta(account.key, System.currentTimeMillis(), signature)
     }
-    Log.i("SpotishitCache", "likedSongs background probe unchanged (sig=$signature): cache=hit items=${cached.size} pageFetches=0")
+    Log.i("MusifyCache", "likedSongs background probe unchanged (sig=$signature): cache=hit items=${cached.size} pageFetches=0")
     return false
 }
 
@@ -204,7 +204,7 @@ private class LikedLoad(
         SpotifySync.likeChanges(context, account.key).values.filter { it.saved }.mapTo(keep) { it.songId }
         val stale = staleLikedSongIds(context, keep)
         if (stale.isNotEmpty()) load.publishAfterComplete { removeLikedSongIdsQuietly(context, stale) }
-        Log.i("SpotishitCache", "likedSongs refreshed: cache=${if (cached != null) "stale" else "miss"} items=${listed.size} pageFetches=$pageFetches sig=$signature")
+        Log.i("MusifyCache", "likedSongs refreshed: cache=${if (cached != null) "stale" else "miss"} items=${listed.size} pageFetches=$pageFetches sig=$signature")
     }
 
     /**

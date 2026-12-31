@@ -1,54 +1,64 @@
-"""Puts the Musicfy name into the texts that people see.
+"""Renames Spotishit to Musify everywhere in this copy, except where the old name must stay.
 
-Musicfy is a modified version of Spotishit (AGPL-3.0). Comments, copyright headers, licence files,
-class names, preference names and link schemes keep the original name on purpose: only string
-literals, string resources and the language tables change. It can be run again after merging a
-newer Spotishit release.
+Musify is a modified version of Spotishit (AGPL-3.0). What keeps the old name:
+  - copyright headers, licence files and NOTICE.md, which the licence protects;
+  - web addresses of the original project, such as its extension store;
+  - what extensions rely on: the plugin API library and the keys, actions and link of extensions.
+Run it again after merging a newer Spotishit release.
 
 Run from android/:  python tools/brand/rename_app.py
 """
-import re, subprocess, sys
+import os, re, subprocess
 
-OLD, NEW = "Spotishit", "Musicfy"
-OLD_ID, NEW_ID = "com.music.spotishit", "app.musicfy.player"
-# "Based on Spotishit" and its translation credit the original and stay.
-WORD = re.compile(r"(?<!Based on )(?<!Basé sur )(?<![A-Za-z0-9_@$])Spotishit(?![A-Za-z0-9_-])")
-TOKEN = re.compile(r'//[^\n]*|/\*.*?\*/|"""(?:.*?)"""|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])\'', re.S)
-# JavaScript in these files calls the bridge object by its name.
-BRIDGE = re.compile(r"(window\.|typeof |^\"|[^\w ])Spotishit(\.|\"|\))")
+KEEP = re.compile(r"""(?x)
+    (?:/\*|<!--)(?:(?!\*/|-->).)*?open\ music\ player\ framework(?:(?!\*/|-->).)*?(?:\*/|-->)   # header
+  | (?:^\#[^\n]*\n)*^\#[^\n]*open\ music\ player\ framework[^\n]*\n(?:^\#[^\n]*\n)*             # header
+  | https?://[^\s"'<>)]+
+  | (?:Based\ on|modified\ version\ of|Basé\ sur)\ Spotishit
+  | com\.music\.spotishit\.(?:action|plugin)\.[\w.]+
+  | spotishit\.(?:auth|host|plugin)\.\w+
+  | spotishit-plugin-api | \w*SpotishitPluginService | \bISpotishitPlugin | \bSpotishitDangerousHost\b
+  | \bspotishitTrackId | getSpotishitTrackId
+  | spotishit://extension | vnd\.spotishit\.extension
+  | "spotishit"\ android:host="extension"
+  | "spotishit",\ ignoreCase\ =\ true\)\ &&\s+data\.host\.equals\("extension"
+  | Spotishit-Extension(?:Host|Store) | "spotishit-"\ \+\ BuildConfig
+""", re.S | re.M)
+WORDS = [("com.music.spotishit", "app.musify.player"), ("Spotishit", "Musify"), ("spotishit", "musify"), ("SPOTISHIT", "MUSIFY")]
+SKIP = ("libs/", "tools/brand/", "tools/ffmpeg/")
+TEXT = (".kt", ".kts", ".java", ".xml", ".json", ".js", ".html", ".css", ".txt", ".pro", ".properties", ".py", ".md",
+        ".toml", ".cmd", "-release", "-NOTICE")
 
 
-def word(text):
-    return WORD.sub(NEW, text)
+def new_name(text):
+    for old, new in WORDS:
+        text = text.replace(old, new)
+    return text
 
 
-def code(text, bridge):
-    def one(m):
-        t = m.group(0)
-        if t.startswith(("//", "/*")) or (bridge and BRIDGE.search(t)):
-            return t
-        return word(t)
-    return TOKEN.sub(one, text)
+def rename(text):
+    out, at = [], 0
+    for m in KEEP.finditer(text):
+        out += [new_name(text[at:m.start()]), m.group(0)]
+        at = m.end()
+    return "".join(out + [new_name(text[at:])])
 
 
 def main():
-    files = subprocess.run(["git", "ls-files", "app", "wear", "spotify", "innertube", "http", "../modules"],
-                           capture_output=True, text=True, check=True).stdout.split("\n")
+    files = subprocess.run(["git", "ls-files", ".", "../modules"], capture_output=True, text=True, check=True).stdout.split("\n")
     for path in filter(None, files):
-        if not path.endswith((".kt", ".java", ".xml", ".json", ".kts")):
+        if path.startswith(SKIP) or not os.path.isfile(path):
             continue
-        with open(path, encoding="utf-8", newline="") as f:
-            old = f.read()
-        new = old.replace(OLD_ID, NEW_ID)
-        if path.endswith((".kt", ".java")):
-            new = code(new, "/lyrics/" in path)
-        elif path.endswith(".xml") and "/res/" in path:
-            new = re.sub(r"<!--.*?-->|>[^<]+<", lambda m: m.group(0) if m.group(0).startswith("<!--") else word(m.group(0)), new, flags=re.S)
-        elif "/assets/lang/" in path:
-            new = word(new)
-        if new != old:
-            with open(path, "w", encoding="utf-8", newline="") as f:
-                f.write(new)
+        if path.endswith(TEXT):
+            with open(path, encoding="utf-8", newline="") as f:
+                old = f.read()
+            new = rename(old)
+            if new != old:
+                with open(path, "w", encoding="utf-8", newline="") as f:
+                    f.write(new)
+        folder, name = os.path.split(path)
+        if new_name(name) != name:
+            os.rename(path, os.path.join(folder, new_name(name)))
 
 
 if __name__ == "__main__":

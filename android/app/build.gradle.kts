@@ -21,17 +21,17 @@ plugins {
     id("com.google.devtools.ksp")
     id("com.google.dagger.hilt.android")
     // Adds the framework hooks that the shipped build carries inside three library classes.
-    id("spotishit.library-hooks")
+    id("musify.library-hooks")
     // Generates the R8 keep rules for the members that app code looks up by name.
-    id("spotishit.lookup-rules")
+    id("musify.lookup-rules")
     // Divides the code into two dex files of about the same size.
-    id("spotishit.dex-split")
+    id("musify.dex-split")
     // Packages the string tables of assets/lang with their shared keys stored once.
-    id("spotishit.language-tables")
+    id("musify.language-tables")
     // Packages the fonts to choose from and the bundled extensions as XZ.
-    id("spotishit.packed-assets")
+    id("musify.packed-assets")
     // Translates the texts that Android shows itself, such as the names of the widgets.
-    id("spotishit.language-resources")
+    id("musify.language-resources")
 }
 
 languageResources {
@@ -46,16 +46,16 @@ languageResources {
 // Stores the dex files compressed, which makes the APK about 10 MB smaller. The extension processes
 // cannot read the copy that the system keeps for the app and share one that the app unpacks for them
 // (AppCodeCopy in plugin-host).
-val compressDex = providers.gradleProperty("spotishit.compressDex").orNull.toBoolean()
+val compressDex = providers.gradleProperty("musify.compressDex").orNull.toBoolean()
 
-val spicyLyricsClientKey = providers.environmentVariable("SPOTISHIT_SPICY_LYRICS_CLIENT_KEY")
+val spicyLyricsClientKey = providers.environmentVariable("MUSIFY_SPICY_LYRICS_CLIENT_KEY")
     .orElse("").get().trim()
 require(spicyLyricsClientKey.isEmpty() || spicyLyricsClientKey.matches(Regex("sl_pk_[A-Za-z0-9_-]{8,480}"))) {
-    "SPOTISHIT_SPICY_LYRICS_CLIENT_KEY must be a publishable key issued for Spotishit."
+    "MUSIFY_SPICY_LYRICS_CLIENT_KEY must be a publishable key issued for Musify."
 }
 
 // Last.fm application credentials for scrobbling and the Replay genre chart. They are read from
-// the Gradle property spotishit.lastfmApiKey / spotishit.lastfmSecret (for example in
+// the Gradle property musify.lastfmApiKey / musify.lastfmSecret (for example in
 // ~/.gradle/gradle.properties) or from lastfm.apiKey / lastfm.secret in android/local.properties,
 // which is not committed. Both stay empty when neither is set, and the app then hides Last.fm.
 val localProperties = Properties().apply {
@@ -68,22 +68,22 @@ fun lastfmSetting(gradleName: String, localName: String): String =
         .trim().also {
             require(it.matches(Regex("[0-9a-fA-F]{0,64}"))) { "$gradleName must be a Last.fm hexadecimal key." }
         }
-val lastfmApiKey = lastfmSetting("spotishit.lastfmApiKey", "lastfm.apiKey")
-val lastfmSecret = lastfmSetting("spotishit.lastfmSecret", "lastfm.secret")
+val lastfmApiKey = lastfmSetting("musify.lastfmApiKey", "lastfm.apiKey")
+val lastfmSecret = lastfmSetting("musify.lastfmSecret", "lastfm.secret")
 
 android {
     namespace = "com.music.spotui"
     compileSdk = 36
 
     defaultConfig {
-        // Shipped identity: the release installs over app.musicfy.player and keeps its data.
+        // Shipped identity: the release installs over app.musify.player and keeps its data.
         // The code namespace above stays com.music.spotui.
-        applicationId = "app.musicfy.player"
+        applicationId = "app.musify.player"
         minSdk = 26
         targetSdk = 34
         versionCode = 15
         // The release number, as shown in Settings and in the names of the published APKs.
-        versionName = file("src/main/assets/spotishit-release").readText().trim()
+        versionName = file("src/main/assets/musify-release").readText().trim()
         buildConfigField("String", "SPICY_LYRICS_CLIENT_KEY", "\"$spicyLyricsClientKey\"")
         buildConfigField("String", "LASTFM_API_KEY", "\"$lastfmApiKey\"")
         buildConfigField("String", "LASTFM_SECRET", "\"$lastfmSecret\"")
@@ -126,7 +126,7 @@ android {
     // The update key exists only on the maintainer's machine (tools/ is not published). When it is
     // present, the quick build is signed with it directly, so the APK installs over the official
     // release without a separate signing pass; otherwise the quick build uses the debug key.
-    val updateKeystoreFile = rootProject.file("../tools/signing/spotishit-update.keystore")
+    val updateKeystoreFile = rootProject.file("../tools/signing/musify-update.keystore")
     if (updateKeystoreFile.isFile) {
         signingConfigs.create("update") {
             storeFile = updateKeystoreFile
@@ -147,7 +147,7 @@ android {
                 "proguard-rules.pro"
             )
             // The intermediate APK is debug-signed so it can be installed for checks.
-            // Release signing with tools/signing/spotishit-update.keystore is applied by
+            // Release signing with tools/signing/musify-update.keystore is applied by
             // tools/direct/inject.py --release after the APK is assembled.
             signingConfig = signingConfigs.getByName("debug")
         }
@@ -336,7 +336,7 @@ tasks.withType<Test>().configureEach {
     }
 }
 
-val bundleDjVoice = providers.gradleProperty("spotishit.bundleDjVoice")
+val bundleDjVoice = providers.gradleProperty("musify.bundleDjVoice")
     .map { it.toBoolean() }
     .getOrElse(false)
 
@@ -365,7 +365,7 @@ dependencies {
     // Pinned: DjVoicePack initialises this exact binding version for downloaded voice packs.
     compileOnly("com.microsoft.onnxruntime:onnxruntime-android:1.24.3")
     add("mobileImplementation", "com.microsoft.onnxruntime:onnxruntime-android:1.24.3")
-    // Spotishit for Wear OS: the Data Layer link to the watch app (phone build only).
+    // Musify for Wear OS: the Data Layer link to the watch app (phone build only).
     add("mobileImplementation", "com.google.android.gms:play-services-wearable:19.0.0")
     // Google's sign-in sheet for the Drive connection (phone build only, see drive/GoogleGrant).
     add("mobileImplementation", "com.google.android.gms:play-services-auth:22.0.0")
@@ -442,7 +442,7 @@ dependencies {
     // Unpacks the fonts to choose from and the bundled extensions (PackedAssets.kt in build-logic).
     implementation("org.tukaani:xz:1.13")
 
-    // Pure-Java QR code encoder/decoder for Spotishit TV pairing and mobile companion scanning.
+    // Pure-Java QR code encoder/decoder for Musify TV pairing and mobile companion scanning.
     implementation("com.google.zxing:core:3.5.3")
 
     //okhttp + timber (used by the ported YouTube streaming flow)
@@ -465,7 +465,7 @@ configurations.all {
 val directAbis = listOf("arm64-v8a", "armeabi-v7a")
 val directFlavors = listOf("mobile", "tv")
 val workspace = rootProject.projectDir.parentFile
-val updateKeystore = workspace.resolve("tools/signing/spotishit-update.keystore")
+val updateKeystore = workspace.resolve("tools/signing/musify-update.keystore")
 
 fun registerSignedRelease(
     name: String,
@@ -494,7 +494,7 @@ fun registerSignedRelease(
             args("--release")
         }
         if (phoneTest) {
-            inputs.file(workspace.resolve("tools/signing/spotishit-update.keystore"))
+            inputs.file(workspace.resolve("tools/signing/musify-update.keystore"))
         }
         inputs.files(apk, profile)
         inputs.file(rootProject.file("tools/direct/inject.py"))
@@ -542,13 +542,13 @@ fun registerMapping(name: String, flavor: String, file: File): TaskProvider<Stor
     }
 
 val phoneTestMapping = registerMapping(
-    "phone-test", "mobile", workspace.resolve("out-share/spotishit-phone-test-arm64-mapping.txt.gz"),
+    "phone-test", "mobile", workspace.resolve("out-share/musify-phone-test-arm64-mapping.txt.gz"),
 )
 
 val phoneVerification = registerSignedRelease(
     "phone-test", "packageMobileRelease",
     layout.buildDirectory.file("outputs/apk/mobile/release/app-mobile-arm64-v8a-release.apk").get().asFile,
-    workspace.resolve("out-share/spotishit-phone-test-arm64.apk"),
+    workspace.resolve("out-share/musify-phone-test-arm64.apk"),
     phoneTest = true,
 )
 
@@ -558,11 +558,11 @@ val phoneVerification = registerSignedRelease(
 val phoneTestDexMetadata = tasks.register("phoneTestDexMetadata", Exec::class) {
     dependsOn(phoneVerification)
     workingDir = workspace
-    val apk = workspace.resolve("out-share/spotishit-phone-test-arm64.apk")
+    val apk = workspace.resolve("out-share/musify-phone-test-arm64.apk")
     commandLine("python", "scripts/dex_metadata.py", apk.absolutePath)
     inputs.file(apk)
     inputs.file(workspace.resolve("scripts/dex_metadata.py"))
-    outputs.file(workspace.resolve("out-share/spotishit-phone-test-arm64.dm"))
+    outputs.file(workspace.resolve("out-share/musify-phone-test-arm64.dm"))
 }
 
 tasks.register("phoneTest") {
@@ -574,11 +574,11 @@ tasks.register("phoneTest") {
 // The quick phone build: the release code without R8 (the `quick` build type), for trying a change
 // on a device within seconds. The Android Gradle plugin signs it while packaging (with the update
 // key where that key exists, otherwise with the local debug key), so this task only copies it.
-// Install it with `adb install -r out-share/spotishit-phone-arm64.apk`.
+// Install it with `adb install -r out-share/musify-phone-arm64.apk`.
 val phoneQuick = tasks.register<CopyApk>("copyQuickPhoneApk") {
     dependsOn("packageMobileQuick")
     apk.set(layout.buildDirectory.file("outputs/apk/mobile/quick/app-mobile-arm64-v8a-quick.apk"))
-    target.set(workspace.resolve("out-share/spotishit-phone-arm64.apk"))
+    target.set(workspace.resolve("out-share/musify-phone-arm64.apk"))
 }
 
 /** Copies one APK to a fixed location outside the build directory. */
@@ -598,7 +598,7 @@ abstract class CopyApk : DefaultTask() {
 
 tasks.register("phone") {
     dependsOn(phoneQuick)
-    description = "Builds the quick ARM64 phone APK (release code without R8) into out-share/spotishit-phone-arm64.apk."
+    description = "Builds the quick ARM64 phone APK (release code without R8) into out-share/musify-phone-arm64.apk."
     group = "build"
 }
 
@@ -622,16 +622,16 @@ tasks.register("assembleWithDirect") {
 
 // Collects the four signed release APKs (phone and TV, 64-bit and 32-bit ARM) under
 // out-share/public with the names used on the download page:
-// spotishit-<release>-<phone|tv>-<arm64|armv7>.apk, where <release> is assets/spotishit-release.
+// musify-<release>-<phone|tv>-<arm64|armv7>.apk, where <release> is assets/musify-release.
 // The mapping file of the phone APKs and the one of the TV APKs are stored with them.
 val publicMappings = listOf("phone" to "mobile", "tv" to "tv").map { (form, flavor) ->
-    val release = file("src/main/assets/spotishit-release").readText().trim()
-    registerMapping(form, flavor, workspace.resolve("out-share/public/spotishit-$release-$form-mapping.txt.gz"))
+    val release = file("src/main/assets/musify-release").readText().trim()
+    registerMapping(form, flavor, workspace.resolve("out-share/public/musify-$release-$form-mapping.txt.gz"))
 }
 tasks.register<Copy>("publicRelease") {
     dependsOn("testMobileReleaseUnitTest", "testTvReleaseUnitTest")
     dependsOn(assembleMobileWithDirect, assembleTvWithDirect)
-    val release = file("src/main/assets/spotishit-release").readText().trim()
+    val release = file("src/main/assets/musify-release").readText().trim()
     dependsOn(publicMappings)
     val apkDirectory = layout.buildDirectory.dir("outputs/apk").get().asFile
     from(apkDirectory) {
@@ -639,7 +639,7 @@ tasks.register<Copy>("publicRelease") {
         eachFile {
             val form = if (relativePath.segments.first() == "tv") "tv" else "phone"
             val abi = if (name.contains("arm64-v8a")) "arm64" else "armv7"
-            relativePath = RelativePath(true, "spotishit-$release-$form-$abi.apk")
+            relativePath = RelativePath(true, "musify-$release-$form-$abi.apk")
         }
         includeEmptyDirs = false
     }

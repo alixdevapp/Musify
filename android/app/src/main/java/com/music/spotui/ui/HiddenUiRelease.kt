@@ -56,7 +56,7 @@ import java.lang.ref.WeakReference
  * cannot be read, the activity is kept.
  */
 object HiddenUiRelease {
-    private const val TAG = "SpotishitHiddenUi"
+    private const val TAG = "MusifyHiddenUi"
 
     /** Time the app must stay hidden before its activity is released. */
     private const val HIDDEN_MS = 30_000L

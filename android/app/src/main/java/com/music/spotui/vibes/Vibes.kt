@@ -139,11 +139,11 @@ data class VibeSettings(
 class Holiday(val name: String, val particles: Particles, val decor: Decor, val snowcap: Boolean)
 
 /**
- * Stores the Vibes choices (preferences `spotishit_vibes`) and exposes them as Compose state, so
+ * Stores the Vibes choices (preferences `musify_vibes`) and exposes them as Compose state, so
  * every screen that reads [current] follows a change at once without restarting the app.
  */
 object Vibes {
-    private const val PREFS = "spotishit_vibes"
+    private const val PREFS = "musify_vibes"
 
     /**
      * Version of the stored choices. Version 2 made falling effects opt-in and covers still.
@@ -165,7 +165,7 @@ object Vibes {
     val current: VibeSettings get() = state.let { if (it.enabled) it else standard(it) }
 
     /**
-     * Spotishit's standard look, shown while Vibes are off: no falling effects, decorations or
+     * Musify's standard look, shown while Vibes are off: no falling effects, decorations or
      * snow, classic buttons, no tap animation, instant song changes and no like hearts or tab
      * bounce. Vibrate on taps is a separate preference of the listener and is kept from [s].
      */

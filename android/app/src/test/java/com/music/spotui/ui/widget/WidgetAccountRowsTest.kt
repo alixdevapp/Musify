@@ -42,7 +42,7 @@ class WidgetAccountRowsTest {
 
     private val context: Context = RuntimeEnvironment.getApplication()
 
-    private fun widgetPrefs() = context.getSharedPreferences("spotishit_widget", Context.MODE_PRIVATE)
+    private fun widgetPrefs() = context.getSharedPreferences("musify_widget", Context.MODE_PRIVATE)
 
     private val feed = HomeFeedModel(
         sections = listOf(HomeSection("Jump back in", listOf(HomeItem.Playlist("Mix", "", "", id = "pl-1")))),
@@ -144,11 +144,11 @@ class WidgetAccountRowsTest {
     @Test
     fun renderReadBeforeAnAccountChangeIsNotSent() {
         val generation = HomeCache.generation()
-        assertTrue(SpotishitWidgets.renderStillCurrent(generation))
+        assertTrue(MusifyWidgets.renderStillCurrent(generation))
         // Account B signs in while a render that read account A's rows is being built.
         SpotifySession.replaceSession(context, "cookie-widget-b")
         Thread.sleep(200)
-        assertFalse("the render is dropped and drawn again", SpotishitWidgets.renderStillCurrent(generation))
-        assertTrue(SpotishitWidgets.renderStillCurrent(HomeCache.generation()))
+        assertFalse("the render is dropped and drawn again", MusifyWidgets.renderStillCurrent(generation))
+        assertTrue(MusifyWidgets.renderStillCurrent(HomeCache.generation()))
     }
 }

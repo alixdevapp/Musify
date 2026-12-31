@@ -44,7 +44,7 @@ import org.xmlpull.v1.XmlPullParser
  */
 internal object PodcastFeeds {
     private const val TAG = "PodcastFeeds"
-    private const val PREFS = "spotishit_podcasts"
+    private const val PREFS = "musify_podcasts"
     private const val FEED_PREFIX = "feed_"
     private const val INDEX_TTL_MS = 30L * 60_000L
     private const val MISS_TTL_MS = 6L * 60L * 60_000L
@@ -52,7 +52,7 @@ internal object PodcastFeeds {
     // Feed indexes kept at once; each can hold hundreds of episodes.
     private const val MAX_INDEXES = 8
     private const val MAX_FEEDS_TRIED = 2
-    private const val USER_AGENT = "Musicfy podcast player"
+    private const val USER_AGENT = "Musify podcast player"
 
     /** One episode read from a feed. [key] is the normalized title. */
     data class Entry(

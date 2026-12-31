@@ -52,9 +52,9 @@ import org.json.JSONObject;
 public final class AutoBackup {
     private AutoBackup() {}
 
-    private static final String TAG = "SpotishitBackup";
-    static final String PREFS = "spotishit_auto_backup";
-    static final String FILE_NAME = "spotishit-settings-auto.json";
+    private static final String TAG = "MusifyBackup";
+    static final String PREFS = "musify_auto_backup";
+    static final String FILE_NAME = "musify-settings-auto.json";
     private static final int JOB_ID = 0x5E1EA7;
     static final long REFRESH_MS = TimeUnit.DAYS.toMillis(7);
 
@@ -206,7 +206,7 @@ public final class AutoBackup {
                 }
             }
             notifyListener();
-        }, "spotishit-backup").start();
+        }, "musify-backup").start();
     }
 
     private static void notifyListener() {
@@ -235,7 +235,7 @@ public final class AutoBackup {
         long now = System.currentTimeMillis();
         if (!force && !due(now, p.getLong("last", 0L), p.getString("hash", ""), hash)) return Result.UNCHANGED;
         if (!hasAccess(app, uri)) {
-            p.edit().putString("error", "Musicfy can't reach the backup file any more. Choose it again.").apply();
+            p.edit().putString("error", "Musify can't reach the backup file any more. Choose it again.").apply();
             return Result.NO_ACCESS;
         }
         byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
@@ -243,11 +243,11 @@ public final class AutoBackup {
             writeFully(app.getContentResolver(), uri, bytes);
         } catch (FileNotFoundException | SecurityException error) {
             Log.w(TAG, "backup file unavailable: " + error.getClass().getSimpleName());
-            p.edit().putString("error", "Musicfy can't reach the backup file any more. Choose it again.").apply();
+            p.edit().putString("error", "Musify can't reach the backup file any more. Choose it again.").apply();
             return Result.MISSING;
         } catch (Throwable error) {
             Log.w(TAG, "backup failed: " + error.getClass().getSimpleName());
-            p.edit().putString("error", "The last backup didn't finish. Musicfy tries again tomorrow.").apply();
+            p.edit().putString("error", "The last backup didn't finish. Musify tries again tomorrow.").apply();
             return Result.FAILED;
         }
         p.edit().putLong("last", now).putString("hash", hash).remove("error").apply();

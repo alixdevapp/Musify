@@ -20,7 +20,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 fun LazyListScope.supportCard() {
     val stage = GithubNudge.dueStage()
     if (stage == GithubNudge.NONE) return
-    val name = if (stage == GithubNudge.DISCORD) "spotishit-discord-nudge" else "spotishit-github-nudge"
+    val name = if (stage == GithubNudge.DISCORD) "musify-discord-nudge" else "musify-github-nudge"
     // The card is a platform view that takes the colours and fonts once, so a new look makes a new card.
     item("$name-${Restyle.count()}") {
         AndroidView(factory = { context -> GithubNudge.build(context, stage) }, modifier = Modifier.fillMaxWidth())

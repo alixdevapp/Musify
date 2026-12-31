@@ -1212,7 +1212,7 @@ class OrpheonEngine(
         fun post(): Boolean = post(null)
     }
 
-    /** `myspoti.ui.refresh(surface)`: asks Spotishit to ask the extension's blocks again. */
+    /** `myspoti.ui.refresh(surface)`: asks Musify to ask the extension's blocks again. */
     inner class Ui {
         fun refresh(surface: Any?) {
             val name = jsToKotlin(surface)?.toString().orEmpty()

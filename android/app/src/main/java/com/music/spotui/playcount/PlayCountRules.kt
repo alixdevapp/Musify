@@ -18,7 +18,7 @@ import kotlin.math.abs
  * milliseconds.
  */
 object PlayCountRules {
-    /** The page is moved to Spotishit's position when the two differ by more than this. */
+    /** The page is moved to Musify's position when the two differ by more than this. */
     const val DRIFT_MS = 3_000L
 
     /** Two alignments of the page are at least this far apart. */
@@ -33,7 +33,7 @@ object PlayCountRules {
     /** Track starts closer together than this (fast skips) are sent to the page as one. */
     const val START_DELAY_MS = 400L
 
-    /** How many times one track is started on the page before it plays on Spotishit alone. */
+    /** How many times one track is started on the page before it plays on Musify alone. */
     const val MAX_STARTS = 3
 
     /** The page is closed this long after the last mirrored song, to free its memory. */
@@ -78,7 +78,7 @@ object PlayCountRules {
     /** [skipReason] when Android's Data Saver holds background data on a metered network. */
     const val REASON_DATA_SAVER = "Data Saver is on"
 
-    /** The start of [skipReason] when Spotishit plays at a speed the page does not follow. */
+    /** The start of [skipReason] when Musify plays at a speed the page does not follow. */
     const val REASON_SPEED_PREFIX = "playback speed "
 
     /**
@@ -120,9 +120,9 @@ object PlayCountRules {
         !inGrace && !ad && !paused && pageUri != null && pageUri.startsWith("spotify:track:") && pageUri != wantUri
 
     /**
-     * The page went on to the song Spotishit plays next, a little before Spotishit did: both hold
+     * The page went on to the song Musify plays next, a little before Musify did: both hold
      * the same list, and their ends of a song are not at the same moment. The page is then left
-     * playing, and Spotishit arrives at that song within [AHEAD_MS].
+     * playing, and Musify arrives at that song within [AHEAD_MS].
      */
     fun aheadOfLocal(pageUri: String?, nextUri: String?, remainingMs: Long): Boolean =
         pageUri != null && pageUri == nextUri && remainingMs <= AHEAD_MS
@@ -134,7 +134,7 @@ object PlayCountRules {
      * Whether the page is stopped just before its song ends. Its player would go on by itself, to
      * [pageNext] (null when that is Spotify's choice: its own shuffle order, or related songs after
      * a single one), and that song would be added to the account's history although nobody heard it.
-     * The page plays on when [pageNext] is also what Spotishit plays next, and when it repeats its song.
+     * The page plays on when [pageNext] is also what Musify plays next, and when it repeats its song.
      */
     fun stopsAtEnd(pageNext: String?, localNext: String?, repeatsSong: Boolean): Boolean =
         !repeatsSong && (pageNext == null || pageNext != localNext)
@@ -146,13 +146,13 @@ object PlayCountRules {
     fun untilStop(positionMs: Long, durationMs: Long, rate: Float): Long =
         ((durationMs - STOP_BEFORE_END_MS - positionMs).coerceAtLeast(0L) / rate.coerceAtLeast(0.25f)).toLong()
 
-    /** Whether a page that stopped at the end of its song plays on, because Spotishit went back in that song. */
+    /** Whether a page that stopped at the end of its song plays on, because Musify went back in that song. */
     fun playsOnAfterStop(localMs: Long, durationMs: Long): Boolean = durationMs - localMs >= AGAIN_LEFT_MS
 
     /**
      * Whether what the page plays is paused before a song is started there. A start takes a moment,
      * and longer when Spotify refuses it; until then the page would play on. On the [first] try the
-     * song that Spotishit just left ([left]) may play until the new one takes its place.
+     * song that Musify just left ([left]) may play until the new one takes its place.
      */
     fun stopsBeforeStart(pageUri: String?, wantUri: String, left: String?, ad: Boolean, paused: Boolean, first: Boolean): Boolean =
         wentOnByItself(pageUri, wantUri, ad, paused, inGrace = false) && !(first && pageUri == left)
@@ -161,8 +161,8 @@ object PlayCountRules {
     const val WRONG_START_MS = 1_000L
 
     /**
-     * Whether a song that is loading on Spotishit still counts as playing for the page. A seek, a
-     * skip or a slow connection keeps Spotishit loading for a moment; pausing the page each time
+     * Whether a song that is loading on Musify still counts as playing for the page. A seek, a
+     * skip or a slow connection keeps Musify loading for a moment; pausing the page each time
      * would show as a pause on the listener's other devices.
      */
     fun loadingCounts(loadingSinceMs: Long, now: Long): Boolean = loadingSinceMs > 0L && now - loadingSinceMs < LOADING_HOLD_MS
@@ -174,7 +174,7 @@ object PlayCountRules {
     const val FRESH_MS = 10_000L
 
     /**
-     * Whether the page has been loading its song for so long, while the song plays on Spotishit,
+     * Whether the page has been loading its song for so long, while the song plays on Musify,
      * that it is started there again. Moving the page's position does not end such a wait.
      */
     fun stalled(loadingSinceMs: Long, now: Long): Boolean = loadingSinceMs > 0L && now - loadingSinceMs >= STALL_MS
@@ -183,7 +183,7 @@ object PlayCountRules {
     const val STALL_MS = 12_000L
 
     /**
-     * A page that lost Spotishit's song gets it again at most this often, and only while at least
+     * A page that lost Musify's song gets it again at most this often, and only while at least
      * [AGAIN_LEFT_MS] of the song is left.
      */
     const val AGAIN_GAP_MS = 30_000L
@@ -200,7 +200,7 @@ object PlayCountRules {
     const val ASKED_MS = 5_000L
 
     /**
-     * While Spotishit plays a song that had begun on the page, no device plays anything on the
+     * While Musify plays a song that had begun on the page, no device plays anything on the
      * account for this long: the song is started on the page again. The page had shown what another
      * device of the phone played, for example after the connection came back.
      */
@@ -214,7 +214,7 @@ object PlayCountRules {
      * Whether a pause, resume or seek may be sent to the page. The page's player controls act on the
      * account's active device, so while another device is the active one they would change that
      * device's playback. [pageActive] is the page's last word on it (null: not known yet), and
-     * [playsElsewhere] what Spotishit's own Connect device was told, which can be earlier.
+     * [playsElsewhere] what Musify's own Connect device was told, which can be earlier.
      */
     fun mayControl(pageActive: Boolean?, playsElsewhere: Boolean): Boolean = pageActive != false && !playsElsewhere
 

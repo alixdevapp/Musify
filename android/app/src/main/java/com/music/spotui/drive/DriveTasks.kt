@@ -28,7 +28,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 
 /** The lists whose songs are kept in Google Drive; their new songs follow by themselves ([DriveTasks]). */
-internal object DriveLists : KeptLists("spotishit_drive_lists", { DriveJobs.listsChanged(it) })
+internal object DriveLists : KeptLists("musify_drive_lists", { DriveJobs.listsChanged(it) })
 
 /**
  * The work with Google Drive that nobody waits for: [DriveJob] and the night
@@ -36,7 +36,7 @@ internal object DriveLists : KeptLists("spotishit_drive_lists", { DriveJobs.list
  * cancelled, and returns whether it was finished.
  */
 internal object DriveTasks {
-    private const val TAG = "SpotishitDrive"
+    private const val TAG = "MusifyDrive"
 
     /** A list that is kept in Drive is read again after this time. */
     private val LIST_PAUSE_MS = TimeUnit.HOURS.toMillis(6)
@@ -195,5 +195,5 @@ internal object DriveNotFound {
     fun contains(context: Context, trackId: String): Boolean =
         System.currentTimeMillis() - prefs(context).getLong(trackId, 0L) < PAUSE_MS
 
-    private fun prefs(context: Context) = context.getSharedPreferences("spotishit_drive_not_found", Context.MODE_PRIVATE)
+    private fun prefs(context: Context) = context.getSharedPreferences("musify_drive_not_found", Context.MODE_PRIVATE)
 }

@@ -20,7 +20,7 @@ import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Measures everything Spotishit keeps in its private storage, the total that Android shows as
+ * Measures everything Musify keeps in its private storage, the total that Android shows as
  * "User data" plus "Cache" on the app's storage page, sorts it into groups and keeps the
  * groups that can give way within the storage limit chosen in Settings.
  *
@@ -34,7 +34,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object StorageBudget {
 
-    private const val TAG = "SpotishitStorage"
+    private const val TAG = "MusifyStorage"
 
     // Decimal units, as on Android's storage page and in [CacheSettings].
     private const val MB: Long = 1_000_000L
@@ -49,7 +49,7 @@ object StorageBudget {
         WEB("Web player cache"),
         /**
          * Files that extensions keep in their own cache folders (`files/extensions/<id>/data/cache`),
-         * such as songs they prepared. Spotishit keeps its own copy of played songs, so these are
+         * such as songs they prepared. Musify keeps its own copy of played songs, so these are
          * held to [extensionCacheShareBytes] together.
          */
         EXTENSION_CACHE("Extension caches"),
@@ -402,7 +402,7 @@ object StorageBudget {
             SONG_COPIES.any(name::startsWith)
 
     /** What the names of songs begin with that are written for Google Drive, get tags or lyrics, or move to another folder. */
-    private val SONG_COPIES = listOf("drive-", "spotishit-tags-", "spotishit-lyrics-", "folder-lyrics-", "folder-move-")
+    private val SONG_COPIES = listOf("drive-", "musify-tags-", "musify-lyrics-", "folder-lyrics-", "folder-move-")
 
     /**
      * What the names of folders begin with in which one download is prepared, or an update of the app.

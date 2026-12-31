@@ -47,7 +47,7 @@ import java.net.URL
  * requests, which would wait on the same worker threads that run this one.
  */
 object MosaicArtwork {
-    private const val TAG = "SpotishitMosaic"
+    private const val TAG = "MusifyMosaic"
 
     /** Side of one quarter of a drawn cover, in pixels; the cover is twice as wide. */
     private const val TILE = 320

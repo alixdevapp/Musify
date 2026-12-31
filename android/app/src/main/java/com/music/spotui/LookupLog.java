@@ -20,13 +20,13 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * <p>Several framework components reach Compose and application code by name. When a name no longer
  * exists the lookup returns a default value and the screen quietly differs from the shipped build,
- * so the failures are written to logcat under the {@code SpotishitLookup} tag. Every distinct
+ * so the failures are written to logcat under the {@code MusifyLookup} tag. Every distinct
  * description is written once: a healthy run logs nothing, and a broken name costs one string
  * comparison after it has been reported.</p>
  */
 public final class LookupLog {
     /** Logcat tag used by every failed lookup. */
-    public static final String TAG = "SpotishitLookup";
+    public static final String TAG = "MusifyLookup";
     private static final int LIMIT = 512;
     private static final Set<String> REPORTED = ConcurrentHashMap.newKeySet();
 

@@ -199,7 +199,7 @@ final class SettingsResults {
             case "Account" -> "account";
             case "Language" -> "language";
             case "Extensions" -> "extensions";
-            case "Musicfy TV" -> "tv";
+            case "Musify TV" -> "tv";
             default -> "about";
         });
     }

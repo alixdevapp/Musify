@@ -33,7 +33,7 @@ object LocalNetworkAccess {
     /** What an extension is told when a request is not sent. */
     const val REFUSED = "Extensions may not use the local network now"
 
-    private const val PREFS = "spotishit_extension_network"
+    private const val PREFS = "musify_extension_network"
     private const val KEY = "local"
 
     @Volatile

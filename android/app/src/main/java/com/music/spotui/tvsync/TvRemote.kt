@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 
 /**
- * Remote control of Spotishit TV from the paired phone.
+ * Remote control of Musify TV from the paired phone.
  *
  * The TV's pairing server hands authenticated, decrypted command objects to [handle]. Playback
  * commands run on the main thread, where the player lives. Queue-level commands (next, previous,
@@ -140,7 +140,7 @@ object TvRemote {
     }
 
     /** Name of the preference file that holds the sound settings (equalizer, effects, speed). */
-    const val SOUND_PREFS = "spotishit_sound"
+    const val SOUND_PREFS = "musify_sound"
 
     /** Serialises every sound setting of this device for a `sound` command. */
     fun soundPrefsToJson(context: Context): JSONObject {

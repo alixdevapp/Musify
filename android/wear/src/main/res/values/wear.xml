@@ -12,6 +12,6 @@
 <!-- The watch app's Data Layer capability, so the phone app can tell that it is installed. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@array/android_wear_capabilities">
     <string-array name="android_wear_capabilities">
-        <item>spotishit_watch</item>
+        <item>musify_watch</item>
     </string-array>
 </resources>

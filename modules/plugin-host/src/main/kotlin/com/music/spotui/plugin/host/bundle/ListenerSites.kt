@@ -24,7 +24,7 @@ import org.json.JSONArray
  * the host's private preferences and are removed with [revoke] or [clear].
  */
 object ListenerSites {
-    private const val PREFS = "spotishit_listener_sites"
+    private const val PREFS = "musify_listener_sites"
     private const val MAX_HOSTS = 8
 
     /**
@@ -38,7 +38,7 @@ object ListenerSites {
             ?: return Result.failure(IllegalArgumentException("That address is not valid"))
         val scheme = uri.scheme?.lowercase(Locale.ROOT).orEmpty()
         if (scheme == "http") {
-            return Result.failure(IllegalArgumentException("Use an https:// address. Musicfy sends passwords only over encrypted connections"))
+            return Result.failure(IllegalArgumentException("Use an https:// address. Musify sends passwords only over encrypted connections"))
         }
         if (scheme != "https") return Result.failure(IllegalArgumentException("The address must start with https://"))
         if (!uri.rawUserInfo.isNullOrEmpty()) {

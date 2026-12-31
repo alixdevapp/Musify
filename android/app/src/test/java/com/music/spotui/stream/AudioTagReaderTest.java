@@ -38,7 +38,7 @@ public final class AudioTagReaderTest {
     public void readsFlacVorbisCommentsAndStreamInfo() throws Exception {
         File flac = temp.newFile("sample.flac");
         ByteArrayOutputStream comments = new ByteArrayOutputStream();
-        String vendor = "spotishit-test";
+        String vendor = "musify-test";
         writeLe32(comments, vendor.length());
         comments.write(vendor.getBytes(StandardCharsets.UTF_8));
         String[] entries = {

@@ -42,7 +42,7 @@ import org.json.JSONObject
  */
 object ShowDates {
     private const val TAG = "ShowDates"
-    private const val PREFS = "spotishit_podcasts"
+    private const val PREFS = "musify_podcasts"
     private const val KEY = "show_dates"
     private const val REFRESH_MS = 5L * 60_000L
     /** Without a feed, dates are read again after this time. */

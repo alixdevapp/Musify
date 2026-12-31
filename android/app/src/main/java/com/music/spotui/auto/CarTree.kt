@@ -105,7 +105,7 @@ class CarTree(
     // Root
 
     /** The library root. */
-    fun root(): MediaItem = folder(CarIds.ROOT, "Musicfy")
+    fun root(): MediaItem = folder(CarIds.ROOT, "Musify")
 
     /**
      * The extras returned with the root: by default folders show as a grid and songs as a list.
@@ -804,7 +804,7 @@ class CarTree(
     }
 
     private companion object {
-        const val TAG = "SpotishitCar"
+        const val TAG = "MusifyCar"
         const val HOME_RECENTS = 8
         const val HOME_SHELVES = 6
         const val HOME_PER_SHELF = 10

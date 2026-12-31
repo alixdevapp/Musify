@@ -61,10 +61,10 @@ object PhoneStreamRelay {
     private const val MAX_SESSIONS = 4
 
     /** Response header naming the sources the phone tried without a stream, comma separated. */
-    const val HEADER_TRIED = "X-Spotishit-Tried"
+    const val HEADER_TRIED = "X-Musify-Tried"
 
     /** Response header naming the next source in the phone's order that the TV should use itself. */
-    const val HEADER_NEXT = "X-Spotishit-Next"
+    const val HEADER_NEXT = "X-Musify-Next"
 
     /** What a resolution attempt found when it found no stream. */
     private class Outcome {
@@ -89,7 +89,7 @@ object PhoneStreamRelay {
     private val sessions = ConcurrentHashMap<String, Session>()
 
     // Loads the start of a newly resolved stream into the phone's cache, one at a time.
-    private val warmer = Workers.single("Spotishit-relay-warm")
+    private val warmer = Workers.single("Musify-relay-warm")
     private const val WARM_BYTES = 1L shl 20
 
     // Drops written bytes; used when only the cache should be filled (works on every API level).

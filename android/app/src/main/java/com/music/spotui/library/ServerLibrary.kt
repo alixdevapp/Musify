@@ -21,7 +21,7 @@ import com.music.spotui.plugin.api.v1.StreamResult
 import com.music.spotui.plugin.host.PluginHostError
 import com.music.spotui.plugin.host.PluginHostResult
 import com.music.spotui.plugin.host.bundle.ListenerSites
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.SongSources
 import java.io.File
 import java.io.IOException
@@ -40,7 +40,7 @@ import kotlinx.coroutines.withContext
  * right before playing it, through [resolve], and keeps what it reads in the playback cache.
  */
 object ServerLibrary {
-    private const val TAG = "SpotishitServers"
+    private const val TAG = "MusifyServers"
     const val PREFIX = "server:"
     private const val ART_DIR = "server-art"
     private const val ART_MAX_FILES = 400
@@ -60,7 +60,7 @@ object ServerLibrary {
     /** The library extensions that are enabled and approved for the library capability. */
     @JvmStatic
     fun sources(context: Context): List<Source> {
-        val host = SpotishitPlugins.host ?: return emptyList()
+        val host = MusifyPlugins.host ?: return emptyList()
         return host.catalog.plugins.value.filter { plugin ->
             (plugin.capabilities and PluginContract.Capability.CAP_LIBRARY) != 0 &&
                 host.trustStore.isPluginEnabled(plugin) &&
@@ -117,7 +117,7 @@ object ServerLibrary {
      * has listed that folder, so a server connected earlier stays when the sign-in is wrong.
      */
     suspend fun connect(context: Context, pluginId: String, address: String, user: String, password: String): Result<Unit> {
-        val host = SpotishitPlugins.host ?: return Result.failure(IllegalStateException("Extensions are not ready yet"))
+        val host = MusifyPlugins.host ?: return Result.failure(IllegalStateException("Extensions are not ready yet"))
         val appContext = context.applicationContext
         val before = ListenerSites.hosts(appContext, pluginId)
         val granted = ListenerSites.grant(appContext, pluginId, address.trim()).getOrElse { return Result.failure(it) }
@@ -156,7 +156,7 @@ object ServerLibrary {
 
     /** Removes the server of [pluginId]: its address, sign-in and allowed hosts. */
     suspend fun disconnect(context: Context, pluginId: String) {
-        val host = SpotishitPlugins.host
+        val host = MusifyPlugins.host
         host?.dispatcher?.updateSettingString(pluginId, PluginContract.Library.SETTING_SERVER_URL, "")
         ListenerSites.clear(context.applicationContext, pluginId)
     }
@@ -179,7 +179,7 @@ object ServerLibrary {
      */
     suspend fun resolve(query: String, tier: String): Result<StreamResult> {
         val (pluginId, itemId) = parse(query) ?: return Result.failure(IllegalArgumentException("Not a server song"))
-        val host = SpotishitPlugins.host ?: return Result.failure(IllegalStateException("Extensions are not ready yet"))
+        val host = MusifyPlugins.host ?: return Result.failure(IllegalStateException("Extensions are not ready yet"))
         val request = Bundle().apply { putString(PluginContract.Library.EXTRA_QUALITY, tier) }
         return when (val result = host.dispatcher.resolveLibraryTrack(pluginId, itemId, request)) {
             is PluginHostResult.Success -> Result.success(result.value)
@@ -205,7 +205,7 @@ object ServerLibrary {
         val dir = File(context.cacheDir, ART_DIR)
         val file = File(dir, digest("$pluginId\n$artworkId") + ".img")
         if (file.isFile && file.length() > 0L) return file
-        val host = SpotishitPlugins.host ?: return null
+        val host = MusifyPlugins.host ?: return null
         val answer = host.dispatcher.libraryArtwork(pluginId, artworkId)
         val descriptor = (answer as? PluginHostResult.Success)?.value ?: return null
         return withContext(Dispatchers.IO) {
@@ -278,7 +278,7 @@ object ServerLibrary {
     private suspend fun call(
         block: suspend (com.music.spotui.plugin.host.dispatch.PluginDispatcher) -> PluginHostResult<List<LibraryItem>>,
     ): Result<List<LibraryItem>> {
-        val host = SpotishitPlugins.host ?: return Result.failure(IllegalStateException("Extensions are not ready yet"))
+        val host = MusifyPlugins.host ?: return Result.failure(IllegalStateException("Extensions are not ready yet"))
         return when (val result = block(host.dispatcher)) {
             is PluginHostResult.Success -> Result.success(result.value)
             is PluginHostResult.Failure -> Result.failure(IllegalStateException(describe(result.error)))

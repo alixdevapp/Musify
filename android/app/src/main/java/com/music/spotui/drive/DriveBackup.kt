@@ -20,7 +20,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 /**
  * One file of a phone's backup. [kind] marks it in Drive, and [file] ends its name there. The pages
  * call it [title] and show the line icon [icon]. A [hidden] one lies in the part of the account
- * that only the app can read, so that sharing the folder "Spotishit" never shares it. A part that
+ * that only the app can read, so that sharing the folder "Musify" never shares it. A part that
  * changes all the time is saved again after [pauseMs].
  */
 internal abstract class BackupPart(
@@ -49,7 +49,7 @@ internal abstract class BackupPart(
  * the phone goes on with what it has or takes the parts of another backup.
  */
 internal object DriveBackup {
-    private const val TAG = "SpotishitDrive"
+    private const val TAG = "MusifyDrive"
     private const val DEVICE = "device"
     private const val MODEL = "model"
     private const val NAME = "phone"

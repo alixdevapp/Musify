@@ -59,10 +59,10 @@ data class BookRef(val id: String, val title: String, val author: String, val co
  * recording and are reported as such; nothing else is searched for them.
  */
 object FreeAudiobooks {
-    private const val TAG = "SpotishitAudiobooks"
+    private const val TAG = "MusifyAudiobooks"
     /** The queue entry prefix of a free audiobook chapter. */
     const val PREFIX = "audiobook:"
-    private const val PREFS = "spotishit_audiobooks"
+    private const val PREFS = "musify_audiobooks"
     private const val DIR = "audiobooks"
     private const val MATCH_TTL_MS = 30L * 24 * 3_600_000L
     private const val MISS_TTL_MS = 3L * 24 * 3_600_000L

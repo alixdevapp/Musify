@@ -22,7 +22,7 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 
 final class PlaybackVault {
-    private static final String ALIAS = "spotishit.spotify.playback.v1";
+    private static final String ALIAS = "musify.spotify.playback.v1";
     private PlaybackVault() { }
     private static SecretKey key() throws Exception {
         KeyStore store = KeyStore.getInstance("AndroidKeyStore"); store.load(null);

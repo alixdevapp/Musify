@@ -156,7 +156,7 @@ object HistoryImporter {
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     private const val TAG = "ReplayImport"
-    private const val PREFS = "spotishit_replay"
+    private const val PREFS = "musify_replay"
     private const val KEY_FORMAT = "history_import_format"
     private const val KEY_ATTEMPTS = "history_import_attempts"
     private const val KEY_ATTEMPT_FORMAT = "history_import_attempt_format"

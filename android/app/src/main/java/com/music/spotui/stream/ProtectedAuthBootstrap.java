@@ -172,7 +172,7 @@ final class ProtectedAuthBootstrap {
         boolean remote(String str) {
             if (!str.isEmpty() && str.length() < 16384 && str.indexOf(59) < 0 && str.indexOf(13) < 0 && str.indexOf(10) < 0) {
                 try {
-                    Intent intentPutExtra = new Intent(this.context, (Class<?>) ProtectedAuthService.class).setData(Uri.parse("spotishit-auth://primary/" + this.begun + "/" + System.identityHashCode(this))).putExtra("cookie", str).putExtra("receiver", new ResultReceiver(ProtectedAuthBootstrap.MAIN) {
+                    Intent intentPutExtra = new Intent(this.context, (Class<?>) ProtectedAuthService.class).setData(Uri.parse("musify-auth://primary/" + this.begun + "/" + System.identityHashCode(this))).putExtra("cookie", str).putExtra("receiver", new ResultReceiver(ProtectedAuthBootstrap.MAIN) {
                         @Override
                         protected void onReceiveResult(int i, Bundle bundle) {
                             Job.this.received(i, bundle);

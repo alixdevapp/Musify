@@ -42,7 +42,7 @@ class HostIntroCache(
     private val lock = Any()
     private val inFlight = ConcurrentHashMap<String, Boolean>()
     private val writerThreads: ExecutorService = Executors.newCachedThreadPool { runnable ->
-        Thread(runnable, "spotishit-intro-cache-${threadSeq.incrementAndGet()}").apply { isDaemon = true }
+        Thread(runnable, "musify-intro-cache-${threadSeq.incrementAndGet()}").apply { isDaemon = true }
     }
 
     init {

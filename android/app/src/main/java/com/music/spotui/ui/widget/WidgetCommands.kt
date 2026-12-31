@@ -167,7 +167,7 @@ internal object WidgetCommands {
         }, ContextCompat.getMainExecutor(app))
     }
 
-    private const val TAG = "SpotishitWidgets"
+    private const val TAG = "MusifyWidgets"
     private const val RELEASE_DELAY_MS = 1000L
     private const val MAX_START_WAIT_MS = 30000L
     private val STARTS_PLAYBACK = setOf(TOGGLE, PLAY_ITEM, PLAY_TRACKS, DJ, NEXT, PREVIOUS, SKIP_TO)
@@ -182,7 +182,7 @@ class WidgetActionReceiver : BroadcastReceiver() {
         if (intent.action == WidgetRefreshPlan.ACTION_REFRESH) {
             val pending = goAsync()
             if (WidgetRefreshPlan.showsHome(context)) com.music.spotui.MyApplication.instance.loadHome()
-            SpotishitWidgets.refresh(context) { runCatching { pending.finish() } }
+            MusifyWidgets.refresh(context) { runCatching { pending.finish() } }
             return
         }
         val args = intent.extras ?: return

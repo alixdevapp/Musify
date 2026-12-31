@@ -16,12 +16,12 @@ import com.music.spotui.plugin.api.PluginContract
 import com.music.spotui.plugin.host.dispatch.OrderAdvice
 import com.music.spotui.plugin.host.registry.ProviderCapability
 import com.music.spotui.plugin.host.registry.ProviderDefaults
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.Lang
 import java.util.Locale
 
 /**
- * The playback order Spotishit recommends from what it measured on this phone (see
+ * The playback order Musify recommends from what it measured on this phone (see
  * [OrderAdvice] and [com.music.spotui.plugin.host.dispatch.SourceTimings]).
  *
  * Recommendations are made for the High tier and the Lossless tier. The Wi-Fi and Mobile data
@@ -56,7 +56,7 @@ object OrderRecommendations {
         val lossless: Boolean,
     )
 
-    private const val PREFS = "spotishit_order_advice"
+    private const val PREFS = "musify_order_advice"
     private const val KEY_DISMISSED = "dismissed"
 
     /** Tiers with recommendations: High always, the lossless tier once a lossless source is installed. */
@@ -67,7 +67,7 @@ object OrderRecommendations {
 
     /** The current recommendation for [tier], or null when the order is already the fastest. */
     fun recommend(tier: String): Recommendation? {
-        val host = SpotishitPlugins.host ?: return null
+        val host = MusifyPlugins.host ?: return null
         val timings = host.dispatcher.sourceTimings ?: return null
         val losslessTier = ProviderDefaults.isLosslessTier(tier)
         val listed = host.registry.lineup(ProviderCapability.STREAM, tier).active.toSet()
@@ -107,7 +107,7 @@ object OrderRecommendations {
      * their place in the saved order; the ranked ones take the places in their new order.
      */
     fun apply(recommendation: Recommendation) {
-        val host = SpotishitPlugins.host ?: return
+        val host = MusifyPlugins.host ?: return
         val store = host.orderingStore
         val saved = store.getPreferredOrder(ProviderCapability.STREAM, recommendation.tier).orEmpty()
         store.setProviderOrder(

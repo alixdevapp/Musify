@@ -114,7 +114,7 @@ internal object SnapshotEdits {
         Thread({
             runCatching { storeLibrary(app, scope, inMemory, transform) }
                 .onFailure { Log.w("Api", "saving the changed library failed", it) }
-        }, "spotishit-library-edit").apply {
+        }, "musify-library-edit").apply {
             isDaemon = true
             start()
         }

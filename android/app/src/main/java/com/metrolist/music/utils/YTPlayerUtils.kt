@@ -64,12 +64,12 @@ object YTPlayerUtils {
         .build()
 
     /**
-     * Spotishit: the client that every reader of YouTube's media goes through, so the check of an
+     * Musify: the client that every reader of YouTube's media goes through, so the check of an
      * address, the measurement of an opening and the players use the same connections.
      */
     val mediaCalls: okhttp3.Call.Factory get() = httpClient
 
-    /** Spotishit: runs the checks of addresses that are already in use. */
+    /** Musify: runs the checks of addresses that are already in use. */
     private val checks = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private val poTokenGenerator = PoTokenGenerator()
@@ -454,7 +454,7 @@ object YTPlayerUtils {
     }
 
     /**
-     * Spotishit: the addresses for playing a YouTube video with its picture. [audioUrl] is the
+     * Musify: the addresses for playing a YouTube video with its picture. [audioUrl] is the
      * video's own sound track and [videoUrl] its picture without sound; for a [muxed] format both
      * are the same file. [durationMs] is the video's length, 0 when YouTube did not give it.
      * [audioHeaders] and [videoHeaders] are the request headers each address expects (those of
@@ -472,16 +472,16 @@ object YTPlayerUtils {
         val audioHeaders: Map<String, String> = emptyMap(),
         val videoHeaders: Map<String, String> = emptyMap(),
         val rangeBytes: Long = STREAM_RANGE_BYTES,
-        /** Spotishit: every picture height the same answer offers, tallest first, for the quality menu. */
+        /** Musify: every picture height the same answer offers, tallest first, for the quality menu. */
         val pictureOptions: List<PictureOption> = emptyList(),
-        /** Spotishit: the smallest sound of the video, for comparing its opening with the song's. */
+        /** Musify: the smallest sound of the video, for comparing its opening with the song's. */
         val opening: OpeningSound? = null,
-        /** Spotishit: whether the addresses serve the whole file; settled when the check has ended. */
+        /** Musify: whether the addresses serve the whole file; settled when the check has ended. */
         val served: Deferred<Boolean> = CompletableDeferred(true),
     )
 
     /**
-     * Spotishit: the address of a small sound of an upload, for reading its opening. [lengthMs] is
+     * Musify: the address of a small sound of an upload, for reading its opening. [lengthMs] is
      * the upload's length, 0 when YouTube did not give it.
      */
     class OpeningSound(
@@ -492,7 +492,7 @@ object YTPlayerUtils {
     )
 
     /**
-     * Spotishit: one picture-only stream of a video at [height], with the address and headers to
+     * Musify: one picture-only stream of a video at [height], with the address and headers to
      * read it. Taken from the same answer as the chosen stream, so switching between them needs
      * no new request.
      */
@@ -504,7 +504,7 @@ object YTPlayerUtils {
     )
 
     /**
-     * Spotishit: clients asked for a video's picture and sound, in order. VISIONOS comes first
+     * Musify: clients asked for a video's picture and sound, in order. VISIONOS comes first
      * because its answer carries direct addresses for every format, and those addresses serve
      * the whole file. IOS and IPADOS are not used: their addresses served only the opening of
      * each file (about the first minute) and refused later ranges with HTTP 403.
@@ -522,22 +522,22 @@ object YTPlayerUtils {
     )
 
     /**
-     * Spotishit: clients asked for the sound of a song, in order. Their answers carry direct
+     * Musify: clients asked for the sound of a song, in order. Their answers carry direct
      * addresses and need neither a playback token nor YouTube's web player script, so a lookup in
      * the background costs little.
      */
     private val SONG_CLIENTS: List<YouTubeClient> = listOf(VISIONOS, ANDROID_VR_1_43_32, ANDROID_VR_1_61_48, ANDROID_VR_NO_AUTH)
 
-    /** Spotishit: clients whose addresses carry an `n` value that has to be transformed before use. */
+    /** Musify: clients whose addresses carry an `n` value that has to be transformed before use. */
     private val N_PARAMETER_CLIENTS = setOf("WEB", "WEB_REMIX", "WEB_CREATOR", "TVHTML5")
 
-    /** Spotishit: the lowest bitrate the data saver takes for a song, in bits per second. */
+    /** Musify: the lowest bitrate the data saver takes for a song, in bits per second. */
     private const val LOW_DATA_BITRATE = 45_000
 
-    /** Spotishit: how much higher an AAC bitrate has to be before it is taken over Opus. */
+    /** Musify: how much higher an AAC bitrate has to be before it is taken over Opus. */
     private const val OPUS_LEAD = 10_240
 
-    /** Spotishit: every client whose media addresses may be played, to read headers from an address. */
+    /** Musify: every client whose media addresses may be played, to read headers from an address. */
     private val STREAM_HEADER_CLIENTS: List<YouTubeClient> by lazy {
         listOf(
             VISIONOS, TVHTML5_SIMPLY_EMBEDDED_PLAYER, ANDROID_VR_1_43_32, ANDROID_VR_1_61_48, ANDROID_VR_NO_AUTH,
@@ -545,16 +545,16 @@ object YTPlayerUtils {
         )
     }
 
-    /** Spotishit: the range size YouTube's media servers serve reliably for most clients. */
+    /** Musify: the range size YouTube's media servers serve reliably for most clients. */
     const val STREAM_RANGE_BYTES: Long = 1024L * 1024
 
-    /** Spotishit: the smaller range size for the clients whose addresses refuse larger ranges. */
+    /** Musify: the smaller range size for the clients whose addresses refuse larger ranges. */
     const val NARROW_STREAM_RANGE_BYTES: Long = 512L * 1024
 
-    private const val VIDEO_LOG = "SpotishitVideo"
+    private const val VIDEO_LOG = "MusifyVideo"
 
     /**
-     * Spotishit: the request headers a YouTube media address expects. The address names the
+     * Musify: the request headers a YouTube media address expects. The address names the
      * client that issued it in its `c=` and `cver=` values, and the media server compares the
      * request's headers with that client, so the request repeats the client's user agent (and,
      * for browser clients, the page origin). [fallback] is used when the address names no known
@@ -581,21 +581,21 @@ object YTPlayerUtils {
         }
     }
 
-    /** Spotishit: the largest range to request at once from [url], by the client that issued it. */
+    /** Musify: the largest range to request at once from [url], by the client that issued it. */
     internal fun streamRangeBytesFor(url: String): Long {
         val name = url.toHttpUrlOrNull()?.queryParameter("c")?.uppercase() ?: return STREAM_RANGE_BYTES
         return if (name == "ANDROID_VR" || name.startsWith("TVHTML5_SIMPLY")) NARROW_STREAM_RANGE_BYTES else STREAM_RANGE_BYTES
     }
 
-    /** Spotishit: a stream's total length, from its format or the address's `clen` value. */
+    /** Musify: a stream's total length, from its format or the address's `clen` value. */
     internal fun streamLength(url: String, format: PlayerResponse.StreamingData.Format?): Long? =
         format?.contentLength?.takeIf { it > 0 }
             ?: url.toHttpUrlOrNull()?.queryParameter("clen")?.toLongOrNull()?.takeIf { it > 0 }
 
-    /** Spotishit: one media address and the request headers it expects. */
+    /** Musify: one media address and the request headers it expects. */
     private class MediaAddress(val url: String, val headers: Map<String, String>)
 
-    /** Spotishit: the playable answer of [client] for [videoId]; its formats become addresses on demand. */
+    /** Musify: the playable answer of [client] for [videoId]; its formats become addresses on demand. */
     private class ClientAnswer(
         val client: YouTubeClient,
         private val videoId: String,
@@ -628,7 +628,7 @@ object YTPlayerUtils {
     }
 
     /**
-     * Spotishit: asks [clients] for [videoId] in their order and returns the first result that [use]
+     * Musify: asks [clients] for [videoId] in their order and returns the first result that [use]
      * makes of an answer. [use] returns null for an answer it cannot play, and the next client is
      * asked. The playback token and the signature timestamp are prepared only for a client that
      * needs them.
@@ -699,7 +699,7 @@ object YTPlayerUtils {
     }
 
     /**
-     * Spotishit: finds a picture stream of [videoId] no taller than [maxHeight] and the video's
+     * Musify: finds a picture stream of [videoId] no taller than [maxHeight] and the video's
      * own sound track, from one client so both addresses belong to the same answer. Each address
      * is checked by asking for its last two bytes with the headers the player will send, because
      * some clients' addresses serve only the opening of a file. The addresses of the first client
@@ -720,7 +720,7 @@ object YTPlayerUtils {
         }
     }
 
-    /** Spotishit: the picture and sound addresses in [answer], or null when it has none that serve the whole video. */
+    /** Musify: the picture and sound addresses in [answer], or null when it has none that serve the whole video. */
     private suspend fun videoFrom(
         answer: ClientAnswer,
         maxHeight: Int,
@@ -796,19 +796,19 @@ object YTPlayerUtils {
         )
     }
 
-    /** Spotishit: whether an address of the first video client was refused since the app started. */
+    /** Musify: whether an address of the first video client was refused since the app started. */
     @Volatile
     private var visionRefused = false
 
     /**
-     * Spotishit: a small sound of [videoId] for reading its opening. Its address is not checked,
+     * Musify: a small sound of [videoId] for reading its opening. Its address is not checked,
      * since only the start of the file is read.
      */
     suspend fun openingSound(videoId: String): Result<OpeningSound> = runCatching {
         firstUsable(videoId, SONG_CLIENTS) { answer -> openingFrom(answer) }
     }
 
-    /** Spotishit: the smallest Opus sound of [answer], or its smallest sound of any kind. */
+    /** Musify: the smallest Opus sound of [answer], or its smallest sound of any kind. */
     private suspend fun openingFrom(answer: ClientAnswer): OpeningSound? {
         val sounds = answer.streaming.adaptiveFormats.filter { it.isAudio && it.isOriginal }
         val format = pickSongFormat(sounds.filter { it.mimeType.startsWith("audio/webm") }.ifEmpty { sounds }, lowData = true, aacOnly = false)
@@ -817,7 +817,7 @@ object YTPlayerUtils {
         return OpeningSound(address.url, address.headers, format, answer.lengthMs)
     }
 
-    /** Spotishit: reads the opening of the file at [address] in the background and keeps it for the player. */
+    /** Musify: reads the opening of the file at [address] in the background and keeps it for the player. */
     private fun readHead(address: MediaAddress): Job? {
         if (!StreamHeads.announce(address.url)) return null
         return checks.launch {
@@ -836,7 +836,7 @@ object YTPlayerUtils {
     }
 
     /**
-     * Spotishit: the address for playing the sound of a YouTube upload without its picture.
+     * Musify: the address for playing the sound of a YouTube upload without its picture.
      * [headers] are the request headers it expects and [rangeBytes] the largest range to ask for in
      * one request. [durationMs] is the upload's length, 0 when YouTube did not give it.
      */
@@ -850,7 +850,7 @@ object YTPlayerUtils {
     )
 
     /**
-     * Spotishit: finds the sound of [videoId], small when [lowData] is set and as AAC when [aacOnly]
+     * Musify: finds the sound of [videoId], small when [lowData] is set and as AAC when [aacOnly]
      * is set (for saving, because Android's media library does not list WebM audio files). Only
      * [SONG_CLIENTS] are asked, so the lookup opens no web page. The address is checked in the same
      * way as in [videoPlayback].
@@ -884,7 +884,7 @@ object YTPlayerUtils {
         }
 
     /**
-     * Spotishit: the sound-only format of a song. The highest bitrate is taken, Opus over AAC at a
+     * Musify: the sound-only format of a song. The highest bitrate is taken, Opus over AAC at a
      * similar one; with [lowData] the smallest that keeps [LOW_DATA_BITRATE]. [aacOnly] leaves
      * everything but AAC out.
      */
@@ -902,7 +902,7 @@ object YTPlayerUtils {
     }
 
     /**
-     * Spotishit: one picture-only format per height, tallest first, chosen as [pickVideoFormat]
+     * Musify: one picture-only format per height, tallest first, chosen as [pickVideoFormat]
      * chooses (H.264, then VP9; AV1 only at a height where nothing else is offered).
      */
     internal fun pictureLadder(formats: List<PlayerResponse.StreamingData.Format>): List<PlayerResponse.StreamingData.Format> =
@@ -913,7 +913,7 @@ object YTPlayerUtils {
             .mapNotNull { height -> pickVideoFormat(formats, height)?.takeIf { (it.height ?: 0) == height } }
 
     /**
-     * Spotishit: the picture-only format to play, the tallest no taller than [maxHeight]. H.264 is
+     * Musify: the picture-only format to play, the tallest no taller than [maxHeight]. H.264 is
      * preferred at a height because every phone decodes it in hardware, then VP9; AV1 only when
      * nothing else is offered.
      */
@@ -937,11 +937,11 @@ object YTPlayerUtils {
         )
     }
 
-    /** Spotishit: the outcome of asking a stream for its last bytes; [code] is -1 after a network error. */
+    /** Musify: the outcome of asking a stream for its last bytes; [code] is -1 after a network error. */
     private class TailCheck(val code: Int, val served: Boolean)
 
     /**
-     * Spotishit: asks [address] for the last two bytes of [format]. An address that serves only
+     * Musify: asks [address] for the last two bytes of [format]. An address that serves only
      * the opening of a file refuses this. When the length is unknown the first two bytes are
      * asked instead. A network error accepts the address, since a slow connection can drop the
      * check while the address works; the player falls back to the song if it does not.
@@ -1105,7 +1105,7 @@ object YTPlayerUtils {
                 return streamUrl
             }
 
-            // If exact itag not found, try to find any audio stream. Spotishit: only for an audio
+            // If exact itag not found, try to find any audio stream. Musify: only for an audio
             // format, so a video format is never answered with an audio address.
             val audioStream = if (!format.isAudio) null else streamUrls.find { urlPair ->
                 playerResponse.streamingData?.adaptiveFormats?.any {

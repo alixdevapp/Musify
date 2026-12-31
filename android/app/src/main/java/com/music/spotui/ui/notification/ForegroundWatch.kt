@@ -62,7 +62,7 @@ import java.lang.ref.WeakReference
  */
 @OptIn(UnstableApi::class)
 object ForegroundWatch {
-    private const val TAG = "SpotishitForeground"
+    private const val TAG = "MusifyForeground"
 
     /** Time for Android to settle the state of the app after a screen was hidden or shown. */
     private const val SETTLE_MS = 1_500L
@@ -145,7 +145,7 @@ object ForegroundWatch {
                     NotificationUtil.createNotificationChannel(service, channel, name, 0, NotificationUtil.IMPORTANCE_LOW)
                 }
                 val notification = NotificationCompat.Builder(service, channel)
-                    .setSmallIcon(R.drawable.ic_stat_spotishit)
+                    .setSmallIcon(R.drawable.ic_stat_musify)
                     .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_DEFERRED)
                     .build()
                 val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK else 0

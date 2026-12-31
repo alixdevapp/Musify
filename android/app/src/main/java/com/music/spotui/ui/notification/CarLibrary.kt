@@ -259,7 +259,7 @@ internal class CarLibrary(
         val requested = mediaItems.getOrNull(startIndex) ?: mediaItems.firstOrNull()
         val requestedId = requested?.mediaId.orEmpty()
         // The car's own items: a Shuffle row, a radio station, the resume item, and requests
-        // without a media id, which are voice requests ("play ... on Spotishit").
+        // without a media id, which are voice requests ("play ... on Musify").
         if (requestedId == CarIds.RESUME) return resumeFromCar()
         CarIds.parseShuffle(requestedId)?.let { listId -> return startShuffled(listId) }
         CarIds.parseRadio(requestedId)?.let { radio -> return startRadio(radio) }
@@ -516,7 +516,7 @@ internal class CarLibrary(
     }
 
     private companion object {
-        const val TAG = "SpotishitCar"
+        const val TAG = "MusifyCar"
         /** Number of browsed track lists kept for picks from a media browser. */
         const val BROWSED_LISTS = 4
         const val PREWARM_INTERVAL_MS = 60_000L

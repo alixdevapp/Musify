@@ -474,7 +474,7 @@ private fun LazyListScope.chart(
 /**
  * Spotify's own ranking of the account's top artists and songs, under its own heading and with
  * a note naming the time range. Rows show a rank and no minutes or plays, because Spotify gives
- * none; nothing here is added to Spotishit's numbers.
+ * none; nothing here is added to Musify's numbers.
  */
 private fun LazyListScope.spotifySection(
     top: SpotifyTop.Top,

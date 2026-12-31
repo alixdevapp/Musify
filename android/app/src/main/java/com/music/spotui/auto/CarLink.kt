@@ -192,16 +192,16 @@ class CarLink(context: Context) {
 
     companion object {
         /** Connection hint that marks the car screens' media browser. */
-        const val HINT = "app.musicfy.player.CAR_APP"
+        const val HINT = "app.musify.player.CAR_APP"
 
         /**
          * Session command the car screens send to get the session's platform token, which the
          * session returns under [TOKEN_KEY]. Only the car screens' browser may send it.
          */
-        const val ACTION_TOKEN = "app.musicfy.player.CAR_TOKEN"
+        const val ACTION_TOKEN = "app.musify.player.CAR_TOKEN"
         const val TOKEN_KEY = "token"
 
-        private const val TAG = "SpotishitCar"
+        private const val TAG = "MusifyCar"
         private const val CONNECT_TIMEOUT_MS = 8_000L
         private const val LOAD_TIMEOUT_MS = 25_000L
         private const val PAGE_SIZE = 200

@@ -71,7 +71,7 @@ import com.music.spotui.stream.ProtectedSpotify
 import com.music.spotui.stream.Tune
 import com.music.spotui.threads.Workers
 import com.music.spotui.ui.repository.AppRepository
-import com.music.spotui.ui.widget.SpotishitWidgets
+import com.music.spotui.ui.widget.MusifyWidgets
 import com.music.spotui.ui.widget.WidgetCommands
 import com.music.spotui.ui.widget.WidgetSnapshot
 import com.music.spotui.ui.widget.WidgetUpNext
@@ -378,7 +378,7 @@ class PlaybackService : MediaLibraryService(), PlaybackCommands {
                     preparing = currentSongState.preparingState.value,
                     next = WidgetUpNext.rows(queue, index),
                 )
-            }.collect { SpotishitWidgets.update(this@PlaybackService, it) }
+            }.collect { MusifyWidgets.update(this@PlaybackService, it) }
         }
     }
 
@@ -512,7 +512,7 @@ class PlaybackService : MediaLibraryService(), PlaybackCommands {
             onSkipToRow = { row -> skipToRow(row) },
         )
 
-        val bitmapExecutor = MoreExecutors.listeningDecorator(Workers.pool("spotishit-media-art", 2))
+        val bitmapExecutor = MoreExecutors.listeningDecorator(Workers.pool("musify-media-art", 2))
         bitmapLoaderExecutor = bitmapExecutor
         val bitmapLoader = CacheBitmapLoader(
             SessionBitmapLoader(
@@ -693,7 +693,7 @@ class PlaybackService : MediaLibraryService(), PlaybackCommands {
 
     private companion object {
         const val TAG = "PlaybackService"
-        private const val TAG_CAR = "SpotishitCar"
+        private const val TAG_CAR = "MusifyCar"
     }
 
     /**
@@ -1203,7 +1203,7 @@ class PlaybackService : MediaLibraryService(), PlaybackCommands {
             commands.add(SessionCommand(SessionButtons.ACTION_CAR_SHUFFLE, Bundle.EMPTY))
             if (isCarApp(controller)) commands.add(SessionCommand(CarLink.ACTION_TOKEN, Bundle.EMPTY))
             if (controller.packageName == packageName) {
-                commands.add(SessionCommand(SpotishitWidgets.TOGGLE_COMMAND, Bundle.EMPTY))
+                commands.add(SessionCommand(MusifyWidgets.TOGGLE_COMMAND, Bundle.EMPTY))
                 commands.add(SessionCommand(WidgetCommands.SESSION_COMMAND, Bundle.EMPTY))
             }
             Controls.commands(commands)
@@ -1237,7 +1237,7 @@ class PlaybackService : MediaLibraryService(), PlaybackCommands {
             args: Bundle,
         ): ListenableFuture<SessionResult> {
             val result = when (customCommand.customAction) {
-                SpotishitWidgets.TOGGLE_COMMAND -> {
+                MusifyWidgets.TOGGLE_COMMAND -> {
                     if (controller.packageName != packageName) {
                         return Futures.immediateFuture(SessionResult(SessionError.ERROR_PERMISSION_DENIED))
                     }
@@ -1404,7 +1404,7 @@ class PlaybackService : MediaLibraryService(), PlaybackCommands {
         val listener = object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 if (watchedPlayingPlayer !== player) return
-                SpotishitWidgets.playingChanged(this@PlaybackService, isPlaying)
+                MusifyWidgets.playingChanged(this@PlaybackService, isPlaying)
                 if (!SpotifyWebPlayer.ownsPlayback) currentSongState.updatePlayingState(isPlaying)
                 com.music.spotui.lockscreen.LockGlowPublisher.playbackChanged()
                 com.music.spotui.lyrics.SpicyIdle.playbackChanged()
@@ -1454,7 +1454,7 @@ class PlaybackService : MediaLibraryService(), PlaybackCommands {
     private var closingCompletely = false
 
     /**
-     * The listener swiped Spotishit away from the recent apps. Music that plays on this phone goes
+     * The listener swiped Musify away from the recent apps. Music that plays on this phone goes
      * on, with its notification. While it is paused, the app closes completely: the position is
      * saved, the service and its session end, and the app's processes exit, so nothing keeps
      * working in the background. The app also stays while a car shows the session or the sound
@@ -1504,7 +1504,7 @@ class PlaybackService : MediaLibraryService(), PlaybackCommands {
         spotifyShuffleSuccessorFallback = null
         serviceScope.cancel()
         WidgetCommands.handler = null
-        SpotishitWidgets.playbackStopped(this)
+        MusifyWidgets.playbackStopped(this)
         SongPlayer.onPlayerSwapped = null
         SongPlayer.onStartChanged = null
         SongPlayer.setOnNativePlayingChanged(null)

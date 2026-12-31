@@ -23,13 +23,13 @@ import kotlinx.coroutines.flow.StateFlow
  * Remembers where the listener stopped in each podcast episode and which episodes are finished.
  * Free audiobook chapters are kept the same way, under their queue address.
  *
- * Progress is stored on this device (`spotishit_podcast_progress`). While an episode plays, the
+ * Progress is stored on this device (`musify_podcast_progress`). While an episode plays, the
  * position is saved every few seconds, so it survives a closed app. An episode counts as played
  * once less than [END_MARGIN_MS] (or 3 %) of it is left. The listening state the catalog reports
  * for the account is used for episodes that have no record here yet.
  */
 object PodcastProgress {
-    private const val PREFS = "spotishit_podcast_progress"
+    private const val PREFS = "musify_podcast_progress"
     private const val END_MARGIN_MS = 30_000L
     private const val MIN_RESUME_MS = 10_000L
     private const val REWIND_MS = 3_000L

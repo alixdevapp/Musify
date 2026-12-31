@@ -313,7 +313,7 @@ object CoverPresets {
     const val WHITE: Int = -0x1
     const val INK: Int = 0xFF111111.toInt()
 
-    /** Gradient backgrounds in Spotishit's own palette. */
+    /** Gradient backgrounds in Musify's own palette. */
     val GRADIENTS: List<CoverBackground> = listOf(
         CoverBackground(BackgroundKind.LINEAR, argb(0xFFFF5364, 0xFF5E1236), angle = 45f),
         CoverBackground(BackgroundKind.GLOW, argb(0xFF061A2B, 0xFF00D1B2, 0xFF7B2FF7)),

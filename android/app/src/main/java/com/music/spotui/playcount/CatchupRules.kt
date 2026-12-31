@@ -120,7 +120,7 @@ object CatchupRules {
     }
 
     /**
-     * Decides a finished listen: [listenedMs] heard in Spotishit, [pageMs] of it played on the
+     * Decides a finished listen: [listenedMs] heard in Musify, [pageMs] of it played on the
      * hidden page while that page was online, [startingMs] of it spent while the page was still
      * loading or starting the song (bounded by [PlayCountRules.START_ALLOWANCE_MS] per start), and
      * whether counting was [excluded] by choice at any point of the listen.

@@ -32,7 +32,7 @@ import com.music.spotui.plugin.host.PluginHostResult
 import com.music.spotui.plugin.host.registry.BuiltInProvider
 import com.music.spotui.plugin.host.registry.ProviderCapability
 import com.music.spotui.plugin.host.registry.ProviderDefaults
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.PluginProviderBridge
 import com.music.spotui.stream.ProviderBridge
 import java.io.FileOutputStream
@@ -105,7 +105,7 @@ class KeptDuplicateTest {
     fun aListThatHoldsASongTwiceIsCompleteAtOnce() {
         online(context)
         val host = PluginHost(context, builtInProviders = listOf(Source))
-        ReflectionHelpers.setField(SpotishitPlugins, "started", host)
+        ReflectionHelpers.setField(MusifyPlugins, "started", host)
         ProviderBridge.install(PluginProviderBridge(host))
         KeptDownloads.setWifiOnly(context, false)
         KeptDownloads.keep(context, KeptDownloads.PLAYLIST, "twice", "Twice", "")
@@ -128,7 +128,7 @@ class KeptDuplicateTest {
             KeptDownloads.forget(context, KeptDownloads.PLAYLIST, "twice")
             getIndexedDownloadEntries(context).forEach { (song, _) -> removeDownload(context, song.id.toString()) }
             ProviderBridge.install(null)
-            ReflectionHelpers.setField(SpotishitPlugins, "started", null)
+            ReflectionHelpers.setField(MusifyPlugins, "started", null)
             host.close()
         }
     }

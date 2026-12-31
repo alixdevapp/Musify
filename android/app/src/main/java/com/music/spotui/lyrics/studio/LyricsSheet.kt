@@ -119,7 +119,7 @@ import org.json.JSONObject
 /*
  * The lyrics settings sheet. It uses the fixed true-black palette and the row styles of the
  * Settings screens (SettingsKit, and its Compose form in vibes/CustomizeKit), whose layout
- * follows the settings of BitChord (GPL-3.0, credited in NOTICE.md); the code is Spotishit's
+ * follows the settings of BitChord (GPL-3.0, credited in NOTICE.md); the code is Musify's
  * own. Both lyrics styles, Studio and Classic, open this sheet. Its first page begins with the
  * choice between them and goes on with the options of the chosen one: for Studio a live sample of
  * the lyrics, the Quick looks and the text size, for Classic the few options that style has. Links
@@ -912,7 +912,7 @@ private fun CatalogSettings(state: StudioUiState, actions: StudioActions) {
     SheetGroup {
         val status = when {
             state.catalogNote.isNotEmpty() -> state.catalogNote
-            state.config.catalogShared -> Lang.t("Using Musicfy's client key.")
+            state.config.catalogShared -> Lang.t("Using Musify's client key.")
             state.config.catalogConfigured -> Lang.t("Using your client key.")
             else -> Lang.t("Public lyric sources are available without a client key.")
         }

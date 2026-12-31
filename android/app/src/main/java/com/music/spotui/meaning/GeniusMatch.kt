@@ -38,7 +38,7 @@ data class GeniusNote(
  *
  * The approach (several search phrasings, title and artist scoring, skipping translation pages)
  * follows BitChord's Genius lookup (`shared/.../data/lyrics/Genius.kt`); the code is written for
- * Spotishit.
+ * Musify.
  */
 object GeniusMatch {
 

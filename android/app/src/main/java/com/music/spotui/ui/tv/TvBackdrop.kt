@@ -108,7 +108,7 @@ sealed class TvBackdropKey {
 object TvBackdrops {
 
     private const val TAG = "TvBackdrops"
-    private const val PREFS = "spotishit_tv_backdrops_v7"
+    private const val PREFS = "musify_tv_backdrops_v7"
     private const val HIT_TTL_MS = 7L * 24 * 60 * 60 * 1000
     private const val MISS_TTL_MS = 24L * 60 * 60 * 1000
 

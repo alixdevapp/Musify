@@ -53,7 +53,7 @@ final class ProtectedDrmConfig {
             public final void run() {
                 ProtectedDrmConfig.lambda$prewarm$0();
             }
-        }, "SpotishitDrmWarm");
+        }, "MusifyDrmWarm");
         thread.setDaemon(true);
         thread.start();
     }

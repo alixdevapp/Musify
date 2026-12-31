@@ -38,7 +38,7 @@ import org.robolectric.util.ReflectionHelpers
 class DriveBackupTest {
     private val context: Context get() = RuntimeEnvironment.getApplication()
     private val settings get() = context.getSharedPreferences("settings_prefs", 0)
-    private val look get() = context.getSharedPreferences("spotishit_themes", 0)
+    private val look get() = context.getSharedPreferences("musify_themes", 0)
     private val drive = FakeDrive()
     private val api = drive.api()
 
@@ -54,7 +54,7 @@ class DriveBackupTest {
 
     /** The app as it is after it was removed and installed again: it has another device number. */
     private fun newInstall() {
-        context.getSharedPreferences("spotishit_drive", 0).edit().clear().commit()
+        context.getSharedPreferences("musify_drive", 0).edit().clear().commit()
         DriveStore.resetForTest()
     }
 
@@ -70,7 +70,7 @@ class DriveBackupTest {
         assertTrue(DriveBackup.changed(context))
         DriveBackup.save(context, api)
 
-        assertEquals(listOf("Musicfy/Backups/Samsung SM-S931U settings.json"), backups().map(drive::place))
+        assertEquals(listOf("Musify/Backups/Samsung SM-S931U settings.json"), backups().map(drive::place))
         assertTrue(DriveBackup.others(context, api).isEmpty())
         assertTrue(DriveStore.now(context).savedAt > 0L)
     }
@@ -234,7 +234,7 @@ class DriveBackupTest {
         val history = File(context.filesDir, "listening-history.json")
         history.writeText("another song")
         assertFalse(DriveBackup.changed(context))
-        context.getSharedPreferences("spotishit_drive", 0).edit()
+        context.getSharedPreferences("musify_drive", 0).edit()
             .putLong("saved_at_listening", System.currentTimeMillis() - 2L * 60L * 60L * 1000L).commit()
         assertTrue(DriveBackup.changed(context))
     }
@@ -244,7 +244,7 @@ class DriveBackupTest {
         val label = DriveLabel("Samsung SM-S931U.json", mapOf(DriveApi.KIND to "backup", "device" to DriveStore.device(context)), "root")
         api.write(label, "{}".toRequestBody())
         DriveBackup.save(context, api)
-        assertEquals(listOf("Musicfy/Backups/Samsung SM-S931U settings.json"), backups().map(drive::place))
+        assertEquals(listOf("Musify/Backups/Samsung SM-S931U settings.json"), backups().map(drive::place))
     }
 
     @Test

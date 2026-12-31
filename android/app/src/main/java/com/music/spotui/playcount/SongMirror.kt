@@ -20,10 +20,10 @@ import com.music.spotui.connect.ConnectSnapshot
 import com.music.spotui.connect.protocol.TrackUri
 
 /**
- * Keeps the hidden Spotify page on the song Spotishit plays, at the same position and with the same
- * shuffle and repeat, for [PlayCountMirror]. It is told each change of Spotishit's player ([onLocal])
+ * Keeps the hidden Spotify page on the song Musify plays, at the same position and with the same
+ * shuffle and repeat, for [PlayCountMirror]. It is told each change of Musify's player ([onLocal])
  * and each event of the page, and decides what the page is asked to do and which requests of other
- * Spotify apps Spotishit follows. [host] stands for the phone, the player and Spotify Connect, so
+ * Spotify apps Musify follows. [host] stands for the phone, the player and Spotify Connect, so
  * that the whole of it runs in a unit test. [borrower] uses the page while nothing plays. Everything
  * runs on the main thread.
  */
@@ -31,7 +31,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     private var page: MirrorPage? = null
     private var deviceId: String? = null
 
-    /** The track the page should play, and whether Spotishit plays it now. */
+    /** The track the page should play, and whether Musify plays it now. */
     private data class Want(val trackId: String, var playing: Boolean) {
         val uri: String get() = TrackUri.TRACK_PREFIX + trackId
     }
@@ -60,7 +60,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     /** Counts the page's plays, for [CatchupRecorder.onLocal]. */
     private var pagePlay = 0
 
-    /** Until then the page's position is not compared with Spotishit's (see [echo]). */
+    /** Until then the page's position is not compared with Musify's (see [echo]). */
     private var echoUntil = 0L
     private var graceUntil = 0L
 
@@ -70,7 +70,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     /** The starts whose answer from Spotify has not come yet. */
     private val ownStarts = OwnStarts()
 
-    /** Shuffle and repeat on the page and on Spotishit's player. */
+    /** Shuffle and repeat on the page and on Musify's player. */
     private val optionSync = OptionSync()
 
     /** The list the page was started with, or null when it was started with one song. */
@@ -78,14 +78,14 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
 
     /**
      * Whether shuffle was on when the page got its list. After a change of shuffle that list is no
-     * longer the order Spotishit plays, until the next start gives the page the new one.
+     * longer the order Musify plays, until the next start gives the page the new one.
      */
     private var pageListShuffled = false
 
     /** False once Spotify answered a start with a list on another song; the page then gets one song at a time. */
     private var listsWork = true
 
-    /** When Spotishit began loading [loadingTrack] while it was to play (elapsed time), or 0. */
+    /** When Musify began loading [loadingTrack] while it was to play (elapsed time), or 0. */
     private var loadingSince = 0L
     private var loadingTrack: String? = null
     private var lastAlignAt = 0L
@@ -93,7 +93,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     /** The song the page went ahead to, for the log. */
     private var aheadUri: String? = null
 
-    /** The last song that played on the page because Spotishit played it. */
+    /** The last song that played on the page because Musify played it. */
     private var landedUri: String? = null
 
     /** The song at whose end the page was stopped (see [PlayCountRules.stopsAtEnd]), or null. */
@@ -115,7 +115,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     private var lastLocalPositionMs = 0L
     private var lastLocalRow = 0
 
-    /** Where the recording Spotishit plays ends (0 when not known), and whether it played at its last sample. */
+    /** Where the recording Musify plays ends (0 when not known), and whether it played at its last sample. */
     private var lastLocalEndMs = 0L
     private var lastLocalPlaying = false
     private var lastLocalAt = 0L
@@ -133,7 +133,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     /** When a paused advertisement item on the page was last resumed (elapsed time), or 0. */
     private var adResumedAt = 0L
 
-    /** True while the page holds the account's playback for Spotishit's song. Read by Connect on its own thread. */
+    /** True while the page holds the account's playback for Musify's song. Read by Connect on its own thread. */
     @Volatile
     var holds: Boolean = false
         private set
@@ -160,7 +160,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
             landed && w.playing -> "Counting this song on Spotify"
             landed -> "Paused on Spotify"
             countedTrackId == w.trackId -> "Counting this song on Spotify"
-            failedTrackId == w.trackId -> "Spotify did not play this song; it plays in Musicfy only"
+            failedTrackId == w.trackId -> "Spotify did not play this song; it plays in Musify only"
             else -> "Starting on Spotify"
         }
     }
@@ -188,20 +188,20 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
         onPageGone("the account changed", signedOut = false)
     }
 
-    /** Spotishit's player ticked while counting is off. The page was released and closed before (see [switchOff]). */
+    /** Musify's player ticked while counting is off. The page was released and closed before (see [switchOff]). */
     fun onLocalUncounted() {
         if (want != null) release(SWITCHED_OFF)
         lastLocalTrack = null
     }
 
     /**
-     * Spotishit's player changed or ticked, about once a second while playing. [trackId] is the
+     * Musify's player changed or ticked, about once a second while playing. [trackId] is the
      * Spotify track it is on, if any, and [reason] why that song is not counted, or null.
      */
     fun onLocal(snapshot: ConnectSnapshot, trackId: String?, reason: String?) {
         val active = snapshot.state == ConnectPlaybackState.PLAYING || snapshot.state == ConnectPlaybackState.PAUSED
         // Spotify Catchup follows every listen first: it learns whether the page counts this song,
-        // and it gives the page back at once when it was sending a play and Spotishit plays again.
+        // and it gives the page back at once when it was sending a play and Musify plays again.
         val shown = lastPage
         val w0 = want
         val pageCounting = trackId != null && w0 != null && w0.trackId == trackId && landed && !lent &&
@@ -281,7 +281,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
             return
         }
         if (failedTrackId == id || countedTrackId == id) {
-            // The song plays in Spotishit only; a pause still frees the page.
+            // The song plays in Musify only; a pause still frees the page.
             if (playing != w.playing) {
                 w.playing = playing
                 if (!playing) unloadWhilePaused()
@@ -293,10 +293,10 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
 
         val now = host.elapsed()
         if (!playing && w.playing && focusTakenByPage(snapshot, now)) {
-            // The page asked for audio focus as it started, which paused Spotishit. The page is
-            // muted to prevent that; if it happens anyway Spotishit resumes once for the track.
+            // The page asked for audio focus as it started, which paused Musify. The page is
+            // muted to prevent that; if it happens anyway Musify resumes once for the track.
             focusResumedTrack = id
-            log("audio focus went to the page as it started: Musicfy resumed")
+            log("audio focus went to the page as it started: Musify resumed")
             host.resumeLocal()
             return
         }
@@ -340,7 +340,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
         ) {
             endedUri = null
             echo(PlayCountRules.ECHO_MS)
-            log("Musicfy went back in ${w.uri}: the page plays on at ${snapshot.positionMs} ms")
+            log("Musify went back in ${w.uri}: the page plays on at ${snapshot.positionMs} ms")
             control("seek", mapOf("positionMs" to snapshot.positionMs))
             control("resume")
             return
@@ -423,8 +423,8 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
             adSince = 0L
         }
         if (w == null || (!w.playing && state.uri != w.uri)) {
-            // Spotishit plays nothing, yet the page plays: another app may just have sent playback to
-            // the page's device, and that command is being run on Spotishit's player. If Spotishit
+            // Musify plays nothing, yet the page plays: another app may just have sent playback to
+            // the page's device, and that command is being run on Musify's player. If Musify
             // has not taken the song over shortly, the page is paused so it never plays on its own.
             // A song that nobody asked for came from a start that was overtaken by a pause.
             if (!state.paused && !state.ad && state.active == true) {
@@ -436,8 +436,8 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
         if (state.ad) {
             // Spotify starts no track on the page until its advertisement item has played. An
             // item that was paused (for example together with the song before it) would hold
-            // every later start, so the songs would play in Spotishit only and be left to Spotify
-            // Catchup. While Spotishit plays, such an item is resumed; the page plays it muted.
+            // every later start, so the songs would play in Musify only and be left to Spotify
+            // Catchup. While Musify plays, such an item is resumed; the page plays it muted.
             if (state.paused && w.playing && now >= echoUntil &&
                 PlayCountRules.resumeAd(now, adResumedAt)
             ) {
@@ -470,10 +470,10 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
             ) {
                 replayUntil = 0L
                 echo(PlayCountRules.ECHO_MS)
-                log("${w.uri} was picked again on another device: it starts again on Musicfy")
+                log("${w.uri} was picked again on another device: it starts again on Musify")
                 host.follow(ConnectCommand(commandType = ConnectCommandType.SEEK, positionMs = 0L))
             }
-            // Spotishit was paused while the start was on its way.
+            // Musify was paused while the start was on its way.
             if (!w.playing) {
                 host.removeCallbacks(strayCheck)
                 host.postDelayed(strayCheck, pausedPageAt + PAUSE_GAP_MS - now)
@@ -496,7 +496,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     }
 
     /**
-     * Whether the page is still in an earlier play of the wanted song, which Spotishit has begun
+     * Whether the page is still in an earlier play of the wanted song, which Musify has begun
      * again: the start of the new play is on its way.
      */
     private fun isPlayBefore(state: PlayCountPage.PageState): Boolean {
@@ -520,9 +520,9 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
 
     /**
      * Looks whether the page plays another song than [w], which had started there. Asked with each
-     * report of the page and with each sample of Spotishit: a page that changed its song while
+     * report of the page and with each sample of Musify: a page that changed its song while
      * reports were not compared ([echo]) says nothing more until that song ends. While the start of
-     * [w] is on its way, a song that is neither [w] nor the one Spotishit just left is stopped.
+     * [w] is on its way, a song that is neither [w] nor the one Musify just left is stopped.
      */
     private fun leaveOtherSong(state: PlayCountPage.PageState, w: Want, now: Long): Boolean {
         if (landed && w.playing && refusedAt > 0L && refusedAt >= lastStartAt && localRemainingMs(now) > PlayCountRules.AHEAD_MS &&
@@ -549,11 +549,11 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
         return true
     }
 
-    /** Whether the page plays a song that is neither [w] nor the one Spotishit just left. */
+    /** Whether the page plays a song that is neither [w] nor the one Musify just left. */
     private fun playsAnother(state: PlayCountPage.PageState, w: Want): Boolean =
         PlayCountRules.stopsBeforeStart(state.uri, w.uri, landedUri, state.ad, state.paused, first = true)
 
-    /** The page still plays a song that nobody asked for while Spotishit's song is on its way there. */
+    /** The page still plays a song that nobody asked for while Musify's song is on its way there. */
     private fun stopWrongStart() {
         wrongStartQueued = false
         val w = want ?: return
@@ -564,7 +564,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     }
 
     /**
-     * Stops the page shortly before its song ends when it would go on to a song that Spotishit does
+     * Stops the page shortly before its song ends when it would go on to a song that Musify does
      * not play next, and otherwise comes back when that moment is near.
      */
     private fun stopAtEnd() {
@@ -583,12 +583,12 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
         if (!PlayCountRules.stopsAtEnd(pageNext, nextLocalUri(), repeatsSong = state.options?.repeat == REPEAT_SONG)) return
         endedUri = w.uri
         echo(PlayCountRules.ECHO_MS)
-        log("the page waits at the end of ${w.uri} for Musicfy's next song")
+        log("the page waits at the end of ${w.uri} for Musify's next song")
         control("pause")
     }
 
     /**
-     * The page lost the song Spotishit plays: it is started there again, at Spotishit's position,
+     * The page lost the song Musify plays: it is started there again, at Musify's position,
      * unless Spotify has this listen already.
      */
     private fun startAgain(now: Long) {
@@ -602,8 +602,8 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     }
 
     /**
-     * Leaves a song the page does not play to Spotishit when Spotify has recorded this listen; a new
-     * start would be a second play in the account's history. Spotishit's own device shows it from now on.
+     * Leaves a song the page does not play to Musify when Spotify has recorded this listen; a new
+     * start would be a second play in the account's history. Musify's own device shows it from now on.
      */
     private fun leaveCounted(): Boolean {
         val w = want ?: return false
@@ -622,14 +622,14 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     /**
      * The page plays another song than the wanted one and nothing asked for it, for example after an
      * advertisement item. The wanted song is started there again while enough of it is left;
-     * otherwise the page is paused until Spotishit's next song.
+     * otherwise the page is paused until Musify's next song.
      */
     private fun leaveWrongSong(uri: String?) {
         val now = host.elapsed()
         if (want?.playing == true && localRemainingMs(now) >= PlayCountRules.AGAIN_LEFT_MS &&
             now - startedAgainAt >= PlayCountRules.AGAIN_GAP_MS && mayControl()
         ) {
-            log("the page went on to $uri by itself: Musicfy's song is started there again")
+            log("the page went on to $uri by itself: Musify's song is started there again")
             startAgain(now)
             return
         }
@@ -642,7 +642,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     /**
      * Spotify gave the page no licence for [w], so the page left it after a moment. Left alone it would
      * try one song of the list after the other, each with several messages to all of the account's
-     * devices. The song is started once more, since a refusal can pass, and then plays in Spotishit only.
+     * devices. The song is started once more, since a refusal can pass, and then plays in Musify only.
      */
     private fun leaveRefused(w: Want, now: Long) {
         refusedAt = 0L
@@ -654,7 +654,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
         }
         refusedTrackId = w.trackId
         refusedSongs++
-        log("no licence for ${w.uri}: it plays in Musicfy only")
+        log("no licence for ${w.uri}: it plays in Musify only")
         failedTrackId = w.trackId
         landed = false
         cancelStart()
@@ -665,14 +665,14 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
         setHolds(false)
     }
 
-    /** Runs a while after the page went ahead to the next song: Spotishit should have arrived there. */
+    /** Runs a while after the page went ahead to the next song: Musify should have arrived there. */
     private fun stopAhead() {
         val w = want ?: return
         val state = lastPage ?: return
         if (landed && PlayCountRules.wentOnByItself(state.uri, w.uri, state.ad, state.paused, inGrace = false)) leaveWrongSong(state.uri)
     }
 
-    /** The page is still paused although Spotishit plays and no other device asked for it: it plays on. */
+    /** The page is still paused although Musify plays and no other device asked for it: it plays on. */
     private fun resumeStopped() {
         val w = want ?: return
         val state = lastPage ?: return
@@ -689,7 +689,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     }
 
     /**
-     * Whether Spotishit counts as playing [id] while it loads: the page goes on with a song it
+     * Whether Musify counts as playing [id] while it loads: the page goes on with a song it
      * already plays, and with the next song when another device moved it there first.
      */
     private fun loadingCounts(id: String, now: Long): Boolean {
@@ -708,7 +708,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     }
 
     /**
-     * Whether the page plays the song [id], which Spotishit begins at [positionMs], or was told to by
+     * Whether the page plays the song [id], which Musify begins at [positionMs], or was told to by
      * another device a moment ago, before its next report. A song that starts [again] is a new play,
      * which the page has only when it began the song again itself. One the page is already far into is
      * a new play too, and a start that is still on its way to the page would take it to another song.
@@ -744,13 +744,13 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
 
     private fun nextLocalUri(): String? = host.currentSnapshot()?.let { it.queueUris.getOrNull(it.queueIndex + 1) }
 
-    /** How much of Spotishit's song is left, from its last sample. */
+    /** How much of Musify's song is left, from its last sample. */
     private fun localRemainingMs(now: Long): Long {
         if (lastLocalEndMs <= 0L) return Long.MAX_VALUE
         return lastLocalEndMs - lastLocalPositionMs - playedSinceSample(now)
     }
 
-    /** How much of its song Spotishit has played since its last sample. */
+    /** How much of its song Musify has played since its last sample. */
     private fun playedSinceSample(now: Long): Long =
         if (lastLocalPlaying) ((now - lastLocalAt).coerceAtLeast(0L) * host.localSpeed()).toLong() else 0L
 
@@ -769,7 +769,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
                 if (optionSync.needs(page, local) { it.repeat }) control("repeat", mapOf("mode" to local.repeat))
             }
             is OptionSync.Step.ToLocal -> {
-                log("Spotify asked the page: shuffle=${page.shuffle} repeat=${page.repeat}; Musicfy follows")
+                log("Spotify asked the page: shuffle=${page.shuffle} repeat=${page.repeat}; Musify follows")
                 host.follow(
                     ConnectCommand(
                         commandType = ConnectCommandType.SET_OPTIONS,
@@ -783,7 +783,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
 
     override fun onPageCommand(dealerText: String) {
         if (lent) {
-            // Spotify Catchup holds the page: nothing it receives is run on Spotishit's player.
+            // Spotify Catchup holds the page: nothing it receives is run on Musify's player.
             borrower.onPageCommand(dealerText)
             return
         }
@@ -809,9 +809,9 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     private var askedAt = 0L
 
     /**
-     * A track-playback state from Spotify. The one that answers a start of Spotishit's own is told
+     * A track-playback state from Spotify. The one that answers a start of Musify's own is told
      * apart by its song (see [OwnStarts]); every other one is a request of another Spotify app and
-     * is followed when it disagrees with Spotishit, however soon after a start or a seek it comes.
+     * is followed when it disagrees with Musify, however soon after a start or a seek it comes.
      */
     private fun followState(received: TrackPlaybackCommand, now: Long) {
         val shownBefore = lastPage
@@ -826,12 +826,12 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
         val w = want
         when (ownStarts.match(state, now)) {
             OwnStarts.Match.ANSWER -> {
-                // The page now has the settings of that start, which Spotishit may have changed since.
+                // The page now has the settings of that start, which Musify may have changed since.
                 optionSync.reset()
                 return
             }
             OwnStarts.Match.WRONG_SONG -> {
-                // Nobody asked for that song, so Spotishit's goes on; checkLanded starts it again.
+                // Nobody asked for that song, so Musify's goes on; checkLanded starts it again.
                 log("the start led to another song: not followed")
                 return
             }
@@ -903,13 +903,13 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
                 shuffle = if (follow.shuffled) true else null,
             )
         }
-        log("Spotify asked the page: $follow; Musicfy follows")
+        log("Spotify asked the page: $follow; Musify follows")
         graceUntil = now + COMMAND_GRACE_MS
         // Both sides move now; their positions are compared again once they have settled.
         echo(PlayCountRules.ECHO_MS)
         when (follow) {
             TrackPlaybackCommand.Follow.Pause -> w?.playing = false
-            // A song that is not on the page yet is started there once Spotishit plays it.
+            // A song that is not on the page yet is started there once Musify plays it.
             TrackPlaybackCommand.Follow.Resume -> if (landed) w?.playing = true
             // A start that still waits belongs to the song that is left now.
             TrackPlaybackCommand.Follow.Next, TrackPlaybackCommand.Follow.Previous, is TrackPlaybackCommand.Follow.Play -> cancelStart()
@@ -948,16 +948,16 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
 
     /**
      * True while Spotify Catchup holds the page ([lendPage]); the page's events then go to it. The
-     * page plays on the account during that time, so [holds] is true as well: Spotishit's own
+     * page plays on the account during that time, so [holds] is true as well: Musify's own
      * Connect device reports itself inactive and does not take the active slot from the page.
      */
     private var lent = false
 
-    /** Whether Spotishit plays a song that the page mirrors (or is about to). */
+    /** Whether Musify plays a song that the page mirrors (or is about to). */
     fun holdsPlayingSong(): Boolean = want?.playing == true
 
     /**
-     * Gives the page to Spotify Catchup, loading it when needed. False while Spotishit plays or when
+     * Gives the page to Spotify Catchup, loading it when needed. False while Musify plays or when
      * there can be no page. A paused song that the page still held is let go first; it is started on
      * the page again when it plays.
      */
@@ -1028,7 +1028,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     /** When the page last began its song again by itself (elapsed time), or 0. */
     private var loopedAt = 0L
 
-    /** When the page was last paused because Spotishit is, and last resumed after it stopped by itself. */
+    /** When the page was last paused because Musify is, and last resumed after it stopped by itself. */
     private var pausedPageAt = 0L
     private var stoppedResumedAt = 0L
     private var focusResumedTrack: String? = null
@@ -1096,7 +1096,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
         setHolds(true)
         p.run("lowQuality")
         val trackId = w.trackId
-        // The page gets Spotishit's queue around the song. A start that failed is tried with the
+        // The page gets Musify's queue around the song. A start that failed is tried with the
         // song alone.
         val list = if (snapshot != null && listsWork && starts == 1) {
             MirrorList.of(w.uri, snapshot.queueUris, snapshot.queueIndex, snapshot.contextUri)
@@ -1160,7 +1160,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
             sendStart()
             return
         }
-        log("${w.uri} did not start on Spotify: it plays in Musicfy only")
+        log("${w.uri} did not start on Spotify: it plays in Musify only")
         failedTrackId = w.trackId
         startingSince = 0L
         control("pause")
@@ -1203,14 +1203,14 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     }
 
     /**
-     * How long a paused song keeps the page: [PAUSED_UNLOAD_MS] while Spotishit is on screen,
+     * How long a paused song keeps the page: [PAUSED_UNLOAD_MS] while Musify is on screen,
      * where the listener is likely to resume soon, and [HIDDEN_PAUSED_UNLOAD_MS] otherwise.
      */
     fun pausedUnloadDelay(): Long =
         if (host.onScreen()) PAUSED_UNLOAD_MS else HIDDEN_PAUSED_UNLOAD_MS
 
     /**
-     * Spotishit left the screen. A song that is paused then keeps the page only for
+     * Musify left the screen. A song that is paused then keeps the page only for
      * [HIDDEN_PAUSED_UNLOAD_MS].
      */
     fun appHidden() {
@@ -1232,7 +1232,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
     private fun stopStray() {
         val state = lastPage ?: return
         if (lent || want?.playing == true || state.paused || state.ad) return
-        log("the page plays ${state.uri} without Musicfy: paused")
+        log("the page plays ${state.uri} without Musify: paused")
         pausedPageAt = host.elapsed()
         echo(PlayCountRules.ECHO_MS)
         control("pause")
@@ -1246,7 +1246,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
         p.destroy()
         page = null
         forgetPage()
-        // When the page's device leaves, Spotify may list no active device for a moment. Spotishit's
+        // When the page's device leaves, Spotify may list no active device for a moment. Musify's
         // own device then sends its state again so it is the active player while music plays.
         host.postDelayed({ host.holdsChanged() }, DEVICE_LEFT_RESEND_MS)
     }
@@ -1288,7 +1288,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
         /** The page has settled on a started song within this time. */
         const val PLAY_ECHO_MS = 6_000L
 
-        /** The page is asked to pause again at most this often while Spotishit is paused. */
+        /** The page is asked to pause again at most this often while Musify is paused. */
         const val PAUSE_GAP_MS = 1_000L
 
         /** The address of a Spotify Connect player command, and how long its own state may follow it. */
@@ -1301,7 +1301,7 @@ internal class SongMirror(private val host: MirrorHost, private val borrower: Pa
         /** A play command for the current track this soon after the page was started is the start itself. */
         const val OWN_START_MS = 8_000L
 
-        /** After the page closes, Spotishit's device reports its state again after this long. */
+        /** After the page closes, Musify's device reports its state again after this long. */
         const val DEVICE_LEFT_RESEND_MS = 2_500L
 
         /** A start the page's device refused is tried again after this long. */

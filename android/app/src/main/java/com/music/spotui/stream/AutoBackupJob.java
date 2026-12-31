@@ -25,7 +25,7 @@ public final class AutoBackupJob extends JobService {
         new Thread(() -> {
             AutoBackup.Result result = AutoBackup.write(this, false);
             jobFinished(params, result == AutoBackup.Result.FAILED);
-        }, "spotishit-backup-job").start();
+        }, "musify-backup-job").start();
         return true;
     }
 

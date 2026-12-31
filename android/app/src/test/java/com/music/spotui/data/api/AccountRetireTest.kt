@@ -183,7 +183,7 @@ class AccountRetireTest {
         Podcasts.followedSource = { Result.success(listOf(SpotifyShowDetails(id = "show-b", name = "Show B"))) }
         Podcasts.refreshFollowed(context, force = true)
         assertNotNull(followedStored())
-        val prefs = context.getSharedPreferences("spotishit_podcasts", Context.MODE_PRIVATE)
+        val prefs = context.getSharedPreferences("musify_podcasts", Context.MODE_PRIVATE)
         assertNotNull("account A's copy is kept", prefs.getString("followed_shows:$ownerA", null))
 
         SpotifySession.changeSession(context, "cookie-a", "")
@@ -193,7 +193,7 @@ class AccountRetireTest {
 
     @Test
     fun followedShowsAreKeptForTheThreeAccountsStoredMostRecently() = runBlocking {
-        val prefs = context.getSharedPreferences("spotishit_podcasts", Context.MODE_PRIVATE)
+        val prefs = context.getSharedPreferences("musify_podcasts", Context.MODE_PRIVATE)
         // A copy of an account that a previous build stored, with no record of when.
         prefs.edit().putString("followed_shows:stale-owner", "[]").commit()
         val owners = (1..5).map { n ->
@@ -651,7 +651,7 @@ class AccountRetireTest {
         }
         val liked = listOf("0", "1", "2", "50").filter { com.music.spotui.data.preferences.isSongLiked(context, it) }
         assertEquals("the stored list plus the waiting choices", listOf("0", "2", "50"), liked)
-        context.getSharedPreferences("spotishit_like_queue", Context.MODE_PRIVATE).edit().clear().commit()
+        context.getSharedPreferences("musify_like_queue", Context.MODE_PRIVATE).edit().clear().commit()
         LikeQueue.forgetForTest()
     }
 
@@ -694,7 +694,7 @@ class AccountRetireTest {
 
     /** The stored followed shows of the signed-in account, kept under its own id. */
     private fun followedStored(): String? =
-        context.getSharedPreferences("spotishit_podcasts", Context.MODE_PRIVATE)
+        context.getSharedPreferences("musify_podcasts", Context.MODE_PRIVATE)
             .getString("followed_shows:" + HomeCache.accountOwner(context), null)
 
     private fun without(song: SongsModel): (List<SongsModel>) -> List<SongsModel> =

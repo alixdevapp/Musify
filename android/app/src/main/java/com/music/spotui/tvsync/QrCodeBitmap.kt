@@ -21,7 +21,7 @@ import com.google.zxing.qrcode.QRCodeWriter
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 
 /**
- * Generates high-contrast QR code bitmaps for Spotishit TV pairing screens.
+ * Generates high-contrast QR code bitmaps for Musify TV pairing screens.
  */
 object QrCodeBitmap {
 

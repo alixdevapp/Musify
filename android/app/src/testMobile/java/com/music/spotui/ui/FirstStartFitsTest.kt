@@ -121,7 +121,7 @@ class FirstStartFitsTest {
     /** Choosing a language restarts the app at the modes; from there Back still leads to the choice, for a wrong tap. */
     @Test
     fun aWrongLanguageIsCorrectedWithBack() = inLanguage("de") {
-        app.getSharedPreferences("spotishit_language", 0).edit().putString("tag", "de").putBoolean("chosen", true).commit()
+        app.getSharedPreferences("musify_language", 0).edit().putString("tag", "de").putBoolean("chosen", true).commit()
         OnboardingState.saveStep(app, "MODES")
         lateinit var activity: ComponentActivity
         val texts = PhoneWindow(411, 890).open({ activity = it; OnboardingScreen(rememberNavController()) }) {

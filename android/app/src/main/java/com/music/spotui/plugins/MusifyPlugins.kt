@@ -57,12 +57,12 @@ import kotlinx.coroutines.withTimeoutOrNull
  * the installed plugins. Until [initialize] runs, [ProviderBridge.current] keeps its
  * unavailable defaults.
  */
-object SpotishitPlugins {
+object MusifyPlugins {
     /** Idle window for extensions that are not serving playback while the app is hidden. */
     private const val BACKGROUND_IDLE_UNBIND_MS = 60_000L
 
     /**
-     * Idle window, while Spotishit is shown, for extensions that are not serving playback (for
+     * Idle window, while Musify is shown, for extensions that are not serving playback (for
      * example one that was asked in parallel during a tap and lost, one that only filled the
      * playback cache, or one that only received prefetch offers). The extension serving playback
      * keeps the host's full window. Each extension process takes about 10 MB or more, so one
@@ -117,7 +117,7 @@ object SpotishitPlugins {
     private const val BACKGROUND_SPACING_MS = 2_500L
 
     /**
-     * Pause after which, while Spotishit stays hidden, the extension that served the paused song
+     * Pause after which, while Musify stays hidden, the extension that served the paused song
      * gets the background idle window as well. The song resumes from the player's buffer and the
      * playback cache; the extension is opened again when the next song needs it.
      */
@@ -127,7 +127,7 @@ object SpotishitPlugins {
      * The idle window for an extension, or null for the host's full window. [sourceAtMs] is when
      * it last supplied a stream for playback ([com.music.spotui.plugin.host.dispatch.PluginDispatcher.lastPlaybackSourceAtMs]),
      * [copySinceMs] when the playing song began, if it plays from a copy ([CopyPlays]), so that only an
-     * extension which prepared the next song meanwhile still serves playback, [hiddenPauseMs] how long playback has been paused while Spotishit is hidden (0 when it is
+     * extension which prepared the next song meanwhile still serves playback, [hiddenPauseMs] how long playback has been paused while Musify is hidden (0 when it is
      * not paused or not hidden), and [playing] whether the player plays now.
      */
     internal fun idleWindowMs(
@@ -195,7 +195,7 @@ object SpotishitPlugins {
         val plugin = runCatching { host.catalog.findById(extensionId) }.getOrNull() ?: return false
         val usesHostSpotify = plugin.hostAccounts.any { it.equals("spotify", ignoreCase = true) }
         val sharingAllowed = context.applicationContext
-            .getSharedPreferences("spotishit_extensions", Context.MODE_PRIVATE)
+            .getSharedPreferences("musify_extensions", Context.MODE_PRIVATE)
             .getBoolean("allow_host_accounts", false)
         val sessionPresent = runCatching { PlaybackDownloadAuth.snapshot().isNotBlank() }.getOrDefault(false)
         return usesHostSpotify && sharingAllowed && sessionPresent
@@ -205,12 +205,12 @@ object SpotishitPlugins {
     @Synchronized
     fun initialize(application: Application) {
         if (started != null) return
-        val dangerousHost = SpotishitDangerousHostImpl(application)
+        val dangerousHost = MusifyDangerousHostImpl(application)
         lateinit var created: PluginHost
-        val extPrefs = application.getSharedPreferences("spotishit_extensions", Context.MODE_PRIVATE)
+        val extPrefs = application.getSharedPreferences("musify_extensions", Context.MODE_PRIVATE)
         val playbackClientToken = ClientTokenClient(
             store = SharedPreferencesConnectStorage(
-                application.getSharedPreferences("spotishit_host_spotify", Context.MODE_PRIVATE),
+                application.getSharedPreferences("musify_host_spotify", Context.MODE_PRIVATE),
             ),
             clientId = ClientTokenClient.ANDROID_CLIENT_ID,
             softwareVersion = "9.2.0.2053",
@@ -366,7 +366,7 @@ object SpotishitPlugins {
         SpotifyAccountPool.onSuggestMoreAccounts = { name, waitMs ->
             ExtensionEvents.emit(ExtensionEvent.MoreAccountsSuggested(name, (waitMs / 1000L).toInt()))
         }
-        // While Spotishit is hidden or the screen is off, an extension that has not supplied a
+        // While Musify is hidden or the screen is off, an extension that has not supplied a
         // stream for playback in the last 15 minutes is closed after 60 s without calls instead
         // of 5 minutes (one that only filled the playback cache counts as not serving),
         // which ends its process sooner. The extension that serves the playing and the next
@@ -374,8 +374,8 @@ object SpotishitPlugins {
         // playback has stayed paused for PAUSED_IDLE_AFTER_MS. An extension that still produces a
         // stream holds a lease and is not closed by any window.
         // Nothing playing while hidden counts as a long pause as well, also when nothing has played
-        // since Spotishit was hidden (a song restored paused at start-up has no pause start). While
-        // Spotishit is shown, an extension that is not serving playback is closed after 1 minute
+        // since Musify was hidden (a song restored paused at start-up has no pause start). While
+        // Musify is shown, an extension that is not serving playback is closed after 1 minute
         // without calls. In the battery saving modes the windows are shorter: 45 s on screen,
         // 30 s while hidden.
         created.bindingManager.idleUnbindPolicy = { pluginId ->

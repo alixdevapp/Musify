@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * How much mobile data Spotishit may use, chosen by the listener.
+ * How much mobile data Musify may use, chosen by the listener.
  *
  * - [NORMAL]: everything works as usual.
  * - [SAVER]: on a metered connection (mobile data, or a hotspot Android marks as metered) a song
@@ -27,22 +27,22 @@ import kotlinx.coroutines.flow.asStateFlow
  *   have. Only the start of the next song is fetched ahead, so it begins at once. Canvas videos,
  *   saving songs by itself and other extras wait for Wi-Fi, and the hidden "Count plays on
  *   Spotify" page runs only on Wi-Fi, where it catches up on the plays it missed. On Wi-Fi
- *   Spotishit works as usual.
- * - [OFFLINE]: Spotishit uses no internet connection at all, even when one is available. Saved
+ *   Musify works as usual.
+ * - [OFFLINE]: Musify uses no internet connection at all, even when one is available. Saved
  *   songs, cached pages and everything on the phone keep working. Requests fail at once instead
  *   of being sent: [com.music.spotui.update.NetworkNotice.isOffline] reports offline, so every
  *   feature that already handles a lost connection behaves as it does without one, and the
  *   shared HTTP clients refuse requests to the internet.
  *
  * "Start offline" makes every start of the app begin in [OFFLINE]; the listener can go online
- * from Home for the rest of that run. The choice is kept in `spotishit_data_mode`.
+ * from Home for the rest of that run. The choice is kept in `musify_data_mode`.
  */
 object DataMode {
     const val NORMAL = 0
     const val SAVER = 1
     const val OFFLINE = 2
 
-    private const val PREFS = "spotishit_data_mode"
+    private const val PREFS = "musify_data_mode"
     private const val KEY_MODE = "mode"
     private const val KEY_START_OFFLINE = "start_offline"
     private const val KEY_PROMPTED = "metered_prompted_at"
@@ -92,12 +92,12 @@ object DataMode {
         return modeFlow.value
     }
 
-    /** True while the listener has put Spotishit offline. Cheap; read on any thread. */
+    /** True while the listener has put Musify offline. Cheap; read on any thread. */
     @JvmStatic
     fun offlineNow(): Boolean = started && modeFlow.value == OFFLINE
 
     /**
-     * True when Spotishit should spend as little data as it can right now: in [OFFLINE], and in
+     * True when Musify should spend as little data as it can right now: in [OFFLINE], and in
      * [SAVER] while the connection is metered.
      */
     @JvmStatic

@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit
  * Application-scoped entry point for Spotify Connect in core.
  */
 object ConnectManager {
-    private const val PREFS_NAME = "spotishit_connect"
+    private const val PREFS_NAME = "musify_connect"
     private const val PLAYING_SAMPLE_INTERVAL_MS = 1_000L
 
     /**
@@ -51,7 +51,7 @@ object ConnectManager {
 
     private val lock = Any()
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val scheduler = Workers.timer("SpotishitConnectTick")
+    private val scheduler = Workers.timer("MusifyConnectTick")
 
     @Volatile
     private var appContext: Context? = null
@@ -115,7 +115,7 @@ object ConnectManager {
             val tokenProvider = CoreSpotifyTokenProvider(app)
             val clientToken = ClientTokenClient(
                 store = store,
-                softwareVersion = "${BuildConfig.VERSION_NAME}.spotishit",
+                softwareVersion = "${BuildConfig.VERSION_NAME}.musify",
             )
             val bridge = ConnectPlayerBridge(app)
             playerBridge = bridge

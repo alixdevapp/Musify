@@ -84,10 +84,10 @@ final class DjEngine {
     volatile boolean talking;
     private volatile String talkSkippedSid = "";
     final Random random = new Random();
-    private final ExecutorService work = Workers.single("SpotishitDJ", Thread.NORM_PRIORITY - 1);
-    private final ExecutorService net = Workers.single("SpotishitDJ-net", Thread.NORM_PRIORITY - 1);
-    private final ExecutorService ai = Workers.single("SpotishitDJ-ai", Thread.NORM_PRIORITY - 1);
-    private final ExecutorService voiceExec = Workers.single("SpotishitDJ-voice", Thread.NORM_PRIORITY - 1);
+    private final ExecutorService work = Workers.single("MusifyDJ", Thread.NORM_PRIORITY - 1);
+    private final ExecutorService net = Workers.single("MusifyDJ-net", Thread.NORM_PRIORITY - 1);
+    private final ExecutorService ai = Workers.single("MusifyDJ-ai", Thread.NORM_PRIORITY - 1);
+    private final ExecutorService voiceExec = Workers.single("MusifyDJ-voice", Thread.NORM_PRIORITY - 1);
     private volatile int voiceVersion;
     private int skipStreak;
     private long listenStart;

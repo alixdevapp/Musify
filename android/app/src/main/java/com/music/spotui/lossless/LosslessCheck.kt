@@ -66,7 +66,7 @@ import org.json.JSONObject
  * stream is not FLAC or ALAC.
  */
 object LosslessCheck {
-    private const val TAG = "SpotishitLossless"
+    private const val TAG = "MusifyLossless"
     private const val FIRST_CHECK_MS = 6_000L
     private const val RETRY_MS = 5_000L
     private const val MAX_ATTEMPTS = 10

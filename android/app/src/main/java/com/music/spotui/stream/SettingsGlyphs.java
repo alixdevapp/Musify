@@ -28,7 +28,7 @@ import java.util.Map;
  * The line icons of the Settings screens, in the style of BitChord's icon set (GPL-3.0, credited in
  * NOTICE.md): one colour, round caps and joins, and outlines drawn on a 24 by 24 grid. The gauge,
  * star, chevron and clock follow the shapes in BitChord's BitChordIcons; the other shapes are drawn
- * for Spotishit in the same manner.
+ * for Musify in the same manner.
  *
  * <p>Each icon is a path in SVG path syntax, parsed once and kept. A few icons add small filled dots.
  * [forSound] maps the [SoundIcons] kinds that Settings rows use to these icons, so every row of the

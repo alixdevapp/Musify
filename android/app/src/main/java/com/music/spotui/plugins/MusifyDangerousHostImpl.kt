@@ -34,7 +34,7 @@ import java.lang.ref.WeakReference
 import java.util.Locale
 
 /** Supplies lifecycle, UI and transport adapters to explicitly approved in-process plugins. */
-internal class SpotishitDangerousHostImpl(application: Application) : SpotishitDangerousHost {
+internal class MusifyDangerousHostImpl(application: Application) : SpotishitDangerousHost {
     private val app = application.applicationContext
     private val main = Handler(Looper.getMainLooper())
     @Volatile private var foreground = WeakReference<Activity>(null)

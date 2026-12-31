@@ -264,13 +264,13 @@ class DeferredStreamDataSource(
         @JvmStatic
         fun isSourceUnavailable(error: Throwable?): Boolean =
             generateSequence(error) { it.cause }.take(12).any { it is SourceUnavailableException }
-        const val USER_AGENT = "Musicfy/${com.music.spotui.BuildConfig.VERSION_NAME}"
+        const val USER_AGENT = "Musify/${com.music.spotui.BuildConfig.VERSION_NAME}"
 
         /** Brief delay before starting lookahead so the cached intro gets first CPU/IO priority. */
         const val DEFAULT_EARLY_DELAY_MS = 150L
 
         /** Host of the placeholder address a cached stream carries until it is resolved. */
-        const val PLACEHOLDER_HOST = "cache.spotishit.invalid"
+        const val PLACEHOLDER_HOST = "cache.musify.invalid"
 
         /** An early address older than this is not used; the provider is asked again instead. */
         private const val MAX_AGE_MS = 10L * 60L * 1_000L
@@ -279,7 +279,7 @@ class DeferredStreamDataSource(
         private const val LOOKUP_WAIT_MS = 20_000L
 
         private val EARLY_POOL: ExecutorService = Executors.newCachedThreadPool { runnable ->
-            Thread(runnable, "Spotishit-early-stream").apply { isDaemon = true }
+            Thread(runnable, "Musify-early-stream").apply { isDaemon = true }
         }
 
         fun isPlaceholder(url: String?): Boolean =

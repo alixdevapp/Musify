@@ -101,7 +101,7 @@ class PlayCountRulesTest {
 
     /** Shuffled lists and single songs end in a song of Spotify's choice, which nobody listened to. */
     @Test
-    fun thePageStopsBeforeItsSongEndsUnlessItGoesOnToSpotishitsNextSong() {
+    fun thePageStopsBeforeItsSongEndsUnlessItGoesOnToMusifysNextSong() {
         val next = "spotify:track:4uLU6hMCjMI75M1A2tKUQC"
         assertFalse(PlayCountRules.stopsAtEnd(pageNext = next, localNext = next, repeatsSong = false))
         assertTrue("Spotify's choice", PlayCountRules.stopsAtEnd(pageNext = null, localNext = next, repeatsSong = false))
@@ -118,7 +118,7 @@ class PlayCountRulesTest {
     }
 
     @Test
-    fun thePagePlaysOnWhenSpotishitWentBack() {
+    fun thePagePlaysOnWhenMusifyWentBack() {
         assertTrue(PlayCountRules.playsOnAfterStop(localMs = 60_000L, durationMs = 180_000L))
         assertFalse(PlayCountRules.playsOnAfterStop(localMs = 176_000L, durationMs = 180_000L))
         assertFalse("a longer version", PlayCountRules.playsOnAfterStop(localMs = 195_000L, durationMs = 180_000L))

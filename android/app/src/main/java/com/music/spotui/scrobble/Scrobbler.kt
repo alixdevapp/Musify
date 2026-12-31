@@ -50,7 +50,7 @@ import java.util.concurrent.CopyOnWriteArrayList
  * starts, when the connection comes back and when a retry wait ends. A failed batch stays in the
  * file and is retried after one minute, doubling up to six hours.
  *
- * Settings live in the shared preferences file `spotishit_scrobble`. The Last.fm session key and
+ * Settings live in the shared preferences file `musify_scrobble`. The Last.fm session key and
  * the ListenBrainz token are encrypted with a key held in the Android Keystore.
  */
 object Scrobbler {
@@ -61,7 +61,7 @@ object Scrobbler {
     }
 
     private const val TAG = "Scrobble"
-    private const val PREFS = "spotishit_scrobble"
+    private const val PREFS = "musify_scrobble"
     private const val KEY_LASTFM_USER = "lastfm_user"
     private const val KEY_LASTFM_SESSION = "lastfm_session"
     private const val KEY_LASTFM_ON = "lastfm_on"
@@ -398,7 +398,7 @@ object Scrobbler {
 
     /**
      * Starts the Last.fm sign-in: asks for a token, opens last.fm in the browser where the
-     * listener allows Spotishit, and waits up to five minutes for that permission.
+     * listener allows Musify, and waits up to five minutes for that permission.
      */
     @JvmStatic
     fun signInToLastFm(context: Context) {

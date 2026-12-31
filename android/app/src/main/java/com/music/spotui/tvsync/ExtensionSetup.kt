@@ -16,7 +16,7 @@ import com.music.spotui.extensions.ExtensionIcons
 import com.music.spotui.extensions.ExtensionStore
 import com.music.spotui.orpheon.OrpheonRuntime
 import com.music.spotui.plugin.host.registry.SharedPreferencesProviderOrderingStorage
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import dagger.hilt.android.EntryPointAccessors
 import java.io.File
 import java.io.IOException
@@ -27,7 +27,7 @@ import org.json.JSONArray
  * another device: on a TV from its paired phone, or on a phone from a backup.
  */
 internal object ExtensionSetup {
-    private const val PREFS = "spotishit_extensions"
+    private const val PREFS = "musify_extensions"
     private const val ORPHEON_PREFS = "orpheon_extensions"
 
     /** The saved order of the sources for each kind of request. */
@@ -71,7 +71,7 @@ internal object ExtensionSetup {
     /** The installed extensions with what the listener set in them. */
     fun installed(context: Context): SyncedExtensions {
         val extPrefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val host = SpotishitPlugins.host
+        val host = MusifyPlugins.host
         val bundles = host?.bundleRepository?.listInstalled().orEmpty().map { installed ->
             val plugin = host?.catalog?.findById(installed.manifest.id)
             val enabled = plugin?.let { host.trustStore.isPluginEnabled(it) } ?: true
@@ -154,7 +154,7 @@ internal object ExtensionSetup {
 
     /** The extensions of [wanted] that could be installed on this device but are not. */
     fun missing(wanted: SyncedExtensions): SyncedExtensions {
-        val installed = SpotishitPlugins.host?.bundleRepository
+        val installed = MusifyPlugins.host?.bundleRepository
         return wanted.copy(
             bundles = wanted.bundles.filter { installed?.findInstalled(it.id) == null },
             orpheon = wanted.orpheon.filter { it.source.substringAfter(':').isNotBlank() && OrpheonRuntime.packageForId(it.id) == null },
@@ -175,7 +175,7 @@ internal object ExtensionSetup {
      * version, and sets them up. Returns how many of them are installed now.
      */
     suspend fun installBundles(context: Context, wanted: List<SyncedBundleExtension>): Int {
-        val host = SpotishitPlugins.host ?: return 0
+        val host = MusifyPlugins.host ?: return 0
         val store = store(context)
         runCatching { store.refreshCatalog(force = true) }
         var count = 0

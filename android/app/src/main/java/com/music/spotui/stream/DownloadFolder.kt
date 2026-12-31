@@ -53,8 +53,8 @@ import java.util.concurrent.atomic.AtomicInteger
  * app keeps them.
  */
 object DownloadFolder {
-    private const val TAG = "SpotishitDownloads"
-    private const val PREFS = "spotishit_music_folder"
+    private const val TAG = "MusifyDownloads"
+    private const val PREFS = "musify_music_folder"
     private const val TREE = "tree"
     private const val STORAGE = "com.android.externalstorage.documents"
 

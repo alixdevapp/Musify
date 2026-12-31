@@ -32,7 +32,7 @@ import org.json.JSONObject
 /**
  * Install counts for the extension store's Top charts, and the device's contribution to them.
  *
- * The site that publishes the extension catalog counts, for each extension, how many Spotishit
+ * The site that publishes the extension catalog counts, for each extension, how many Musify
  * installations listed it as installed in the last 30 days ([CHARTS_URL]). The store orders Top
  * charts by these counts and falls back to the figures in the catalog while none are known.
  *
@@ -44,7 +44,7 @@ import org.json.JSONObject
  * charts are still shown then.
  */
 object ExtensionCharts {
-    private const val TAG = "SpotishitCharts"
+    private const val TAG = "MusifyCharts"
 
     /** Install counts of the last 30 days, sorted by count. */
     const val CHARTS_URL = "https://obeliskbots.us/spotishit/api/extensions/charts"
@@ -52,7 +52,7 @@ object ExtensionCharts {
     /** Where the installed list of this installation is reported. */
     const val INVENTORY_URL = "https://obeliskbots.us/spotishit/api/extensions/inventory"
 
-    private const val PREFS = "spotishit_extension_charts"
+    private const val PREFS = "musify_extension_charts"
     private const val KEY_INSTANCE = "instance"
     private const val KEY_SHARE = "share"
     private const val KEY_COUNTS = "counts"
@@ -91,7 +91,7 @@ object ExtensionCharts {
     /** The count of installations of [id] in Top charts, or [fallback] while the charts are unknown. */
     fun installs(context: Context, id: String, fallback: Long): Long = loaded(context)[id] ?: fallback
 
-    /** Whether this installation's extensions are counted in Spotishit's Top charts. Off unless turned on. */
+    /** Whether this installation's extensions are counted in Musify's Top charts. Off unless turned on. */
     fun sharing(context: Context): Boolean = prefs(context).getBoolean(KEY_SHARE, false)
 
     /** Turns the report of this installation's extensions on or off. */

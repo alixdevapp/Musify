@@ -197,7 +197,7 @@ data class ExtensionListing(
      */
     val browserCheck: Boolean = false,
     /**
-     * What the listener has to set up outside Spotishit before the extension plays, such as an
+     * What the listener has to set up outside Musify before the extension plays, such as an
      * account or an API key ([ExtensionSetups]); null when nothing is needed.
      */
     val setup: com.music.spotui.plugin.host.bundle.ExtensionSetup? = null,

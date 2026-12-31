@@ -19,7 +19,7 @@ import android.content.Context
  * (Wi-Fi or mobile data quality) to Lossless.
  */
 object LosslessPrompt {
-    private const val PREFS = "spotishit_lossless_prompt"
+    private const val PREFS = "musify_lossless_prompt"
     private const val KEY = "pending_quality_key"
 
     /** Remembers [qualityKey] ("wifi_quality" or "cell_quality") as waiting for a lossless source. */

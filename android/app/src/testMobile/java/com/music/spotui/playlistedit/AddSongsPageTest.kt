@@ -215,12 +215,12 @@ class AddSongsPageTest {
         press("Add Paper Boats to playlist")
         assertFalse(OutsideSongNote.due(context, AddCandidate("a", "", "", "", 0, false, address = "a")))
         val note = ShownPage(page.view).apply { settle() }
-        assertTrue("${note.texts()}", note.texts().containsAll(listOf("Only in Musicfy", "Got it")))
+        assertTrue("${note.texts()}", note.texts().containsAll(listOf("Only in Musify", "Got it")))
         note.press("Got it")
         settle()
         press("Add Night Train to playlist")
         assertTrue(names().count { it == "Added" } >= 2)
-        assertFalse("Only in Musicfy" in ShownPage(page.view).texts())
+        assertFalse("Only in Musify" in ShownPage(page.view).texts())
     }
 
     @Test

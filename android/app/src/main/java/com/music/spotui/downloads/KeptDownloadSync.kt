@@ -74,7 +74,7 @@ object KeptDownloadSync {
     /** Shortest time between two downloads started by opening the same list. */
     private val OPEN_GAP_MS = TimeUnit.MINUTES.toMillis(10)
 
-    private const val SCHEDULE_PREFS = "spotishit_kept_downloads_job"
+    private const val SCHEDULE_PREFS = "musify_kept_downloads_job"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val running = Mutex()

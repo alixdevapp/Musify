@@ -30,7 +30,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  */
 object DownloadTrackInfo {
 
-    private const val TAG = "SpotishitTags"
+    private const val TAG = "MusifyTags"
     private const val TIMEOUT_MS = 8_000L
     private const val ASK_AGAIN_MS = 1_500L
     private val CATALOG_ID = Regex("[A-Za-z0-9]{22}")
@@ -46,7 +46,7 @@ object DownloadTrackInfo {
         val firstAlbumArtist: String? = null,
     )
 
-    private val ahead = Workers.background("Spotishit-track-details")
+    private val ahead = Workers.background("Musify-track-details")
     private val albums = LruCache<String, SpotifyAlbum>(16)
     private val albumOfTrack = LruCache<String, String>(256)
 

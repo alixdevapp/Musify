@@ -24,7 +24,7 @@ import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
 
 /**
- * Cryptographic helpers for Spotishit Mobile and Spotishit TV pairing, authenticated LAN
+ * Cryptographic helpers for Musify Mobile and Musify TV pairing, authenticated LAN
  * requests, and AES-256-GCM encryption of synced configuration and session payloads.
  */
 object TvSyncCrypto {
@@ -67,7 +67,7 @@ object TvSyncCrypto {
      */
     fun deriveKeyFromSecret(secret: ByteArray, purpose: String): ByteArray {
         val digest = MessageDigest.getInstance("SHA-256")
-        digest.update("spotishit-tv-sync-v1:".toByteArray(StandardCharsets.UTF_8))
+        digest.update("musify-tv-sync-v1:".toByteArray(StandardCharsets.UTF_8))
         digest.update(purpose.toByteArray(StandardCharsets.UTF_8))
         digest.update(0)
         digest.update(secret)
@@ -90,7 +90,7 @@ object TvSyncCrypto {
      */
     fun codeDiscoveryHash(code: String, salt: ByteArray): String {
         val digest = MessageDigest.getInstance("SHA-256")
-        digest.update("spotishit-code-id-v1:".toByteArray(StandardCharsets.UTF_8))
+        digest.update("musify-code-id-v1:".toByteArray(StandardCharsets.UTF_8))
         digest.update(salt)
         digest.update(normalizeCode(code).toByteArray(StandardCharsets.UTF_8))
         return digest.digest().take(12).joinToString("") { "%02x".format(it) }

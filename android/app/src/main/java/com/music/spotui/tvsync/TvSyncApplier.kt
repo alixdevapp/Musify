@@ -32,7 +32,7 @@ import java.nio.charset.StandardCharsets
 import java.util.UUID
 
 /**
- * Applies a [TvSyncSnapshot] received from Spotishit Mobile onto Spotishit TV.
+ * Applies a [TvSyncSnapshot] received from Musify Mobile onto Musify TV.
  *
  * Updates account credentials, theme/look/language preferences, playback/download provider order,
  * Orpheon JS extensions (downloaded directly from the phone), catalog `.sxt` bundles (verified
@@ -125,7 +125,7 @@ object TvSyncApplier {
 
             // 4. Extensions (Orpheon JS + catalog .sxt bundles)
             snapshot.extensions?.let { ext ->
-                val extPrefs = app.getSharedPreferences("spotishit_extensions", Context.MODE_PRIVATE).edit()
+                val extPrefs = app.getSharedPreferences("musify_extensions", Context.MODE_PRIVATE).edit()
                 extPrefs.putBoolean("allow_host_accounts", ext.allowHostAccounts)
                 extPrefs.putBoolean("auto_update", ext.autoUpdate)
                 extPrefs.putBoolean("developer_mode", ext.developerMode)
@@ -264,7 +264,7 @@ object TvSyncApplier {
 
         if (resp == null || !resp.isSuccessful) {
             PhoneDownloadCatalog.markPhoneUnreachable()
-            val msg = Lang.format("Couldn't reach {} on Wi-Fi. Open Musicfy on your phone and try again.", phone.phoneName)
+            val msg = Lang.format("Couldn't reach {} on Wi-Fi. Open Musify on your phone and try again.", phone.phoneName)
             TvSyncStore.updateSyncProgress(TvSyncProgress(active = false, error = msg))
             return@withContext Result.failure(IllegalStateException(msg))
         }

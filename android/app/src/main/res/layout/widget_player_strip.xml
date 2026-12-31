@@ -9,7 +9,7 @@
   the project root. Spotishit is not affiliated with, endorsed by, or
   sponsored by any music streaming service.
 -->
-<!-- Player widget, one row high: the cover with the AI DJ ring on its corner, the title, the lyrics or the artist, the progress and the playback buttons. SpotishitWidgets binds every view by id. -->
+<!-- Player widget, one row high: the cover with the AI DJ ring on its corner, the title, the lyrics or the artist, the progress and the playback buttons. MusifyWidgets binds every view by id. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/wgt_root"
     android:layout_width="match_parent"

@@ -66,7 +66,7 @@ internal object SignedOutCatalogs {
             if (!HomeCache.persistent(app).removeLogin(owner)) {
                 Log.w("Api", "offline catalog of the signed-out login was not fully removed; it is tried again at the next start")
             }
-        }, "spotishit-catalog-signout").apply {
+        }, "musify-catalog-signout").apply {
             isDaemon = true
             start()
         }

@@ -55,14 +55,14 @@ import org.json.JSONObject;
  * offered the 32-bit APK; without a link for this build the card opens the download page.
  */
 public final class UpdateNotice {
-    /** Empty: Musicfy has no release feed, and Spotishit's would offer builds that cannot be installed over it. */
+    /** Empty: Musify has no release feed, and Musify's would offer builds that cannot be installed over it. */
     static final String FEED = "";
     static final String PAGE = "https://obeliskbots.us/spotishit";
     static final long PERIOD = 6L * 60L * 60L * 1000L;
     static final long REVEAL = 520L;
     static final long HIDE = 380L;
     static final long REVEAL_DELAY = 650L;
-    private static final String PREFS = "spotishit_update";
+    private static final String PREFS = "musify_update";
     private static final String DISMISSED = "dismissed";
     private static final String DOWNLOAD = "download";
     private static final String SUM = "download_sum";
@@ -124,7 +124,7 @@ public final class UpdateNotice {
         try {
             host = new WeakReference<>(activity);
             Intent intent = activity.getIntent();
-            String override = intent == null ? null : intent.getStringExtra("spotishit_update_feed");
+            String override = intent == null ? null : intent.getStringExtra("musify_update_feed");
             if (local(override)) {
                 feed = override;
             }
@@ -219,7 +219,7 @@ public final class UpdateNotice {
 
     static String current(Context c) {
         if (current == null) {
-            try (InputStream in = c.getAssets().open("spotishit-release")) {
+            try (InputStream in = c.getAssets().open("musify-release")) {
                 current = new String(read(in, 64), StandardCharsets.UTF_8).trim();
             } catch (Throwable e) {
                 current = "";
@@ -289,7 +289,7 @@ public final class UpdateNotice {
                     }
                 });
             }
-        }, "SpotishitUpdate").start();
+        }, "MusifyUpdate").start();
     }
 
     /** Names the running build: form factor and whether the process runs 64-bit or 32-bit code. */
@@ -507,7 +507,7 @@ public final class UpdateNotice {
             boolean show = !to.isEmpty();
             if (show) {
                 latest = to;
-                Lang.setText(title, "Musicfy v" + to + " is available");
+                Lang.setText(title, "Musify v" + to + " is available");
                 Lang.setText(body, "You're on v" + installed + ". Get the latest version.");
             }
             if (show == visible) {

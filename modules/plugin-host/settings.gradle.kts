@@ -32,4 +32,4 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "spotishit-plugin-host"
+rootProject.name = "musify-plugin-host"

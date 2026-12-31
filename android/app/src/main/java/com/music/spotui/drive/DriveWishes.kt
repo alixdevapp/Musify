@@ -115,5 +115,5 @@ internal object DriveWishes {
     private const val FAILED = "failed"
     private const val TIER = "tier"
 
-    private fun prefs(context: Context) = context.getSharedPreferences("spotishit_drive_wishes", Context.MODE_PRIVATE)
+    private fun prefs(context: Context) = context.getSharedPreferences("musify_drive_wishes", Context.MODE_PRIVATE)
 }

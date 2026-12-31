@@ -25,7 +25,7 @@ import com.music.spotui.play.TrackSearch
 import com.music.spotui.playlistedit.AddCandidate
 import com.music.spotui.plugin.api.v1.LibraryItem
 import com.music.spotui.plugin.host.registry.ProviderDefaults
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.CatalogReads
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -129,7 +129,7 @@ internal object SongEngines {
 
     /** Uploads are played by the app itself, or by the YouTube extension when it is installed. */
     private fun playsYouTube(): Boolean {
-        val host = SpotishitPlugins.host ?: return false
+        val host = MusifyPlugins.host ?: return false
         val extension = host.catalog.findById(ProviderDefaults.YOUTUBE_ID) ?: return true
         return host.trustStore.isPluginEnabled(extension)
     }

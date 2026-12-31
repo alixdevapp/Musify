@@ -121,7 +121,7 @@ import kotlinx.coroutines.delay
  * prefetching is to being unlocked, and offers two switches, both off by default: keep the main
  * account out of extension and Direct use (from [SpotifyAccountPool.EXCLUDE_MAIN_MIN_ADDED] added
  * accounts) and the experimental spread prefetch (from [SpotifyAccountPool.SPREAD_MIN_ADDED] added
- * accounts). Done closes the page; with fewer accounts than prefetching needs, Spotishit first
+ * accounts). Done closes the page; with fewer accounts than prefetching needs, Musify first
  * recommends adding another.
  */
 @Composable
@@ -1206,7 +1206,7 @@ private fun PrefetchCard(
 }
 
 /**
- * Bottom sheet shown on Done while prefetching is still locked: Spotishit recommends adding
+ * Bottom sheet shown on Done while prefetching is still locked: Musify recommends adding
  * [needs] more accounts, and the listener can add one or finish anyway.
  */
 @Composable
@@ -1235,7 +1235,7 @@ private fun RecommendSheet(visible: Boolean, needs: Int, onAdd: () -> Unit, onDo
                 Icon(Icons.Filled.Warning, null, tint = Color(0xFFFFC56B), modifier = Modifier.size(14.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
-                    Lang.t("Musicfy recommends").uppercase(),
+                    Lang.t("Musify recommends").uppercase(),
                     color = Color(0xFFFFC56B),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Black,
@@ -1307,7 +1307,7 @@ private fun RemoveSheet(
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    Lang.t("Extensions stop using this account and Musicfy forgets its sign-in. You can add it again anytime."),
+                    Lang.t("Extensions stop using this account and Musify forgets its sign-in. You can add it again anytime."),
                     color = BrandMuted,
                     fontSize = 14.sp,
                     textAlign = TextAlign.Center,

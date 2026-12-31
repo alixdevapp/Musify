@@ -289,7 +289,7 @@ final class CacheSettingsUi {
                     MAIN.postDelayed(() -> refresh(context, meter, false), 2_500L);
                 }
             });
-        }, "spotishit-cache-usage").start();
+        }, "musify-cache-usage").start();
     }
 
     /** What the Storage limit page shows, measured once off the main thread when it opens. */
@@ -325,7 +325,7 @@ final class CacheSettingsUi {
                 if (!anchor.isAttachedToWindow()) return;
                 host.open(LIMIT_TITLE, "Data and storage", () -> limitPage(context, host, facts));
             });
-        }, "spotishit-cache-limit").start();
+        }, "musify-cache-limit").start();
     }
 
     /**
@@ -554,7 +554,7 @@ final class CacheSettingsUi {
             new Thread(() -> {
                 PlaybackCache.INSTANCE.clear(app, forget);
                 MAIN.post(done);
-            }, "spotishit-cache-clear").start();
+            }, "musify-cache-clear").start();
         });
         dialog.setNegativeButton(Lang.t("Cancel"), null);
         dialog.show();

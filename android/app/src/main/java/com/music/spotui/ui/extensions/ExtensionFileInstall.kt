@@ -29,7 +29,7 @@ import java.util.zip.ZipFile
 
 /** What a file on the phone holds, as far as installing an extension goes. */
 internal enum class ExtensionFileKind {
-    /** A Spotishit extension bundle (`.sxt`), installed through the install sheet. */
+    /** A Musify extension bundle (`.sxt`), installed through the install sheet. */
     Bundle,
 
     /** An Orpheon package (`.zip` with `manifest.json` and its script). */
@@ -44,7 +44,7 @@ internal enum class ExtensionFileKind {
 
 /**
  * Reads extension files the listener chooses on the phone: copies them into the app's cache,
- * tells a Spotishit bundle from an Orpheon package, and installs them.
+ * tells a Musify bundle from an Orpheon package, and installs them.
  */
 internal object ExtensionFiles {
 
@@ -148,7 +148,7 @@ internal object ExtensionFiles {
 
 /**
  * Installs the extension file at [uri], chosen by the listener in the system file picker. A
- * Spotishit bundle opens the install sheet, which shows the publisher, the features and the checks
+ * Musify bundle opens the install sheet, which shows the publisher, the features and the checks
  * before anything is installed, exactly as when the file is opened from a file manager. An Orpheon
  * package is installed as an address install would be, and a notice reports the result.
  */

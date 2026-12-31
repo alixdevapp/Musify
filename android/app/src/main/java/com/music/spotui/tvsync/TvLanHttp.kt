@@ -24,7 +24,7 @@ import java.nio.charset.StandardCharsets
 import java.util.Locale
 
 /**
- * Lightweight socket-based HTTP/1.1 client and server primitives for local-network Spotishit
+ * Lightweight socket-based HTTP/1.1 client and server primitives for local-network Musify
  * Mobile ↔ TV communication.
  *
  * Operates over raw TCP sockets rather than `HttpURLConnection` so private LAN transfers and
@@ -34,11 +34,11 @@ import java.util.Locale
  */
 object TvLanHttp {
 
-    const val HEADER_PAIR_ID = "X-Spotishit-Pair-Id"
-    const val HEADER_TIMESTAMP = "X-Spotishit-Ts"
-    const val HEADER_AUTH = "X-Spotishit-Auth"
-    const val HEADER_QUALITY = "X-Spotishit-Quality"
-    const val HEADER_MIME = "X-Spotishit-Mime"
+    const val HEADER_PAIR_ID = "X-Musify-Pair-Id"
+    const val HEADER_TIMESTAMP = "X-Musify-Ts"
+    const val HEADER_AUTH = "X-Musify-Auth"
+    const val HEADER_QUALITY = "X-Musify-Quality"
+    const val HEADER_MIME = "X-Musify-Mime"
 
     /**
      * Joins label parts with " · ", each part possibly holding several " · " separated items,
@@ -297,13 +297,13 @@ object TvLanHttp {
         // Offsets below a second are transfer time rather than clock difference.
         val value = if (kotlin.math.abs(offsetMs) < 1_000L) 0L else offsetMs
         peerClockOffsetMs = value
-        context.getSharedPreferences("spotishit_tv_clock", android.content.Context.MODE_PRIVATE)
+        context.getSharedPreferences("musify_tv_clock", android.content.Context.MODE_PRIVATE)
             .edit().putLong("peer_offset_ms", value).apply()
     }
 
     /** Restores the stored peer clock offset at start-up. */
     fun restorePeerClockOffset(context: android.content.Context) {
-        peerClockOffsetMs = context.getSharedPreferences("spotishit_tv_clock", android.content.Context.MODE_PRIVATE)
+        peerClockOffsetMs = context.getSharedPreferences("musify_tv_clock", android.content.Context.MODE_PRIVATE)
             .getLong("peer_offset_ms", 0L)
     }
 

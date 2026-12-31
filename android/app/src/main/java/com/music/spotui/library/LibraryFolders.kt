@@ -176,7 +176,7 @@ class FolderTree private constructor(val uris: List<String>, private val byId: M
  * service refuses it. Changes are sent one at a time, in the order they were made.
  */
 object LibraryFolders {
-    private const val TAG = "SpotishitFolders"
+    private const val TAG = "MusifyFolders"
     private const val STORE = "folders"
     private const val FRESH_MS = 2 * 60_000L
 

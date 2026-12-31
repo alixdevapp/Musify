@@ -77,10 +77,10 @@ private val PairInk = Color(0xFF0B0507)
 private val PairCard = Color(0xFF1A0C0F)
 
 /**
- * First-run and re-pairing screen for Spotishit TV.
+ * First-run and re-pairing screen for Musify TV.
  *
  * The phone links the TV either by scanning the QR code (which carries the TV's address and a
- * one-time secret) or by typing the six-digit code. The screen uses the Spotishit brand colours
+ * one-time secret) or by typing the six-digit code. The screen uses the Musify brand colours
  * from the application icon rather than the synced theme, because it is shown before any theme
  * has been synced. When the phone sends its snapshot, the sync checklist replaces the code.
  */
@@ -202,7 +202,7 @@ fun TvPairingScreen(
                 Spacer(Modifier.height(8.dp))
                 PairingStep("2", "Scan the QR code with your phone camera.")
                 Spacer(Modifier.height(8.dp))
-                PairingStep("3", "Or enter this code in Settings › Musicfy TV:")
+                PairingStep("3", "Or enter this code in Settings › Musify TV:")
                 Spacer(Modifier.height(12.dp))
                 PairingCodeDigits(session?.code)
                 Spacer(Modifier.height(12.dp))
@@ -279,18 +279,18 @@ fun TvPairingScreen(
     }
 }
 
-/** Disco-ball icon with the Spotishit wordmark and a TV tag. */
+/** Disco-ball icon with the Musify wordmark and a TV tag. */
 @Composable
 internal fun TvBrandMark(modifier: Modifier = Modifier) {
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         Image(
             painter = painterResource(id = R.mipmap.ic_launcher_foreground),
-            contentDescription = "Musicfy",
+            contentDescription = "Musify",
             modifier = Modifier.size(54.dp),
         )
         Spacer(Modifier.width(4.dp))
         Text(
-            text = "Musicfy",
+            text = "Musify",
             fontFamily = AppTitle,
             color = Color.White,
             fontSize = 24.sp,

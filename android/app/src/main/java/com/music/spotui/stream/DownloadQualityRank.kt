@@ -35,7 +35,7 @@ import java.io.RandomAccessFile
  *   and stops the transfer of a file that is too small for a higher format ([outweighed]).
  */
 object DownloadQualityRank {
-    private const val TAG = "SpotishitDownloads"
+    private const val TAG = "MusifyDownloads"
     private const val HEAD_BYTES = 64 * 1024
 
     /** What is known about one file. [verdict] is null when the file was not checked. */

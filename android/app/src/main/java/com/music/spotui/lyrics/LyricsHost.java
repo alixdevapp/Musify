@@ -78,7 +78,7 @@ public final class LyricsHost extends Service {
     private static final String ART_FOLDER = PAGE_FOLDER + "art/";
 
     /** The name under which the scripts of the page reach {@link Bridge}. */
-    private static final String BRIDGE_NAME = "Spotishit";
+    private static final String BRIDGE_NAME = "Musify";
 
     private static final float CARD_RADIUS_DP = 25;
     private static final long CREATE_TIMEOUT_S = 8;
@@ -137,7 +137,7 @@ public final class LyricsHost extends Service {
         if (dataFolderSet) return;
         dataFolderSet = true;
         try {
-            WebView.setDataDirectorySuffix("spotishit_lyrics");
+            WebView.setDataDirectorySuffix("musify_lyrics");
         } catch (Throwable ignored) {
         }
     }

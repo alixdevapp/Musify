@@ -32,7 +32,7 @@ internal object WidgetCovers {
     private val main = Handler(Looper.getMainLooper())
 
     /** Downloads covers, so that a slow download never holds up a redraw. */
-    private val artWorker: ExecutorService = Workers.single("spotishit-widget-art", Thread.NORM_PRIORITY - 1)
+    private val artWorker: ExecutorService = Workers.single("musify-widget-art", Thread.NORM_PRIORITY - 1)
 
     private val fetching = ConcurrentHashMap.newKeySet<String>()
     private val failedFetches = ConcurrentHashMap<String, Long>()
@@ -45,11 +45,11 @@ internal object WidgetCovers {
      */
     fun loadTrackArt(app: Context, attempt: Int = 0) {
         artWorker.execute {
-            if (!SpotishitWidgets.hasWidgets(app)) return@execute
+            if (!MusifyWidgets.hasWidgets(app)) return@execute
             val url = WidgetState.prefs(app).getString(WidgetState.KEY_ART_URL, "").orEmpty()
             if (url.isBlank()) return@execute
             if (storeTrackArt(app, url)) {
-                SpotishitWidgets.requestRender(app)
+                MusifyWidgets.requestRender(app)
                 return@execute
             }
             val wait = ART_RETRY_MS.getOrNull(attempt) ?: return@execute
@@ -77,7 +77,7 @@ internal object WidgetCovers {
     fun awaitTrackArt(app: Context) {
         if (!lacksTrackArt(app)) return
         val url = WidgetState.prefs(app).getString(WidgetState.KEY_ART_URL, "").orEmpty()
-        runCatching { artWorker.submit { storeTrackArt(app, url) }.get(SpotishitWidgets.ART_WAIT_MS, TimeUnit.MILLISECONDS) }
+        runCatching { artWorker.submit { storeTrackArt(app, url) }.get(MusifyWidgets.ART_WAIT_MS, TimeUnit.MILLISECONDS) }
     }
 
     /** Stores the cover file and colours for [url] when it is still the current track. Not on the main thread. */
@@ -115,7 +115,7 @@ internal object WidgetCovers {
                 }
                 fetching.remove(url)
             }
-            if (loaded) SpotishitWidgets.requestRender(app)
+            if (loaded) MusifyWidgets.requestRender(app)
         }
     }
 

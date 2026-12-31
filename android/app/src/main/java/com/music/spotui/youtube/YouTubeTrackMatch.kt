@@ -63,7 +63,7 @@ import org.json.JSONObject
  * kept, so a lookup made offline is made again later.
  */
 object YouTubeTrackMatch {
-    private const val TAG = "SpotishitYouTube"
+    private const val TAG = "MusifyYouTube"
 
     /** A song upload must be this close to the track's length. */
     const val SONG_LENGTH_SLACK_MS = 3_000L

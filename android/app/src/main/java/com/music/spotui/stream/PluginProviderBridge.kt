@@ -100,7 +100,7 @@ class PluginProviderBridge(private val host: PluginHost) : ProviderBridge {
     init {
         jobs.launch {
             host.observerFanOut.subscribers.collectLatest { observers ->
-                Log.d("SpotishitPlayback", "observer subscribers=$observers")
+                Log.d("MusifyPlayback", "observer subscribers=$observers")
                 if (observers > 0) reportPlayback()
             }
         }
@@ -115,7 +115,7 @@ class PluginProviderBridge(private val host: PluginHost) : ProviderBridge {
             val signature = "${snapshot.state}:${snapshot.track != null}:${snapshot.reportableToExternalSync}"
             if (signature != lastSnapshotSignature) {
                 Log.d(
-                    "SpotishitPlayback",
+                    "MusifyPlayback",
                     "snapshot state=${snapshot.state} trackPresent=${snapshot.track != null} reportable=${snapshot.reportableToExternalSync}",
                 )
                 lastSnapshotSignature = signature
@@ -706,7 +706,7 @@ class PluginProviderBridge(private val host: PluginHost) : ProviderBridge {
         val done = CompletableDeferred<Boolean>()
         val worker = Thread({
             done.complete(runCatching { commitOutcome(appContext, model, outcome) }.getOrDefault(false))
-        }, "Spotishit-plugin-save")
+        }, "Musify-plugin-save")
         worker.isDaemon = true
         worker.start()
         val result = withTimeoutOrNull(DownloadRules.SAVE_LIMIT_MS) { done.await() }
@@ -982,7 +982,7 @@ class PluginProviderBridge(private val host: PluginHost) : ProviderBridge {
     }
 
     private companion object {
-        const val TAG: String = "SpotishitPlugins"
+        const val TAG: String = "MusifyPlugins"
 
         /** The reason shown for a download the listener stopped. */
         const val STOPPED_MESSAGE: String = "Stopped"

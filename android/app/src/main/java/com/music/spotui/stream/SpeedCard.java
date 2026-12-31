@@ -33,7 +33,7 @@ import kotlin.jvm.functions.Function1;
  * chosen speed is remembered for.
  */
 public final class SpeedCard {
-    static final String TAG = "spotishit_speed_card";
+    static final String TAG = "musify_speed_card";
 
     /** What a speed is remembered for; the numbers are saved by {@link SoundFx}. */
     private static final int ALL_MUSIC = 0;

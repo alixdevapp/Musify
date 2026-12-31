@@ -440,7 +440,7 @@ object HomeCache {
         // now saved before the thread runs are kept (see WidgetFeed.forgetAccount).
         val app = context?.applicationContext ?: runCatching { com.music.spotui.MyApplication.instance }.getOrNull()
         if (app != null) {
-            Thread({ com.music.spotui.ui.widget.WidgetFeed.forgetAccount(app) }, "spotishit-widget-account").apply {
+            Thread({ com.music.spotui.ui.widget.WidgetFeed.forgetAccount(app) }, "musify-widget-account").apply {
                 isDaemon = true
                 start()
             }

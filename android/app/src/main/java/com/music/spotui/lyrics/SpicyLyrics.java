@@ -588,7 +588,7 @@ public final class SpicyLyrics extends FrameLayout {
         settings.setBlockNetworkLoads(true);
         settings.setTextZoom(100);
         settings.setSupportZoom(false);
-        web.addJavascriptInterface(new Bridge(), "Spotishit");
+        web.addJavascriptInterface(new Bridge(), "Musify");
         web.setWebViewClient(new LocalPage());
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -700,7 +700,7 @@ public final class SpicyLyrics extends FrameLayout {
     /** Has the page say when it has drawn; see {@link Bridge#firstFrame}. */
     private void firstFrame() {
         script(
-                "requestAnimationFrame(function(){requestAnimationFrame(function(){Spotishit.firstFrame()})})");
+                "requestAnimationFrame(function(){requestAnimationFrame(function(){Musify.firstFrame()})})");
     }
 
     // ---- The song and its lyrics ----
@@ -1151,7 +1151,7 @@ public final class SpicyLyrics extends FrameLayout {
             frame = null;
         } else {
             removeView(web);
-            web.removeJavascriptInterface("Spotishit");
+            web.removeJavascriptInterface("Musify");
             web.stopLoading();
             ResourceWeb.released(web);
             web.destroy();

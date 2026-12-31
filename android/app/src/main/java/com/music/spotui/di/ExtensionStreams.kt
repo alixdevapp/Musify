@@ -57,7 +57,7 @@ import com.music.spotui.plugin.host.media.ParcelFileDescriptorDataSource
 import com.music.spotui.plugin.host.media.PluginStreamBridge
 import com.music.spotui.plugin.host.media.ProducerLease
 import com.music.spotui.plugin.host.registry.ProviderDefaults
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.PluginRoutes
 import com.music.spotui.update.NetworkTimingDataSourceFactory
 import java.io.ByteArrayInputStream
@@ -438,7 +438,7 @@ internal class ExtensionStreams(
      * Null when the extension is not bound (nothing to keep) or the host has not started.
      */
     private fun mirrorLease(providerId: String): ProducerLease? = runCatching {
-        val manager = SpotishitPlugins.host?.bindingManager ?: return@runCatching null
+        val manager = MusifyPlugins.host?.bindingManager ?: return@runCatching null
         // One call checks the binding and takes the hold, so a session that ends in between is
         // never replaced by a later one that cannot supply this file.
         val hold = manager.holdLeaseIfBound(

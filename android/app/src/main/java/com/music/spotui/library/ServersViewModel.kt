@@ -94,7 +94,7 @@ class ServersViewModel @Inject constructor(
     fun homeServerInstalled(): Boolean =
         store.state.value.installed.any { it.id == BundledExtensions.WEBDAV.id }
 
-    /** Installs the Home Server (WebDAV) extension that ships with Spotishit. */
+    /** Installs the Home Server (WebDAV) extension that ships with Musify. */
     fun installHomeServer(context: Context) {
         if (_installing.value) return
         _installing.value = true

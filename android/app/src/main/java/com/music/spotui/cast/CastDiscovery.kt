@@ -54,7 +54,7 @@ object CastDiscovery {
 
     // A device that was switched off can be named from the system's memory and then never answers.
     private const val RESOLVE_LIMIT_MS = 5_000L
-    private const val PREFS = "spotishit_cast"
+    private const val PREFS = "musify_cast"
     private const val KEY_MANUAL = "manual"
 
     private val main by lazy { Handler(Looper.getMainLooper()) }

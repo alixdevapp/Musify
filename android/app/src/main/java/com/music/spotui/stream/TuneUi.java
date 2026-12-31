@@ -401,8 +401,8 @@ public final class TuneUi {
             return;
         }
         String warning = artist
-                ? "Musicfy will skip songs by this artist until you allow them again in Skip rules."
-                : "Musicfy will skip this song until you allow it again in Skip rules.";
+                ? "Musify will skip songs by this artist until you allow them again in Skip rules."
+                : "Musify will skip this song until you allow it again in Skip rules.";
         AppAlert.confirm(
                 context, artist ? "Never play this artist?" : "Never play this song?",
                 target + "\n\n" + Lang.view(warning), "Never play", apply);
@@ -926,7 +926,7 @@ public final class TuneUi {
 
     private static void addStartTab(
             Context context, LinearLayout content, List<String> tabs, Runnable redraw) {
-        SettingsRows.group(context, content, "Open Musicfy on");
+        SettingsRows.group(context, content, "Open Musify on");
         String start = Controls.startTab(context);
         for (String id : tabs) {
             int tab = Controls.index(Controls.TABS, id);
@@ -981,7 +981,7 @@ public final class TuneUi {
                     content, null, "Stop automatic backups", SettingsKit.DANGER,
                     () -> AppAlert.confirm(
                             context, "Stop automatic backups?",
-                            "Musicfy stops updating the backup file. The file itself is not deleted.",
+                            "Musify stops updating the backup file. The file itself is not deleted.",
                             "Stop",
                             () -> AutoBackup.stop(context)));
         }

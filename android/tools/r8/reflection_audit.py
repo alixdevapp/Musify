@@ -19,7 +19,7 @@ the renamed classes back; member names are compared as the dex files declare the
 member counts as gone.
 
 Usage (from android/, after :app:phoneTest or another mobile release build):
-    python tools/r8/reflection_audit.py ../out-share/spotishit-phone-test-arm64.apk [mapping]
+    python tools/r8/reflection_audit.py ../out-share/musify-phone-test-arm64.apk [mapping]
 The mapping file defaults to the one stored next to the APK (<name of the APK>-mapping.txt.gz).
 
 Sections:

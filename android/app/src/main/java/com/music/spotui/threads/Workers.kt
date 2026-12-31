@@ -24,7 +24,7 @@ import java.util.concurrent.TimeUnit
  * Named background workers whose threads end when they have nothing to do.
  *
  * The executors of [java.util.concurrent.Executors] keep a thread for as long as the app runs, even
- * for work that happens once a day. Spotishit has several dozen such workers, and every waiting
+ * for work that happens once a day. Musify has several dozen such workers, and every waiting
  * thread keeps its stack in memory. These workers behave the same (tasks run in order on a
  * [single] worker, and a new thread starts when a task arrives), but an idle thread ends after
  * [IDLE_SECONDS].

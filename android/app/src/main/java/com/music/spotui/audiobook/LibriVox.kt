@@ -72,7 +72,7 @@ data class LibriVoxBook(
  * use without an account.
  */
 object LibriVox {
-    private const val TAG = "SpotishitAudiobooks"
+    private const val TAG = "MusifyAudiobooks"
 
     /**
      * Gives the chapters of one book distinct numbers. A chapter is found by its number when it
@@ -87,7 +87,7 @@ object LibriVox {
         return chapters.mapIndexed { index, chapter -> chapter.copy(number = index + 1) }
     }
     private const val API = "https://librivox.org/api/feed/audiobooks/"
-    private const val USER_AGENT = "Musicfy audiobook player"
+    private const val USER_AGENT = "Musify audiobook player"
     private const val SUMMARY_FIELDS = "{id,title,description,language,totaltimesecs,authors,url_iarchive,url_zip_file,url_librivox,url_text_source}"
 
     private val client: OkHttpClient by lazy {

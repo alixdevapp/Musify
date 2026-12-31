@@ -160,7 +160,7 @@ internal object DjScreens {
 // ---- the DJ logo ------------------------------------------------------------------------------
 
 /**
- * The Spotishit DJ logo, a glowing ring crossed by an S-shaped curve, drawn with [DjArt.ring]
+ * The Musify DJ logo, a glowing ring crossed by an S-shaped curve, drawn with [DjArt.ring]
  * over a soft red halo. [light] is 0.48 at rest, about 0.76 while the DJ plays and 1 while it
  * speaks; the strands move faster and the halo brightens as it rises. With [onClick] the logo is
  * a button described by [label].
@@ -785,7 +785,7 @@ internal fun DjBrainPanel(engine: DjEngine, check: KeyCheck, onCheck: (KeyCheck)
             exit = shrinkVertically(tween(200)) + fadeOut(tween(120)),
         ) {
             Column(Modifier.fillMaxWidth().padding(top = 4.dp)) {
-                SmallNote(Lang.t("Any OpenAI-compatible endpoint works. Musicfy reads its model list and picks models for you."))
+                SmallNote(Lang.t("Any OpenAI-compatible endpoint works. Musify reads its model list and picks models for you."))
                 Spacer(Modifier.height(10.dp))
                 PlainField(endpoint, Lang.t("Endpoint"), DjSettings.DEFAULT_BASE) {
                     endpoint = it

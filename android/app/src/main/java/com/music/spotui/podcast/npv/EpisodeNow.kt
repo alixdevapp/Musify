@@ -41,7 +41,7 @@ import kotlinx.coroutines.withContext
  * back to an earlier episode shows them at once.
  */
 object EpisodeNow {
-    private const val TAG = "SpotishitEpisodeNow"
+    private const val TAG = "MusifyEpisodeNow"
     private const val KEPT = 6
 
     /** The extras of one episode. */

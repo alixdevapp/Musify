@@ -42,7 +42,7 @@ public final class ProtectedStartup {
             }));
             installed = true;
         } catch (Throwable th) {
-            Log.w("SpotishitStartup", "crash capture unavailable=" + th.getClass().getSimpleName());
+            Log.w("MusifyStartup", "crash capture unavailable=" + th.getClass().getSimpleName());
         }
     }
 

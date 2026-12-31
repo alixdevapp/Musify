@@ -13,8 +13,8 @@ package com.music.spotui.drive
 /**
  * The folders of the app in the listener's Drive, each made when it is needed first:
  *
- *     Spotishit/Backups/<phone> settings.json, ...
- *     Spotishit/Music/<artist>/<album>/<number title>
+ *     Musify/Backups/<phone> settings.json, ...
+ *     Musify/Music/<artist>/<album>/<number title>
  */
 internal class DriveFolders(private val api: DriveApi) {
     /** The id of every folder by the folder it lies in and its name. */
@@ -23,7 +23,7 @@ internal class DriveFolders(private val api: DriveApi) {
     }
     private val home: String by lazy {
         // The listener may have moved this folder or given it another name.
-        (api.list(HOME).firstOrNull() ?: api.createFolder("Musicfy", HOME, color = RED)).id
+        (api.list(HOME).firstOrNull() ?: api.createFolder("Musify", HOME, color = RED)).id
     }
 
     val backups: String by lazy { folder("Backups", home) }
@@ -31,7 +31,7 @@ internal class DriveFolders(private val api: DriveApi) {
 
     fun album(artist: String, album: String): String = folder(album, folder(artist, music))
 
-    /** The page of the folder "Spotishit" in Google Drive. */
+    /** The page of the folder "Musify" in Google Drive. */
     fun homePage(): String = "https://drive.google.com/drive/folders/$home"
 
     private fun folder(name: String, parent: String): String =

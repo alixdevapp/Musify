@@ -82,7 +82,7 @@ class StorageBudgetTest {
         assertEquals(Group.TEMPORARY, StorageBudget.cacheGroupByName("song.part", directory = false))
         assertNull(StorageBudget.cacheGroupByName("pack.zip", directory = true))
         // Songs that were being written for Google Drive or tagged when Android ended the app.
-        for (name in listOf("drive-1b9d6bcd.flac", "spotishit-tags-42.m4a", "spotishit-lyrics-42.m4a", "folder-lyrics-42.flac", "folder-move-42.flac")) {
+        for (name in listOf("drive-1b9d6bcd.flac", "musify-tags-42.m4a", "musify-lyrics-42.m4a", "folder-lyrics-42.flac", "folder-move-42.flac")) {
             assertEquals(Group.TEMPORARY, StorageBudget.cacheGroupByName(name, directory = false))
         }
         for (name in listOf("direct-download-1b9d6bcd", "drmare-1b9d6bcd", "direct-save", "update")) {

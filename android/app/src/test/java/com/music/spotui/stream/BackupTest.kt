@@ -41,7 +41,7 @@ import org.robolectric.annotation.Config
 class BackupTest {
     private val context: Context get() = RuntimeEnvironment.getApplication()
     private val settings get() = context.getSharedPreferences("settings_prefs", 0)
-    private val cache get() = context.getSharedPreferences("spotishit_cache", 0)
+    private val cache get() = context.getSharedPreferences("musify_cache", 0)
 
     @Before
     fun clear() {
@@ -74,7 +74,7 @@ class BackupTest {
     fun aBackupOfAnOlderVersionLeavesTheSettingsItDoesNotHold() {
         settings.edit().putBoolean("preload_enabled", false).commit()
         val old = JSONObject(Backup.export(context)).put("format", 1)
-        old.getJSONObject("files").remove("spotishit_cache")
+        old.getJSONObject("files").remove("musify_cache")
 
         settings.edit().putBoolean("preload_enabled", true).putInt("crossfade_duration_ms", 5000)
             .putBoolean("autoplay_similar", true).putString("download_quality", "HIGH").commit()
@@ -109,7 +109,7 @@ class BackupTest {
     fun aBackupFromBeforeTheFontsBringsTheFontOfItsStyle() {
         Looks.save(context, Looks.preset(0).set(Looks.FONT, 3f))
         val old = JSONObject(Backup.export(context))
-        old.getJSONObject("files").apply { remove("spotishit_fonts"); remove("spotishit_pages") }
+        old.getJSONObject("files").apply { remove("musify_fonts"); remove("musify_pages") }
 
         AppFonts.save(context, FontChoice("lora", "cinzel"))
         PageStyles.save(context, PageStyle(columns = 4))
@@ -151,10 +151,10 @@ class BackupTest {
     @Test
     fun aBackupThatCannotBeReadChangesNothing() {
         settings.edit().putBoolean("autoplay_similar", true).commit()
-        val sound = context.getSharedPreferences("spotishit_sound", 0)
+        val sound = context.getSharedPreferences("musify_sound", 0)
         sound.edit().putInt("bass", 3).commit()
         val broken = JSONObject(Backup.export(context))
-        broken.getJSONObject("files").getJSONObject("spotishit_sound").getJSONObject("bass").put("v", 9)
+        broken.getJSONObject("files").getJSONObject("musify_sound").getJSONObject("bass").put("v", 9)
         broken.getJSONObject("files").getJSONObject("settings_prefs").put("autoplay_similar", "yes")
 
         assertThrows(Exception::class.java) { Backup.restore(context, broken.toString()) }

@@ -132,7 +132,7 @@ object PlaybackCache {
         likedTracks = songs.mapTo(HashSet(songs.size)) { it.spotifyTrackId }
     }
 
-    private val worker = Workers.timer("spotishit-playback-cache")
+    private val worker = Workers.timer("musify-playback-cache")
     private val sweepScheduled = AtomicBoolean(false)
 
     /**
@@ -765,10 +765,10 @@ object PlaybackCache {
     }
 
     private const val COPY_BASE_VALUE = 3.0
-    private const val META_MIME = "spotishit_mime"
-    private const val META_QUALITY = "spotishit_quality"
-    private const val META_CONTAINER = "spotishit_container"
-    private const val META_PIPE_ONLY = "spotishit_pipe_only"
+    private const val META_MIME = "musify_mime"
+    private const val META_QUALITY = "musify_quality"
+    private const val META_CONTAINER = "musify_container"
+    private const val META_PIPE_ONLY = "musify_pipe_only"
 
     internal fun isCopyFile(file: File): Boolean =
         file.isFile && (file.name.endsWith(".wav") || file.name.endsWith(".m4a"))

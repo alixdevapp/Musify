@@ -29,7 +29,7 @@ import kotlinx.coroutines.withContext
  * signed-in session nothing is requested, and the feed shows the song's own name and artist.
  */
 object ReelDetails {
-    private const val TAG = "SpotishitReel"
+    private const val TAG = "MusifyReel"
     private const val KEEP = 600
     private const val PAUSE_MS = 60_000L
 

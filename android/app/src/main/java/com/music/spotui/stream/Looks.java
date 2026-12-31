@@ -525,7 +525,7 @@ public final class Looks {
     // ---- Saved looks ----
 
     public static SharedPreferences prefs(Context c) {
-        return c.getSharedPreferences("spotishit_looks", 0);
+        return c.getSharedPreferences("musify_looks", 0);
     }
 
     /** The look in use. */

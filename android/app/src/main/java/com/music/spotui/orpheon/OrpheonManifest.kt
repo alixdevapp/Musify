@@ -41,7 +41,7 @@ data class OrpheonWelcome(val message: String, val steps: List<String>)
 
 /**
  * Parsed `manifest.json` of an Orpheon extension. The package format is documented in the
- * Orpheon project (`docs/extensions/API.md`); this model keeps the fields Spotishit uses.
+ * Orpheon project (`docs/extensions/API.md`); this model keeps the fields Musify uses.
  */
 data class OrpheonManifest(
     val id: String,

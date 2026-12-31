@@ -53,17 +53,17 @@ class WidgetCoverDemandTest {
     @After
     fun restore() {
         WidgetArt.loader = real
-        SpotishitWidgets.removed(app, intArrayOf(7))
+        MusifyWidgets.removed(app, intArrayOf(7))
     }
 
     /** Places a widget as the launcher does, with the update that follows. */
     private fun place(provider: Class<*>) {
         shadowOf(manager).addBoundWidget(7, AppWidgetProviderInfo().apply { this.provider = ComponentName(app, provider) })
-        SpotishitWidgets.render(app, 7)
+        MusifyWidgets.render(app, 7)
     }
 
     private fun play(cover: String) {
-        SpotishitWidgets.update(app, WidgetSnapshot(title = cover, artist = "Artist", playing = true, hasPrevious = false, art = cover, songId = 7))
+        MusifyWidgets.update(app, WidgetSnapshot(title = cover, artist = "Artist", playing = true, hasPrevious = false, art = cover, songId = 7))
         settle()
     }
 
@@ -104,10 +104,10 @@ class WidgetCoverDemandTest {
 
     @Test
     fun aPlacedWidgetIsSeenAtOnceAlthoughTheListIsKept() {
-        assertEquals(0, SpotishitWidgets.placed(app, manager).size)
+        assertEquals(0, MusifyWidgets.placed(app, manager).size)
         place(CoverWidget::class.java)
-        assertEquals(1, SpotishitWidgets.placed(app, manager).size)
+        assertEquals(1, MusifyWidgets.placed(app, manager).size)
         ShadowSystemClock.advanceBy(Duration.ofSeconds(2))
-        assertEquals("Android is asked again after a moment", 1, SpotishitWidgets.placed(app, manager).size)
+        assertEquals("Android is asked again after a moment", 1, MusifyWidgets.placed(app, manager).size)
     }
 }

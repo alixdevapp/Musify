@@ -17,7 +17,7 @@ import com.music.spotui.plugin.host.PluginHost
 import com.music.spotui.plugin.host.bundle.BundleUiHomeCard
 import com.music.spotui.plugin.host.bundle.BundleUiStyle
 import com.music.spotui.plugin.host.bundle.InstalledBundle
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.HomeLayout
 import com.music.spotui.stream.ThemeStore
 import kotlinx.coroutines.CoroutineScope
@@ -201,7 +201,7 @@ object ExtensionOverlays {
 
     /** Records a counted play inside the blocks extension's sandboxed storage. */
     fun recordPlay(context: Context, extensionId: String, uri: String, title: String, onDone: (Int) -> Unit = {}) {
-        val host = SpotishitPlugins.host ?: return
+        val host = MusifyPlugins.host ?: return
         val normalized = normalizeUri(uri) ?: return
         scope.launch {
             val payload = JSONObject().apply {
@@ -218,7 +218,7 @@ object ExtensionOverlays {
 
     /** Clears all counted plays inside the blocks extension's sandboxed storage. */
     fun resetCounts(extensionId: String = _state.value.blocksExtensionId ?: BLOCKS_EXTENSION_ID) {
-        val host = SpotishitPlugins.host ?: return
+        val host = MusifyPlugins.host ?: return
         scope.launch {
             host.dispatcher.invokeSettingAction(extensionId, BLOCK_KEY_RESET)
             val refreshed = readCountsFromStorage(host, extensionId)
@@ -229,7 +229,7 @@ object ExtensionOverlays {
     /** Re-reads stored play counts after an extension setting action updates storage directly. */
     fun refreshBlockCounts(extensionId: String = _state.value.blocksExtensionId ?: BLOCKS_EXTENSION_ID) {
         if (extensionId != BLOCKS_EXTENSION_ID && extensionId != _state.value.blocksExtensionId) return
-        val host = SpotishitPlugins.host ?: return
+        val host = MusifyPlugins.host ?: return
         val refreshed = readCountsFromStorage(host, extensionId)
         _state.value = _state.value.copy(countedTracks = refreshed)
     }

@@ -37,7 +37,7 @@ import com.music.spotui.plugin.host.PluginHostResult
 import com.music.spotui.plugin.host.registry.BuiltInProvider
 import com.music.spotui.plugin.host.registry.ProviderCapability
 import com.music.spotui.plugin.host.registry.ProviderDefaults
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import java.io.File
 import java.util.concurrent.CopyOnWriteArrayList
 import org.junit.After
@@ -73,7 +73,7 @@ class CachedDownloadTest {
             facade.set(PlaybackCache, cache)
         }
         host = PluginHost(context, builtInProviders = listOf(source(monochrome), source(youTube)))
-        ReflectionHelpers.setField(SpotishitPlugins, "started", host)
+        ReflectionHelpers.setField(MusifyPlugins, "started", host)
         ProviderBridge.install(PluginProviderBridge(host))
         setDownloadQuality(context, StreamQuality.LOSSLESS)
     }
@@ -81,7 +81,7 @@ class CachedDownloadTest {
     @After
     fun tearDown() {
         ProviderBridge.install(null)
-        ReflectionHelpers.setField(SpotishitPlugins, "started", null)
+        ReflectionHelpers.setField(MusifyPlugins, "started", null)
         host.close()
         facade.set(PlaybackCache, previous)
         cache.release()

@@ -93,7 +93,7 @@ object ProfileCache {
             if (SpotifyTokenProvider.ensureToken(context)) {
                 profileSource().onSuccess { user ->
                     val account = user.toAccountModel()
-                    android.util.Log.i("SpotishitProfile", "profile picture ${pictureKind(account.imageUrl)}, ${user.images.size} size(s)")
+                    android.util.Log.i("MusifyProfile", "profile picture ${pictureKind(account.imageUrl)}, ${user.images.size} size(s)")
                     HomeCache.saveAccount(context, accountKey, generation, account) {
                         name = account.name
                         imageUrl = account.imageUrl

@@ -25,7 +25,7 @@ class ExtensionIdleWindowTest {
         playing: Boolean = true,
         saving: Boolean = false,
         copySinceMs: Long? = null,
-    ) = SpotishitPlugins.idleWindowMs(sourceAtMs, now, shown, hiddenPauseMs, playing, saving, copySinceMs)
+    ) = MusifyPlugins.idleWindowMs(sourceAtMs, now, shown, hiddenPauseMs, playing, saving, copySinceMs)
 
     @Test
     fun theCurrentPlaybackSourceKeepsTheFullWindow() {
@@ -62,8 +62,8 @@ class ExtensionIdleWindowTest {
     @Test
     fun aLongPauseWhileHiddenEndsTheFullWindow() {
         val source = now - 60_000L
-        assertEquals(60_000L, window(sourceAtMs = source, shown = false, hiddenPauseMs = SpotishitPlugins.PAUSED_IDLE_AFTER_MS))
-        assertNull(window(sourceAtMs = source, shown = false, hiddenPauseMs = SpotishitPlugins.PAUSED_IDLE_AFTER_MS - 1L))
+        assertEquals(60_000L, window(sourceAtMs = source, shown = false, hiddenPauseMs = MusifyPlugins.PAUSED_IDLE_AFTER_MS))
+        assertNull(window(sourceAtMs = source, shown = false, hiddenPauseMs = MusifyPlugins.PAUSED_IDLE_AFTER_MS - 1L))
         // Nothing playing while hidden, with no pause start, counts as a long pause too.
         assertEquals(60_000L, window(sourceAtMs = source, shown = false, playing = false))
         assertNull(window(sourceAtMs = source, shown = true, playing = false))

@@ -12,5 +12,5 @@
 <resources>
     <!-- The icon of the player in Android's notifications and media controls: the app's own mark in
          place of the one that the media library brings under this name. -->
-    <drawable name="media3_notification_small_icon">@drawable/ic_stat_spotishit</drawable>
+    <drawable name="media3_notification_small_icon">@drawable/ic_stat_musify</drawable>
 </resources>

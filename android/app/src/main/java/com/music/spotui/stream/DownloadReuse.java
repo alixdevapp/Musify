@@ -29,7 +29,7 @@ import java.util.concurrent.ExecutorService;
  * again. With download sources installed this runs at Direct's place in the Downloads order.
  */
 public final class DownloadReuse {
-    private static final ExecutorService WORK = Workers.single("Spotishit-save-cache");
+    private static final ExecutorService WORK = Workers.single("Musify-save-cache");
     private static final Map<String, List<Object>> PENDING = new HashMap<>();
 
     private DownloadReuse() { }
@@ -92,7 +92,7 @@ public final class DownloadReuse {
             WORK.execute(() -> save(context, song, copy.source, copy.bytes, copy.id, copy.extension, copy.query, epoch));
             return true;
         } catch (Exception error) {
-            Log.w("SpotishitDownloads", "completed cache lookup unavailable " + error.getClass().getSimpleName());
+            Log.w("MusifyDownloads", "completed cache lookup unavailable " + error.getClass().getSimpleName());
             return false;
         }
     }
@@ -111,10 +111,10 @@ public final class DownloadReuse {
             if (epoch < 0) { return false; }
             long started = System.nanoTime();
             boolean ok = copyAndCommit(app, song, copy.source, copy.bytes, copy.id, copy.extension, copy.query, epoch);
-            if (ok) Log.i("SpotishitDownloads", "saved completed local cache at Direct's place bytes=" + copy.bytes + " elapsedMs=" + (System.nanoTime() - started) / 1000000);
+            if (ok) Log.i("MusifyDownloads", "saved completed local cache at Direct's place bytes=" + copy.bytes + " elapsedMs=" + (System.nanoTime() - started) / 1000000);
             return ok;
         } catch (Exception error) {
-            Log.w("SpotishitDownloads", "save completed cache failed " + error.getClass().getSimpleName());
+            Log.w("MusifyDownloads", "save completed cache failed " + error.getClass().getSimpleName());
             return false;
         }
     }
@@ -125,18 +125,18 @@ public final class DownloadReuse {
         try {
             NbStream.legacy("markDownloading", new Class[]{Object.class, boolean.class, String.class}, song, true, null);
             ok = copyAndCommit(context, (com.music.spotui.data.entity.SongsModel) song, source, bytes, id, extension, query, epoch);
-            if (ok) Log.i("SpotishitDownloads", "saved completed local cache bytes=" + bytes + " elapsedMs=" + (System.nanoTime() - started) / 1000000);
+            if (ok) Log.i("MusifyDownloads", "saved completed local cache bytes=" + bytes + " elapsedMs=" + (System.nanoTime() - started) / 1000000);
         } catch (Exception error) {
-            Log.w("SpotishitDownloads", "save completed cache failed " + error.getClass().getSimpleName());
+            Log.w("MusifyDownloads", "save completed cache failed " + error.getClass().getSimpleName());
         } finally {
             try { NbStream.legacy("markDownloading", new Class[]{Object.class, boolean.class, String.class}, song, false, ok ? null : "Could not save the cached file. Try again."); }
-            catch (Exception error) { Log.w("SpotishitDownloads", "download status unavailable " + error.getClass().getSimpleName()); }
+            catch (Exception error) { Log.w("MusifyDownloads", "download status unavailable " + error.getClass().getSimpleName()); }
             List<Object> callbacks;
             synchronized (PENDING) { callbacks = PENDING.remove(query); }
             if (callbacks != null) {
                 for (Object callback : callbacks) {
                     try { complete(callback, ok); }
-                    catch (Exception error) { Log.w("SpotishitDownloads", "download callback unavailable " + error.getClass().getSimpleName()); }
+                    catch (Exception error) { Log.w("MusifyDownloads", "download callback unavailable " + error.getClass().getSimpleName()); }
                 }
             }
         }

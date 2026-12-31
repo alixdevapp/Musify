@@ -54,7 +54,7 @@ import org.json.JSONObject
  * A playback and download provider backed by one installed Orpheon extension.
  *
  * The extension's `audio-source` hook answers with an HTTP address (and optional headers) that
- * Spotishit verifies against the Spotify track's duration and ISRC via [OrpheonTrackVerifier]
+ * Musify verifies against the Spotify track's duration and ISRC via [OrpheonTrackVerifier]
  * before streaming. Upcoming and visible tracks are speculatively resolved with `ahead = true`
  * and their verified audio intros are warmed in [HostIntroCache] for instant playback start.
  */
@@ -1219,7 +1219,7 @@ class OrpheonProvider(
         callback: IDownloadCallback,
     ) {
         try {
-            val builder = Request.Builder().url(url).header("User-Agent", "Musicfy/${com.music.spotui.BuildConfig.VERSION_NAME}")
+            val builder = Request.Builder().url(url).header("User-Agent", "Musify/${com.music.spotui.BuildConfig.VERSION_NAME}")
             for ((name, value) in headers) runCatching { builder.header(name, value) }
             val call = downloadClient.newCall(builder.build())
             activeDownloads[requestId] = call

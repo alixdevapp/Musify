@@ -86,7 +86,7 @@ internal class LicenceLane(
             } finally {
                 running.set(false)
             }
-        }, "spotishit-library-lane").apply {
+        }, "musify-library-lane").apply {
             isDaemon = true
             priority = Thread.MIN_PRIORITY
         }.start()

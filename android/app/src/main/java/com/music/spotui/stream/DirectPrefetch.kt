@@ -42,7 +42,7 @@ import java.util.concurrent.ConcurrentHashMap
  */
 object DirectPrefetch {
 
-    private const val TAG = "SpotishitDirectPrefetch"
+    private const val TAG = "MusifyDirectPrefetch"
 
     /** Most tracks waiting at once. Lower-priority offers beyond this are dropped. */
     private const val MAX_WAITING = 48
@@ -157,7 +157,7 @@ object DirectPrefetch {
     private fun ensureWorker() {
         synchronized(lock) {
             if (worker?.isAlive == true) return
-            worker = Thread({ loop() }, "spotishit-direct-prefetch").apply {
+            worker = Thread({ loop() }, "musify-direct-prefetch").apply {
                 isDaemon = true
                 priority = Thread.MIN_PRIORITY + 1
                 start()

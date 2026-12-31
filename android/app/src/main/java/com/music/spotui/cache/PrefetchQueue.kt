@@ -42,10 +42,10 @@ internal class PrefetchQueue(
     private val pending = ConcurrentHashMap<Pair<String, Tier>, PrefetchJob>()
     private val instantPending = ConcurrentHashMap<Pair<String, Tier>, PrefetchJob>()
 
-    private val executor = workers("spotishit-predictive-cache", 2, Thread.MIN_PRIORITY + 1, PriorityBlockingQueue())
-    private val nextExecutor = workers("spotishit-predictive-next", 1, Thread.MIN_PRIORITY + 2, LinkedBlockingQueue())
+    private val executor = workers("musify-predictive-cache", 2, Thread.MIN_PRIORITY + 1, PriorityBlockingQueue())
+    private val nextExecutor = workers("musify-predictive-next", 1, Thread.MIN_PRIORITY + 2, LinkedBlockingQueue())
     private val instantExecutor =
-        workers("spotishit-predictive-instant", INSTANT_WORKERS, Thread.MIN_PRIORITY + 1, PriorityBlockingQueue())
+        workers("musify-predictive-instant", INSTANT_WORKERS, Thread.MIN_PRIORITY + 1, PriorityBlockingQueue())
 
     /** A count that changes when the waiting songs are dropped. Work begun before ends when it notices. */
     val generation: Long get() = clearGeneration.get()

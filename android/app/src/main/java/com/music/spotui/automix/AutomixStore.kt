@@ -23,7 +23,7 @@ import java.security.MessageDigest
  * kept; the least recently updated ones are removed first.
  */
 object AutomixStore {
-    private const val TAG = "SpotishitAutomix"
+    private const val TAG = "MusifyAutomix"
     private const val DIRECTORY = "automix"
     const val MAX_FILES = 600
     private const val MEMORY = 48
@@ -31,7 +31,7 @@ object AutomixStore {
     private val MISSING = Any()
 
     @Volatile private var app: Context? = null
-    private val worker = Workers.single("Spotishit-automix", Thread.MIN_PRIORITY)
+    private val worker = Workers.single("Musify-automix", Thread.MIN_PRIORITY)
     private val memory = object : LinkedHashMap<String, Any>(64, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Any>?) = size > MEMORY
     }

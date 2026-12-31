@@ -28,7 +28,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Checks the code that connects the Replay pages to Spotishit's player and lyrics. */
+/** Checks the code that connects the Replay pages to Musify's player and lyrics. */
 class ReplayCompatTest {
 
     @Test

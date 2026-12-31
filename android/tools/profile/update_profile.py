@@ -35,7 +35,7 @@ from pathlib import Path
 
 BASELINE = Path(__file__).resolve().parents[2] / "app/src/main/baseline-prof.txt"
 
-RENAMED = "Lspotishit/"  # The package R8 moves library classes to (-flattenpackagehierarchy in proguard-rules.pro).
+RENAMED = "Lmusify/"  # The package R8 moves library classes to (-flattenpackagehierarchy in proguard-rules.pro).
 PRIMITIVES = {"void": "V", "int": "I", "long": "J", "float": "F", "double": "D", "boolean": "Z",
               "byte": "B", "char": "C", "short": "S"}
 CLASS_LINE = re.compile(r"^(\S+) -> (\S+):$")

@@ -330,7 +330,7 @@ internal class SimSpotify(
 
     private fun stateId(row: Int = at): String = "m$machine/s$row"
 
-    /** A start Spotishit asked for reaches Spotify. */
+    /** A start Musify asked for reaches Spotify. */
     private fun arrived(target: String, uri: String, position: Long, list: MirrorList?, options: PageOptions?) {
         if (target != device || !online) return
         log("  start of ${uri.takeLast(22).take(4)} at $position arrives")
@@ -412,14 +412,14 @@ internal class SimSpotify(
         post(2L) { listener?.onPageCommand(text) }
     }
 
-    /** What becomes of a start: when it reaches Spotify, or null for never, and when Spotishit gets which reply. */
+    /** What becomes of a start: when it reaches Spotify, or null for never, and when Musify gets which reply. */
     class Fate(val reachesMs: Long?, val repliesMs: Long, val reply: ConnectResult = ConnectResult.ok())
 
     /** The fates of the next starts, in place of chance. */
     val fates = ArrayDeque<Fate>()
     private var requestsUntil = 0L
 
-    /** Spotishit asks for a start. Requests go out one after the other, as from the mirror's worker. */
+    /** Musify asks for a start. Requests go out one after the other, as from the mirror's worker. */
     fun start(target: String, trackId: String, position: Long, list: MirrorList?, options: PageOptions?, done: (ConnectResult) -> Unit) {
         val begins = maxOf(0L, requestsUntil - time.now)
         val uri = "spotify:track:$trackId"

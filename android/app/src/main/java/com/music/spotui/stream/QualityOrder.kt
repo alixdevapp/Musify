@@ -17,7 +17,7 @@ import com.music.spotui.plugin.host.registry.ProviderCandidate
 import com.music.spotui.plugin.host.registry.ProviderCapability
 import com.music.spotui.plugin.host.registry.ProviderDefaults
 import com.music.spotui.plugin.host.registry.ProviderLineup
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 
 /**
  * The source orders, one per quality and per use (playing or downloading), as the Order tab of
@@ -85,7 +85,7 @@ internal object QualityOrder {
     /** The order for playing ([downloads] false) or downloading at [tier]. Empty when the plugin host is not running. */
     @JvmStatic
     fun lineup(context: Context, downloads: Boolean, tier: String): Lineup {
-        val host = SpotishitPlugins.host ?: return Lineup(downloads, tier, emptyList(), emptyList())
+        val host = MusifyPlugins.host ?: return Lineup(downloads, tier, emptyList(), emptyList())
         val capability = capabilityOf(downloads)
         val lineup = host.registry.lineup(capability, tier)
         val candidates = host.registry.lineupCandidates(capability, tier).associateBy { it.id }
@@ -218,7 +218,7 @@ internal object QualityOrder {
     /** Puts back the recommended order for [tier]: the default sources first, the rest by priority. */
     @JvmStatic
     fun reset(downloads: Boolean, tier: String) {
-        val host = SpotishitPlugins.host ?: return
+        val host = MusifyPlugins.host ?: return
         val capability = capabilityOf(downloads)
         host.orderingStore.resetLineup(capability, tier)
         val available = host.registry.lineupCandidates(capability, tier).map { it.id }
@@ -248,7 +248,7 @@ internal object QualityOrder {
      * from now on, so only a newly installed extension joins on its own, and only while there is room.
      */
     private fun save(current: Lineup, ids: List<String>): Boolean {
-        val host = SpotishitPlugins.host ?: return false
+        val host = MusifyPlugins.host ?: return false
         val capability = capabilityOf(current.downloads)
         val before = current.rows.map { it.providerId }
         if (ids == before) return false

@@ -103,7 +103,7 @@ fun TvTopBar(
                     isNowPlayingScreen -> playingFrom.ifBlank { nowPlayingArtist }
                     else -> nowPlayingArtist
                 },
-                status = if (isNowPlayingScreen) "" else Lang.t("Playing on Musicfy") +
+                status = if (isNowPlayingScreen) "" else Lang.t("Playing on Musify") +
                     (source?.let { " · " + if (it.startsWith("Phone")) Lang.t("via your phone") else it } ?: ""),
                 coverUri = nowPlayingCover,
                 isPlaying = isPlaying,

@@ -30,7 +30,7 @@ import org.json.JSONObject;
 
 /** Framework component for lyrics providers. */
 public final class LyricsProviders {
-    private static final String TAG = "SpotishitLyricSources";
+    private static final String TAG = "MusifyLyricSources";
     private static final long HIT_TTL = 6L * 60 * 60 * 1000;
     private static final long MISS_TTL = 2L * 60 * 1000;
     private static final long TOLERANCE = 2500;
@@ -93,7 +93,7 @@ public final class LyricsProviders {
     private static final Map<String, Lookup> INFLIGHT = new java.util.HashMap<String, Lookup>();
     private static final java.util.concurrent.ThreadPoolExecutor SOURCES = new java.util.concurrent.ThreadPoolExecutor(0, 16, 20, java.util.concurrent.TimeUnit.SECONDS,
             new java.util.concurrent.SynchronousQueue<Runnable>(), runnable -> {
-                Thread thread = new Thread(runnable, "SpotishitLyricSource");
+                Thread thread = new Thread(runnable, "MusifyLyricSource");
                 thread.setDaemon(true);
                 return thread;
             });
@@ -559,7 +559,7 @@ public final class LyricsProviders {
         connection.setConnectTimeout(10_000);
         connection.setReadTimeout(15_000);
         connection.setInstanceFollowRedirects(false);
-        connection.setRequestProperty("User-Agent", "Musicfy/2.0");
+        connection.setRequestProperty("User-Agent", "Musify/2.0");
         connection.setRequestProperty("Accept", "application/json, application/ttml+xml, text/plain");
         try {
             int code = connection.getResponseCode();

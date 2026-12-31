@@ -9,7 +9,7 @@
  * sponsored by any music streaming service.
  */
 
-// Spotishit for Wear OS: a remote for the phone app, and a speaker for it.
+// Musify for Wear OS: a remote for the phone app, and a speaker for it.
 //
 // The Wear OS Data Layer connects only apps with the same application id and the same signing
 // key, so the watch app uses the phone app's id. Release APKs are signed like the phone's (see
@@ -19,7 +19,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     // Translates the watch app's texts with the phone app's language tables.
-    id("spotishit.language-resources")
+    id("musify.language-resources")
 }
 
 languageResources {
@@ -31,11 +31,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.musicfy.player"
+        applicationId = "app.musify.player"
         minSdk = 30
         targetSdk = 34
         versionCode = 15
-        versionName = rootProject.file("app/src/main/assets/spotishit-release").readText().trim()
+        versionName = rootProject.file("app/src/main/assets/musify-release").readText().trim()
     }
 
     sourceSets.getByName("main").java.srcDir("shared")
@@ -95,7 +95,7 @@ tasks.register("signWearApk", Exec::class) {
     val apk = layout.buildDirectory.file("outputs/apk/release/wear-release.apk").get().asFile
     // The baseline profile in the format of Android 12 and later, which the plugin writes next to the APK.
     val profile = apk.resolveSibling("baselineProfiles/0/wear-release.dm")
-    val signed = workspace.resolve("out-share/spotishit-wear.apk")
+    val signed = workspace.resolve("out-share/musify-wear.apk")
     workingDir = workspace
     commandLine(
         "python", "android/tools/direct/inject.py", apk.absolutePath,
@@ -104,7 +104,7 @@ tasks.register("signWearApk", Exec::class) {
         "--java", File(System.getProperty("java.home"), "bin/java").path,
         "--profile", profile.path,
     )
-    if (workspace.resolve("tools/signing/spotishit-update.keystore").isFile) args("--release")
+    if (workspace.resolve("tools/signing/musify-update.keystore").isFile) args("--release")
     inputs.files(apk, profile)
     inputs.file(rootProject.file("tools/direct/inject.py"))
     outputs.file(signed)

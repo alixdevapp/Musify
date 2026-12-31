@@ -24,10 +24,10 @@ import java.time.ZoneOffset
  * the order of a show's episodes, and the "New" marks on episodes released since the listener
  * last opened the show. The podcast speed is kept with the other speeds in `SoundFx`.
  *
- * Options are stored on this device in `spotishit_podcast_extras`.
+ * Options are stored on this device in `musify_podcast_extras`.
  */
 object PodcastExtras {
-    private const val PREFS = "spotishit_podcast_extras"
+    private const val PREFS = "musify_podcast_extras"
     private const val KEY_HEADSET = "headset_skips"
     private const val KEY_BACK = "skip_back_ms"
     private const val KEY_FORWARD = "skip_forward_ms"

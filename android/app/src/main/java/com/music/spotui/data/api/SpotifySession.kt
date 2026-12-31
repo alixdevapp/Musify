@@ -134,7 +134,7 @@ object SpotifySession {
             } finally {
                 SpotifyTokenProvider.endSessionChange()
             }
-            com.music.spotui.plugins.SpotishitPlugins.accountsChanged()
+            com.music.spotui.plugins.MusifyPlugins.accountsChanged()
             return true
         }
     }

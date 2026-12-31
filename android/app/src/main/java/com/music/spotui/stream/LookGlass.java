@@ -611,7 +611,7 @@ public final class LookGlass {
         private static void record(Scene s, Slot slot, RectF r, int margin, boolean hasShared) {
             int w = widthOf(r, margin);
             int h = heightOf(r, margin);
-            if (slot.node == null) slot.node = new RenderNode("spotishit-glass");
+            if (slot.node == null) slot.node = new RenderNode("musify-glass");
             RenderNode node = slot.node;
             String drawnKey = s.backdropGen + ":" + hasShared + ":" + w + "x" + h
                     + ":" + Math.round((s.bx + r.left) * 2f)

@@ -15,7 +15,7 @@
     <!-- A search by voice reaches the media session, which answers it; no activity takes it. -->
     <application tools:ignore="MissingIntentFilterForMediaSearch">
         <!--
-          Spotishit for Wear OS: commands, requests and audio channels from the watch app. Only
+          Musify for Wear OS: commands, requests and audio channels from the watch app. Only
           apps with this package name and signing key on a paired watch can reach it.
         -->
         <service
@@ -23,11 +23,11 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
-                <data android:scheme="wear" android:host="*" android:pathPrefix="/spotishit" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/musify" />
             </intent-filter>
             <intent-filter>
                 <action android:name="com.google.android.gms.wearable.CHANNEL_EVENT" />
-                <data android:scheme="wear" android:host="*" android:pathPrefix="/spotishit" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/musify" />
             </intent-filter>
         </service>
 

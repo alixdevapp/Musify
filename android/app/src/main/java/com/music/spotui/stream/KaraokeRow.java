@@ -47,7 +47,7 @@ final class KaraokeRow extends LinearLayout {
         super(context);
         c = context;
         setOrientation(VERTICAL);
-        setTag("spotishit_karaoke_row");
+        setTag("musify_karaoke_row");
 
         LinearLayout head = new LinearLayout(c);
         head.setGravity(Gravity.CENTER_VERTICAL);

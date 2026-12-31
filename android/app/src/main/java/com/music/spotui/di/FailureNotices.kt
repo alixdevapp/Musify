@@ -23,7 +23,7 @@ import com.music.spotui.extensions.ExtensionEvents
 import com.music.spotui.library.ServerLibrary
 import com.music.spotui.local.LocalLibraryStore
 import com.music.spotui.net.DataMode
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.radio.RadioDirectory
 import com.music.spotui.stream.DirectDeviceVerdict
 import com.music.spotui.stream.Lang
@@ -39,7 +39,7 @@ import com.music.spotui.update.NoticeTranslator
 private const val PINNED_FAILURE_NOTICE_MS = 6_500L
 
 /** Notification channel for the "Couldn't play this track" notice shown while the app is in the background. */
-private const val PLAYBACK_ERROR_CHANNEL = "spotishit_playback_errors"
+private const val PLAYBACK_ERROR_CHANNEL = "musify_playback_errors"
 private const val PLAYBACK_ERROR_NOTIFICATION_ID = 0x5350
 
 /**
@@ -151,7 +151,7 @@ internal class FailureNotices(
         val pinnedProvider = pin as? PluginRoutes.Pin.Host
         val signIn = ExtensionEvents.lastSignInNeeded.value
             ?.takeIf { !offline && it.trackKey == query && it.extensionId == pinnedProvider?.providerId }
-            ?.takeIf { !SpotishitPlugins.signInWouldNotHelp(appContext, it.extensionId) }
+            ?.takeIf { !MusifyPlugins.signInWouldNotHelp(appContext, it.extensionId) }
         val directRateLimited = !offline && PlaybackStart.isHttpRateLimited()
         // A pinned source's own reason, for example "Lossless FLAC has no stream for this song".
         val pinnedReason = pinnedFailure?.takeIf { it.first == query && pinnedProvider != null }?.second
@@ -258,7 +258,7 @@ internal class FailureNotices(
     }
 
     private fun postCouldNotPlay(appContext: Context, title: String) {
-        post(appContext, Lang.view("Couldn't play this track"), title.ifBlank { "Musicfy" })
+        post(appContext, Lang.view("Couldn't play this track"), title.ifBlank { "Musify" })
     }
 
     /**

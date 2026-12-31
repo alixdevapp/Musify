@@ -27,7 +27,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Checks that the play count page (`com.music.spotui.playcount.PlayCountMirror`) and Spotishit's
+ * Checks that the play count page (`com.music.spotui.playcount.PlayCountMirror`) and Musify's
  * own Spotify Connect device do not get in each other's way.
  */
 class PlayCountConnectTest {
@@ -197,7 +197,7 @@ class PlayCountConnectTest {
         clock = 6_000L
         cluster(pageId)
         assertTrue("the page is this phone's own device", commands.isEmpty())
-        assertEquals("Playing on Spotify as Musicfy", coordinator.queryStatus().statusText)
+        assertEquals("Playing on Spotify as Musify", coordinator.queryStatus().statusText)
         assertEquals(ConnectGlyphs.PHONE, coordinator.miniPlayerOutput())
     }
 
@@ -238,7 +238,7 @@ class PlayCountConnectTest {
     }
 
     @Test
-    fun pageCommands_fromOtherDevicesRunOnSpotishit() {
+    fun pageCommands_fromOtherDevicesRunOnMusify() {
         connectAndPlay()
         coordinator.onMirrorCommand(pageCommand("phone_app_device", JsonCodec.obj("endpoint" to "pause")), ignoreTrackId = null)
         drain()
@@ -317,7 +317,7 @@ class PlayCountConnectTest {
         assertTrue(lost.unanswered)
     }
 
-    /** The page gets Spotishit's queue and settings, so a desktop's Next and Previous have songs to go to. */
+    /** The page gets Musify's queue and settings, so a desktop's Next and Previous have songs to go to. */
     @Test
     fun startWithAList_namesTheQueueInItsOwnOrder() {
         connectAndPlay()

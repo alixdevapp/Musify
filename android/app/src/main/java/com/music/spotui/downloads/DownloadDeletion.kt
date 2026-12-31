@@ -49,9 +49,9 @@ import java.io.File
  */
 object DownloadDeletion {
 
-    private const val TAG = "SpotishitDownloads"
+    private const val TAG = "MusifyDownloads"
 
-    private val worker = Workers.single("spotishit-remove-downloads")
+    private val worker = Workers.single("musify-remove-downloads")
     private val main = Handler(Looper.getMainLooper())
 
     /** One song to remove and the file that holds it. */
@@ -153,7 +153,7 @@ object DownloadDeletion {
      * the listener approved it. The launcher is registered for this one request and released after.
      */
     fun ask(activity: ComponentActivity, sender: IntentSender, onResult: (Boolean) -> Unit) {
-        val key = "spotishit-remove-downloads-" + SystemClock.elapsedRealtimeNanos()
+        val key = "musify-remove-downloads-" + SystemClock.elapsedRealtimeNanos()
         var launcher: ActivityResultLauncher<IntentSenderRequest>? = null
         launcher = activity.activityResultRegistry.register(key, ActivityResultContracts.StartIntentSenderForResult()) { result ->
             launcher?.unregister()

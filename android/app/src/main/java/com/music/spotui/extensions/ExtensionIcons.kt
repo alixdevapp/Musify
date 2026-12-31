@@ -29,7 +29,7 @@ import com.bumptech.glide.load.MultiTransformation
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.music.spotui.orpheon.OrpheonRuntime
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.ui.extensions.ExtensionGlyph
 import com.music.spotui.ui.extensions.StorePalette
 import com.music.spotui.ui.extensions.drawGlyph
@@ -86,7 +86,7 @@ object ExtensionIcons {
 
     /** The icon file inside an installed package, used before the store has listed the extension. */
     private fun packageIcon(providerId: String): File? = runCatching {
-        SpotishitPlugins.host?.bundleRepository?.findInstalled(providerId)?.iconFile
+        MusifyPlugins.host?.bundleRepository?.findInstalled(providerId)?.iconFile
             ?: OrpheonRuntime.packageForId(providerId)?.let { OrpheonRuntime.iconFile(it) }
     }.getOrNull()
 

@@ -48,7 +48,7 @@ import kotlinx.coroutines.withContext
  * handle it before they get here. All functions run on the main thread.
  */
 object ListEnd {
-    private const val TAG = "SpotishitListEnd"
+    private const val TAG = "MusifyListEnd"
 
     /** Preference key of the Autoplay switch in [PlaybackTransitionGuard.PREFERENCES]; on when absent. */
     const val PREFERENCE_AUTOPLAY = "autoplay_similar"

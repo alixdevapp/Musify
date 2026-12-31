@@ -25,7 +25,7 @@ import java.util.Locale;
  * source it plays from, and whether it or its artist is never played.
  */
 final class SongCard extends GlassCard {
-    private static final String TAG = "spotishit_song_card";
+    private static final String TAG = "musify_song_card";
 
     /** The slider has two steps for each decibel from -12 to 12. */
     private static final int VOLUME_STEPS = 48;

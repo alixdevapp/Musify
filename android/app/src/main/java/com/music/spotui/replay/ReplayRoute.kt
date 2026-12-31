@@ -89,7 +89,7 @@ fun replayYearRoute(year: Int): String = "replay?year=$year"
 /**
  * The Replay destination: the charts page, its story cards, the share sheet and, in
  * December, the year story. The pieces are the ones adapted from BitChord; this route
- * connects them to Spotishit's navigation and player. With [openYear] the year story of that
+ * connects them to Musify's navigation and player. With [openYear] the year story of that
  * year opens at once, in any month, and closing it returns to the page that asked for it.
  */
 @OptIn(ExperimentalMaterial3Api::class)

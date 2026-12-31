@@ -35,7 +35,7 @@ import org.json.JSONObject
  * artist, album, ISRC and a small JPEG of the cover.
  */
 object SongRecognition {
-    private const val TAG = "SpotishitWear"
+    private const val TAG = "MusifyWear"
     private const val COVER_PX = 160
 
     /** The reply for the watch: `match` plus the song, or `error`. Blocking; call off the main thread. */
@@ -57,7 +57,7 @@ object SongRecognition {
             connection.doOutput = true
             connection.setRequestProperty("Content-Type", "application/json")
             connection.setRequestProperty("Content-Language", "en_US")
-            connection.setRequestProperty("User-Agent", "Musicfy/${BuildConfig.VERSION_NAME} (Android ${Build.VERSION.RELEASE})")
+            connection.setRequestProperty("User-Agent", "Musify/${BuildConfig.VERSION_NAME} (Android ${Build.VERSION.RELEASE})")
             connection.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
             when (val code = connection.responseCode) {
                 404 -> JSONObject().put("match", false)

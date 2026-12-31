@@ -17,7 +17,7 @@ import com.music.spotui.plugin.api.v1.RemoteCommand
 import com.music.spotui.plugin.api.v1.TrackDescriptor
 
 /**
- * Host playback control delegate implemented by the Spotishit player core to handle
+ * Host playback control delegate implemented by the Musify player core to handle
  * remote transport commands from approved `CAP_REMOTE_CONTROL` plugins.
  */
 interface PlaybackControlDelegate {

@@ -31,7 +31,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 class CarConnection(context: Context, private val onChange: (Boolean) -> Unit) {
     private val app = context.applicationContext
-    private val worker = Workers.single("SpotishitCarState")
+    private val worker = Workers.single("MusifyCarState")
     private val main = Handler(Looper.getMainLooper())
     private val connected = AtomicBoolean(false)
     private val released = AtomicBoolean(false)

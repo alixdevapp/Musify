@@ -63,7 +63,7 @@ class PodcastProgressTest {
     /** Records written before this place was stored: they stay where they were, and none is lost. */
     @Test
     fun olderRecordsKeepTheirPlace() {
-        val prefs = context.getSharedPreferences("spotishit_podcast_progress", Context.MODE_PRIVATE)
+        val prefs = context.getSharedPreferences("musify_podcast_progress", Context.MODE_PRIVATE)
         prefs.edit().putString(id, "${40 * MINUTE},$file,0,1").commit()
         assertEquals(40 * MINUTE - REWIND, PodcastProgress.resumePosition(context, id, listed))
         assertEquals(40 * MINUTE - REWIND, PodcastProgress.resumePosition(context, id, listed, inFile = true))

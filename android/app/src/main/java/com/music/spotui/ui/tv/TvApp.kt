@@ -56,7 +56,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.withContext
 
-/** Navigation destinations within the Spotishit TV 10-foot interface. */
+/** Navigation destinations within the Musify TV 10-foot interface. */
 sealed class TvDestination {
     data class Pairing(val allowCancel: Boolean = false) : TvDestination()
     data object ManualLogin : TvDestination()
@@ -75,9 +75,9 @@ sealed class TvDestination {
 }
 
 /**
- * Root Compose shell for the Spotishit TV build.
+ * Root Compose shell for the Musify TV build.
  *
- * Observes [TvSyncStore.themeRevision] so theme and look updates pushed from Spotishit Mobile
+ * Observes [TvSyncStore.themeRevision] so theme and look updates pushed from Musify Mobile
  * repaint every screen immediately, restores the last playback session, starts [TvPairingServer]
  * to listen for live push updates, and refreshes the paired phone's download index in the
  * background for local Wi-Fi playback.

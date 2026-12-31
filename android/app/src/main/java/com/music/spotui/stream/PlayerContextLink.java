@@ -43,7 +43,7 @@ import kotlin.jvm.functions.Function0;
 
 /** Framework component for player context link. */
 public final class PlayerContextLink {
-    static final String TAG = "SpotishitContext";
+    static final String TAG = "MusifyContext";
 
     private PlayerContextLink() { }
 

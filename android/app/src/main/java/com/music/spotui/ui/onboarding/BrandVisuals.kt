@@ -78,7 +78,7 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Signature coral pink of the Spotishit brand, used for primary buttons and the glow. */
+/** Signature coral pink of the Musify brand, used for primary buttons and the glow. */
 internal val BrandRed = Color(0xFFE8405F)
 
 /** Orange coral used at the hot centre of the glow. */
@@ -166,7 +166,7 @@ internal fun SignatureBackdrop(
 }
 
 /**
- * The Spotishit mark (the red mirror ball) with a breathing red halo behind it, a slow sway and
+ * The Musify mark (the red mirror ball) with a breathing red halo behind it, a slow sway and
  * light flecks circling it. [entrance] (0..1) drives the first appearance: the ball scales up from
  * a point while the halo opens.
  */
@@ -215,7 +215,7 @@ internal fun DiscoBall(
         }
         Image(
             painter = painterResource(R.mipmap.ic_launcher_foreground),
-            contentDescription = "Musicfy",
+            contentDescription = "Musify",
             modifier = Modifier
                 .size(size * 1.5f)
                 .graphicsLayer {

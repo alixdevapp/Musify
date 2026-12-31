@@ -21,12 +21,12 @@ import java.io.IOException
  * out. [DriveBackup] keeps the app's own data there, [DriveSongs] the songs that were played.
  */
 object Drive {
-    private const val TAG = "SpotishitDrive"
+    private const val TAG = "MusifyDrive"
 
     /** A token is asked for again after this time; the service ends it after an hour. */
     private const val TOKEN_MS = 50L * 60L * 1000L
 
-    internal val worker = Workers.single("Spotishit-drive", Thread.MIN_PRIORITY)
+    internal val worker = Workers.single("Musify-drive", Thread.MIN_PRIORITY)
 
     private var token: String? = null
     private var tokenAt = 0L

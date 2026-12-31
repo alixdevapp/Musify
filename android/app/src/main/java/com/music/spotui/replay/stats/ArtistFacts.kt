@@ -70,7 +70,7 @@ import java.util.concurrent.TimeUnit
  *
  * ## One store, two sources, two gates
  *
- * In Spotishit the picture and the page come from a Spotify catalog artist search,
+ * In Musify the picture and the page come from a Spotify catalog artist search,
  * which the app already makes for artist pages. The genre comes from Last.fm's
  * `artist.getTopTags`, which is a different service and *is* a setting
  * ([genresEnabled], Settings > Replay): it sends an
@@ -380,9 +380,9 @@ object ArtistFacts {
 
     private const val TAG = "ReplayArtists"
     private const val FILE_NAME = "artist_facts.json"
-    private const val PREFS = "spotishit_replay"
+    private const val PREFS = "musify_replay"
     private const val PREF_GENRES = "genres"
-    private const val USER_AGENT = "Musicfy/${BuildConfig.VERSION_NAME}"
+    private const val USER_AGENT = "Musify/${BuildConfig.VERSION_NAME}"
     private const val MAX_NAME_LENGTH = 120
     private const val MAX_GENRES_PER_ARTIST = 2
     private const val MAX_ARTISTS = 4_000

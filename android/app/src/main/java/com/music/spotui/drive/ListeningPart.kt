@@ -40,8 +40,8 @@ internal object ListeningPart : BackupPart("listening", "Listening history", "hi
     private const val SIGNALS = "cache-signals.bin"
     private const val CHOICES = "choices.json"
     private val CHOICE_FILES = arrayOf(
-        "RecentItems", "spotishit_playlist_sort", "spotishit_liked_filter", "spotishit_kept_downloads", "spotishit_power",
-        "spotishit_playcount", "spotishit_drive_lists", "spotishit_bedtime",
+        "RecentItems", "musify_playlist_sort", "musify_liked_filter", "musify_kept_downloads", "musify_power",
+        "musify_playcount", "musify_drive_lists", "musify_bedtime",
     )
     private val MONTH = Regex("\\d{4}-\\d{2}\\.json")
 

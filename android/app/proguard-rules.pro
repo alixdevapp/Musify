@@ -30,7 +30,7 @@
 
 # The shortened names stand in one package of their own. A plugin that runs in the app process
 # looks for its classes in the app first, so its own shortened names must not occur here.
--flattenpackagehierarchy spotishit
+-flattenpackagehierarchy musify
 
 # ---- Native code and WebView ----
 

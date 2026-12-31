@@ -19,7 +19,7 @@ import com.music.spotui.connect.ConnectSnapshot
 import kotlin.random.Random
 
 /**
- * Spotishit's player: a queue with shuffle, repeat, crossfade, speed and Autoplay. What is heard is
+ * Musify's player: a queue with shuffle, repeat, crossfade, speed and Autoplay. What is heard is
  * written to [ledger]. [changed] runs after each change, as `ConnectManager.notifyPlaybackChanged` does.
  */
 internal class SimPlayer(

@@ -188,7 +188,7 @@ fun PermissionsScreen(navController: NavController) {
     val next: () -> Unit = {
         if (step == PermissionsStep.REQUESTS) {
             // The regular start-up asks once for saved-music access; this screen already offered it.
-            context.getSharedPreferences("spotishit_music_folder", Context.MODE_PRIVATE)
+            context.getSharedPreferences("musify_music_folder", Context.MODE_PRIVATE)
                 .edit().putBoolean("asked_audio_access", true).apply()
             OnboardingState.markNotificationsAsked(context)
             if (spotify) {

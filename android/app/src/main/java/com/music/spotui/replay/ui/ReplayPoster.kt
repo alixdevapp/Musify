@@ -427,11 +427,11 @@ private fun drawHeader(
     val brand = type.heading(46f, 0xE6FFFFFF.toInt()).apply {
         textAlign = Paint.Align.RIGHT
     }
-    canvas.drawText("Musicfy", POSTER_W - MARGIN, 132f, brand)
+    canvas.drawText("Musify", POSTER_W - MARGIN, 132f, brand)
     // The mark, to the left of the word, exactly as the story header and the
     // card carry it. Without it the one artefact of this app that ends up in
     // somebody else's chat was the only place the logo didn't appear.
-    val wordWidth = brand.measureText("Musicfy")
+    val wordWidth = brand.measureText("Musify")
     drawLogo(canvas, context, POSTER_W - MARGIN - wordWidth - LOGO_GAP, 132f)
 
     val credit = listOfNotNull(
@@ -701,7 +701,7 @@ private class InkSpan(private val ink: Paint) : MetricAffectingSpan() {
 }
 
 /**
- * The Spotishit mark, baseline-aligned with the word beside it.
+ * The Musify mark, baseline-aligned with the word beside it.
  *
  * The same vector the app draws everywhere, tinted and given bounds rather than
  * rasterised to a PNG first — a vector drawable renders into an ordinary canvas
@@ -768,7 +768,7 @@ private const val POSTER_H = 1920
 
 private const val MARGIN = 72f
 
-/** The mark's drawn size. The Spotishit mark is square. */
+/** The mark's drawn size. The Musify mark is square. */
 private const val LOGO_W = 50f
 private const val LOGO_H = 50f
 private const val LOGO_GAP = 20f

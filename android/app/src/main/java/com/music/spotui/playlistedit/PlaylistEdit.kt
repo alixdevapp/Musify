@@ -66,7 +66,7 @@ import java.util.concurrent.ConcurrentHashMap
  * links). The pages themselves are drawn by [PlaylistEditHost].
  */
 object PlaylistEdit {
-    private const val TAG = "SpotishitPlaylistEdit"
+    private const val TAG = "MusifyPlaylistEdit"
 
     /** The most songs the Reorder songs page reads and orders. */
     internal const val MAX_ORDER_ITEMS = 2_000

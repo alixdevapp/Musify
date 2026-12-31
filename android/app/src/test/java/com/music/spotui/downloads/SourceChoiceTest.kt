@@ -21,7 +21,7 @@ import com.music.spotui.plugin.host.PluginHostResult
 import com.music.spotui.plugin.host.registry.BuiltInProvider
 import com.music.spotui.plugin.host.registry.ProviderCapability
 import com.music.spotui.plugin.host.registry.ProviderDefaults
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -38,11 +38,11 @@ class SourceChoiceTest {
     private val context = RuntimeEnvironment.getApplication()
     private val compressed = "com.example.compressed"
     private val host = PluginHost(context, builtInProviders = listOf(source(compressed), source(ProviderDefaults.MONOCHROME_ID)))
-        .also { ReflectionHelpers.setField(SpotishitPlugins, "started", it) }
+        .also { ReflectionHelpers.setField(MusifyPlugins, "started", it) }
 
     @After
     fun close() {
-        ReflectionHelpers.setField(SpotishitPlugins, "started", null)
+        ReflectionHelpers.setField(MusifyPlugins, "started", null)
         host.close()
     }
 

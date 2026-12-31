@@ -9,7 +9,7 @@
   the project root. Spotishit is not affiliated with, endorsed by, or
   sponsored by any music streaming service.
 -->
-<!-- Background of the Musicfy launcher icon; tools/brand/make_icons.py uses the same colours. -->
+<!-- Background of the Musify launcher icon; tools/brand/make_icons.py uses the same colours. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"

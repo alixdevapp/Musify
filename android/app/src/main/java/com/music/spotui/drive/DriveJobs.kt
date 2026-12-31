@@ -142,7 +142,7 @@ internal object DriveJobs {
             .setPersisted(true)
             .setExtras(PersistableBundle().apply { putInt(TRIES, tries) })
             .build()
-        runCatching { scheduler.schedule(job) }.onFailure { Log.w("SpotishitDrive", "not scheduled: ${it.message}") }
+        runCatching { scheduler.schedule(job) }.onFailure { Log.w("MusifyDrive", "not scheduled: ${it.message}") }
     }
 
     private fun scheduler(context: Context): JobScheduler? = context.getSystemService(JobScheduler::class.java)

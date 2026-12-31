@@ -219,7 +219,7 @@ internal class YouTubeProvider(context: Context) : BuiltInProvider {
     }
 
     companion object {
-        private const val TAG = "SpotishitYouTube"
+        private const val TAG = "MusifyYouTube"
         private const val MAX_RECENT_STREAMS = 32
 
         /** An address this close to its end is not used again, so a song started with it can finish. */

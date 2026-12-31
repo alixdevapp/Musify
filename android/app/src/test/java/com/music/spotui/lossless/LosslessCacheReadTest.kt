@@ -157,7 +157,7 @@ class LosslessCacheReadTest {
 
     @Test
     fun aTapKeepsTheOpeningOfAPipeStreamAndIsChecked() {
-        val uri = android.net.Uri.parse("spotishit-fd://test.provider/${System.nanoTime()}")
+        val uri = android.net.Uri.parse("musify-fd://test.provider/${System.nanoTime()}")
         val key = "extension|test.provider|lossless|spotify:track:1|pipe:48000:24"
         val upstream = androidx.media3.datasource.DataSource.Factory { androidx.media3.datasource.ByteArrayDataSource(alac) }
         val factory = LosslessTap.wrap(context, upstream, uri, key)

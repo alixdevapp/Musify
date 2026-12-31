@@ -27,7 +27,7 @@ import kotlinx.coroutines.flow.transformWhile
  * they are called on background threads; a failed or late request gives an empty list.
  */
 internal object DjSource {
-    const val TAG = "SpotishitDJ"
+    const val TAG = "MusifyDJ"
 
     /** A playlist of the listener's library. */
     class Playlist(@JvmField val id: String, @JvmField val name: String)

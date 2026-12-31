@@ -37,7 +37,7 @@ import java.util.regex.Pattern;
 public final class ProtectedAuthService extends Service {
     static final String EXTRA_COOKIE = "cookie";
     static final String EXTRA_RECEIVER = "receiver";
-    static final String PROFILE = "spotishit_primary_web_auth";
+    static final String PROFILE = "musify_primary_web_auth";
     static final int RESULT_FAILED = 0;
     static final int RESULT_READY = 1;
     private CookieManager cookies;

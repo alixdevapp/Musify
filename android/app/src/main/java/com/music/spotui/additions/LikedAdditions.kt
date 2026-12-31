@@ -18,7 +18,7 @@ import com.music.spotui.data.api.hasAccountToken
 import com.music.spotui.data.entity.SongsModel
 import com.music.spotui.di.SpotifyPlaybackContext
 import com.music.spotui.play.LikeBus
-import com.music.spotui.ui.widget.SpotishitWidgets
+import com.music.spotui.ui.widget.MusifyWidgets
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
@@ -51,7 +51,7 @@ internal object LikedAdditions {
             held.isEmpty() -> Additions.add(context, LIST, listOf(Addition(song.copy(addedAt = System.currentTimeMillis()))))
         }
         LikeBus.changed(context, songId, liked)
-        SpotishitWidgets.likeChanged(context.applicationContext, songId)
+        MusifyWidgets.likeChanged(context.applicationContext, songId)
         return true
     }
 

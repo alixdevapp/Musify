@@ -22,7 +22,7 @@ import java.util.zip.ZipInputStream
  * Installs and lists Orpheon extension packages.
  *
  * A package is the same folder Orpheon installs: `manifest.json`, the script named by the
- * manifest's `main` field, and optional assets. Spotishit keeps each package under
+ * manifest's `main` field, and optional assets. Musify keeps each package under
  * `files/orpheon/<id>/` and leaves user settings and extension storage outside that folder, so
  * reinstalling or updating a package never clears them.
  *

@@ -18,7 +18,7 @@ import com.music.spotui.plugin.host.registry.ProviderDefaults
 import com.music.spotui.plugin.api.sandbox.ExtensionStorage
 
 /**
- * Answers what an extension needs the listener to set up outside Spotishit (an account or an API
+ * Answers what an extension needs the listener to set up outside Musify (an account or an API
  * key) and whether that is done.
  *
  * The declaration comes from the extension's manifest or catalog entry (`setup`). Extensions
@@ -53,7 +53,7 @@ object ExtensionSetups {
         ),
     )
 
-    /** The declaration Spotishit carries for [id], or null. */
+    /** The declaration Musify carries for [id], or null. */
     fun known(id: String): ExtensionSetup? = KNOWN[id]
 
     /** The declaration that applies to [id]: the extension's own first, then the catalog's, then [known]. */

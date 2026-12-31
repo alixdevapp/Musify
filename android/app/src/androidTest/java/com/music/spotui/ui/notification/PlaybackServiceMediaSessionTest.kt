@@ -183,8 +183,8 @@ class PlaybackServiceMediaSessionTest {
                 assertFalse("Custom button must not claim SLOT_FORWARD", CommandButton.SLOT_FORWARD in slots)
             }
             val customActions = prefs.mapNotNull { it.sessionCommand?.customAction }.toSet()
-            assertTrue("Shuffle custom action must be exposed", "app.musicfy.player.SHUFFLE" in customActions)
-            assertTrue("Like custom action must be exposed", "app.musicfy.player.LIKE" in customActions)
+            assertTrue("Shuffle custom action must be exposed", "app.musify.player.SHUFFLE" in customActions)
+            assertTrue("Like custom action must be exposed", "app.musify.player.LIKE" in customActions)
 
             // Verify platform MediaController (used by Wear OS Media Controls and Bluetooth AVRCP).
             val platformToken = extractPlatformToken()
@@ -214,8 +214,8 @@ class PlaybackServiceMediaSessionTest {
                 (actions and PlaybackState.ACTION_FAST_FORWARD) != 0L,
             )
             val platformCustomActions = playbackState.customActions.map { it.action }.toSet()
-            assertTrue("Platform custom actions must expose Shuffle", "app.musicfy.player.SHUFFLE" in platformCustomActions)
-            assertTrue("Platform custom actions must expose Like", "app.musicfy.player.LIKE" in platformCustomActions)
+            assertTrue("Platform custom actions must expose Shuffle", "app.musify.player.SHUFFLE" in platformCustomActions)
+            assertTrue("Platform custom actions must expose Like", "app.musify.player.LIKE" in platformCustomActions)
 
             val playbackInfo = platformController.playbackInfo
             assertEquals(
@@ -271,7 +271,7 @@ class PlaybackServiceMediaSessionTest {
 
             // Dispatch Shuffle custom action and verify it completes with RESULT_SUCCESS.
             val shuffleResult = runOnMainBlocking(mainHandler) {
-                controller.sendCustomCommand(SessionCommand("app.musicfy.player.SHUFFLE", Bundle.EMPTY), Bundle.EMPTY)
+                controller.sendCustomCommand(SessionCommand("app.musify.player.SHUFFLE", Bundle.EMPTY), Bundle.EMPTY)
             }.get(5, TimeUnit.SECONDS)
             assertEquals(0, shuffleResult.resultCode)
         } finally {

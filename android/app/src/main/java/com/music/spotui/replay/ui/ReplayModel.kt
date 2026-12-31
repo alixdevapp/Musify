@@ -69,7 +69,7 @@ class ReplayState(
      */
     val memberSince: String?,
     /**
-     * Spotify's own ranking for the nearest time range, shown apart from Spotishit's counts, or
+     * Spotify's own ranking for the nearest time range, shown apart from Musify's counts, or
      * null when the account's ranking is not available; see [SpotifyTop].
      */
     val spotifyTop: SpotifyTop.Top? = null,

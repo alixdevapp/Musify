@@ -26,7 +26,7 @@ final class MeasuredLoudness {
     private MeasuredLoudness() {}
 
     static SharedPreferences prefs(Context c) {
-        return c.getSharedPreferences("spotishit_sound_loudness", 0);
+        return c.getSharedPreferences("musify_sound_loudness", 0);
     }
 
     /** The gain in dB that brings a song of loudness [source] to [target]. */

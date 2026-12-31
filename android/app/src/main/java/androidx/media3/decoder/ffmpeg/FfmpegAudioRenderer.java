@@ -132,7 +132,7 @@ public final class FfmpegAudioRenderer extends DecoderAudioRenderer<FfmpegAudioD
   @Override
   protected @C.FormatSupport int supportsFormatInternal(Format format) {
     String mimeType = checkNotNull(format.sampleMimeType);
-    // Spotishit: this renderer is placed before the platform decoder renderer, and it declines
+    // Musify: this renderer is placed before the platform decoder renderer, and it declines
     // every format a platform decoder can handle, except the formats described at
     // decodesInProcess. Answering before FFmpegLibrary.isAvailable() keeps the FFmpeg libraries
     // (several megabytes) out of memory until a format needs them.

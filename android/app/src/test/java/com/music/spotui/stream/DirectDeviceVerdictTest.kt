@@ -42,7 +42,7 @@ class DirectDeviceVerdictTest {
         assertFalse(DirectDeviceVerdict.usedLately(context))
         DirectDeviceVerdict.noteSuccess(context)
         assertTrue(DirectDeviceVerdict.usedLately(context))
-        val prefs = context.getSharedPreferences("spotishit_direct_device", 0)
+        val prefs = context.getSharedPreferences("musify_direct_device", 0)
         prefs.edit().putLong("started_at", System.currentTimeMillis() - DirectDeviceVerdict.USED_LATELY_MS - 1_000L).commit()
         assertFalse(DirectDeviceVerdict.usedLately(context))
     }

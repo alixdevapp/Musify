@@ -50,30 +50,30 @@ import org.json.JSONObject;
  */
 public final class Backup extends FilePage {
     /** What a code on the clipboard begins with. */
-    private static final String CODE = "SPOTISHIT1:";
+    private static final String CODE = "MUSIFY1:";
 
     private static final int MAX_SIZE = 8 * 1024 * 1024;
 
     private static final String SETTINGS_FILE = "settings_prefs";
-    private static final String CACHE_FILE = "spotishit_cache";
-    private static final String FONTS_FILE = "spotishit_fonts";
+    private static final String CACHE_FILE = "musify_cache";
+    private static final String FONTS_FILE = "musify_fonts";
 
     /** The preference files that a backup holds as a whole. */
     static final String[] FILES = {
-        "spotishit_sound",
-        "spotishit_tune",
-        "spotishit_controls",
-        "spotishit_now",
-        "spotishit_home_layout",
-        "spotishit_themes",
-        "spotishit_looks",
-        "spotishit_seek_style",
-        "spotishit_home_glow",
-        "spotishit_vibes",
-        "spotishit_podcasts",
-        "spotishit_podcast_progress",
+        "musify_sound",
+        "musify_tune",
+        "musify_controls",
+        "musify_now",
+        "musify_home_layout",
+        "musify_themes",
+        "musify_looks",
+        "musify_seek_style",
+        "musify_home_glow",
+        "musify_vibes",
+        "musify_podcasts",
+        "musify_podcast_progress",
         FONTS_FILE,
-        "spotishit_pages"
+        "musify_pages"
     };
 
     /**
@@ -97,7 +97,7 @@ public final class Backup extends FilePage {
     };
 
     /**
-     * What is held of `settings_prefs` and `spotishit_cache`, as the page "What is included" names
+     * What is held of `settings_prefs` and `musify_cache`, as the page "What is included" names
      * it.
      */
     static final String[] SETTINGS_NAMES = {
@@ -129,7 +129,7 @@ public final class Backup extends FilePage {
         "spotify_playback_cache_enabled", "auto_download_after_play_enabled"
     };
 
-    /** The switches of `spotishit_cache`. Its storage limit belongs to the phone and stays out. */
+    /** The switches of `musify_cache`. Its storage limit belongs to the phone and stays out. */
     private static final String[] CACHE_SWITCHES = {
         "smart_prefetch", "cellular_full_tracks", "deep_cache_favorites"
     };
@@ -270,7 +270,7 @@ public final class Backup extends FilePage {
         files.put(SETTINGS_FILE, pack(prefs(c, SETTINGS_FILE).getAll(), settingsKeys(FORMAT)));
         files.put(CACHE_FILE, pack(prefs(c, CACHE_FILE).getAll(), CACHE_SWITCHES));
         return new JSONObject()
-                .put("app", "spotishit")
+                .put("app", "musify")
                 .put("format", FORMAT)
                 .put("saved", System.currentTimeMillis())
                 .put("files", files)
@@ -284,7 +284,7 @@ public final class Backup extends FilePage {
     static int restore(Context c, String text) throws Exception {
         JSONObject root = new JSONObject(text);
         JSONObject files = root.optJSONObject("files");
-        if (!"spotishit".equals(root.optString("app")) || files == null) {
+        if (!"musify".equals(root.optString("app")) || files == null) {
             throw new IllegalArgumentException("not a backup");
         }
         // The whole backup is read before the first setting is replaced.
@@ -371,7 +371,7 @@ public final class Backup extends FilePage {
     /** Puts the settings on the clipboard as a code. Returns whether it worked. */
     static boolean copy(Context c) {
         try {
-            ClipData clip = ClipData.newPlainText("Musicfy settings", encode(export(c)));
+            ClipData clip = ClipData.newPlainText("Musify settings", encode(export(c)));
             c.getSystemService(ClipboardManager.class).setPrimaryClip(clip);
             return true;
         } catch (Throwable error) {
@@ -407,7 +407,7 @@ public final class Backup extends FilePage {
         if (getIntent().getBooleanExtra("auto", false)) {
             pick(newFile(AutoBackup.FILE_NAME), CHOOSE_AUTO);
         } else if (getIntent().getBooleanExtra("save", true)) {
-            pick(newFile("spotishit-settings.json"), SAVE);
+            pick(newFile("musify-settings.json"), SAVE);
         } else {
             pick(existingFile(), RESTORE);
         }
@@ -473,7 +473,7 @@ public final class Backup extends FilePage {
                 SettingsRows.recreate(page);
             }
         } catch (Throwable error) {
-            Lang.toast(app, "Not a Musicfy backup", Toast.LENGTH_LONG).show();
+            Lang.toast(app, "Not a Musify backup", Toast.LENGTH_LONG).show();
         }
     }
 }

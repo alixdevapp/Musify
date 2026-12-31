@@ -235,7 +235,7 @@ public final class DownloadRecognitionRules {
         }
     }
 
-    /** Components parsed from a Spotishit or exported file name. */
+    /** Components parsed from a Musify or exported file name. */
     public static final class ParsedFilename {
         public final String baseName;
         public final String title;
@@ -390,7 +390,7 @@ public final class DownloadRecognitionRules {
     }
 
     /**
-     * Parses Spotishit (`Title - Artist [id].ext`), numbered (`... (1).ext`), and official-style
+     * Parses Musify (`Title - Artist [id].ext`), numbered (`... (1).ext`), and official-style
      * exported (`Artist - Title.ext`) file names as a fallback when embedded tags are missing.
      */
     public static ParsedFilename parseFilename(String fileName) {

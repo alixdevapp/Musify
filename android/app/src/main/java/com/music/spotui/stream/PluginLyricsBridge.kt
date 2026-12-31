@@ -18,14 +18,14 @@ import com.music.spotui.plugin.host.PluginHostResult
 import com.music.spotui.plugin.host.dispatch.PluginDispatcher
 import com.music.spotui.plugin.host.dispatch.ResolvedLyrics
 import com.music.spotui.plugin.host.registry.ProviderCapability
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Bridges Spotishit's [LyricsProviders] / `SpicyData` loader to enabled `CAP_LYRICS` plugins
+ * Bridges Musify's [LyricsProviders] / `SpicyData` loader to enabled `CAP_LYRICS` plugins
  * via [PluginHost.dispatcher.fetchLyrics], then to Orpheon extensions with `lyrics.provide`.
  */
 object PluginLyricsBridge {
@@ -35,7 +35,7 @@ object PluginLyricsBridge {
     @JvmStatic
     fun hasEnabledLyricsProvider(): Boolean {
         if (com.music.spotui.orpheon.OrpheonLyrics.hasProvider()) return true
-        val host = SpotishitPlugins.host ?: return false
+        val host = MusifyPlugins.host ?: return false
         return host.registry.getOrderedProviders(
             capability = ProviderCapability.LYRICS,
         ).isNotEmpty()
@@ -79,7 +79,7 @@ object PluginLyricsBridge {
         startExtensions: Boolean,
         omitted: MutableList<String>?,
     ): JSONObject? {
-        val host = SpotishitPlugins.host
+        val host = MusifyPlugins.host
         val providers = host?.registry?.getOrderedProviders(capability = ProviderCapability.LYRICS).orEmpty()
         if (host != null && providers.isNotEmpty()) {
             fetchWith(host.dispatcher, spotifyTrackId, title, artist, album, durationMs, startExtensions, omitted)
@@ -135,7 +135,7 @@ object PluginLyricsBridge {
         return if (resolved is PluginHostResult.Success) converted else null
     }
 
-    /** The lyrics of one provider answer as Spotishit lyrics JSON, or null when they cannot be read. */
+    /** The lyrics of one provider answer as Musify lyrics JSON, or null when they cannot be read. */
     private fun convert(payload: ResolvedLyrics): JSONObject? {
         val content = payload.resolvedContent?.takeIf { it.isNotBlank() } ?: return null
         val label = payload.result.providerLabel?.takeIf { it.isNotBlank() } ?: payload.providerId

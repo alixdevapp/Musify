@@ -214,7 +214,7 @@ public final class BackgroundMemory {
                         });
                     }
                 }
-            }, "Spotishit-memory");
+            }, "Musify-memory");
             worker.setDaemon(true);
             worker.start();
         }
@@ -239,7 +239,7 @@ public final class BackgroundMemory {
 
     /**
      * Re-applies the extension idle windows once playback has stayed paused for
-     * {@link com.music.spotui.plugins.SpotishitPlugins#PAUSED_IDLE_AFTER_MS} while the app is
+     * {@link com.music.spotui.plugins.MusifyPlugins#PAUSED_IDLE_AFTER_MS} while the app is
      * hidden, so an extension that served the paused song is closed like the others.
      */
     private static final Runnable PAUSE_EXTENSIONS = () -> {
@@ -249,7 +249,7 @@ public final class BackgroundMemory {
             pauseEnded();
             return;
         }
-        com.music.spotui.plugins.SpotishitPlugins.refreshIdleWindows();
+        com.music.spotui.plugins.MusifyPlugins.refreshIdleWindows();
     };
 
     /**
@@ -262,7 +262,7 @@ public final class BackgroundMemory {
         codeDropped = false;
         MAIN.removeCallbacks(PAUSE_RECLAIM);
         MAIN.removeCallbacks(PAUSE_EXTENSIONS);
-        com.music.spotui.plugins.SpotishitPlugins.refreshIdleWindows();
+        com.music.spotui.plugins.MusifyPlugins.refreshIdleWindows();
     }
 
     /**
@@ -390,7 +390,7 @@ public final class BackgroundMemory {
                     });
                 }
             }
-        }, "Spotishit-memory");
+        }, "Musify-memory");
         worker.setDaemon(true);
         worker.start();
     }
@@ -458,7 +458,7 @@ public final class BackgroundMemory {
                     }
                 });
             }
-        }, "Spotishit-memory-check");
+        }, "Musify-memory-check");
         worker.setDaemon(true);
         worker.start();
     };
@@ -696,13 +696,13 @@ public final class BackgroundMemory {
         followUpRendererRuns = 0;
         cancelTrackRelease();
         resetScreenOffChecks();
-        com.music.spotui.plugins.SpotishitPlugins.refreshIdleWindows();
+        com.music.spotui.plugins.MusifyPlugins.refreshIdleWindows();
     }
 
     public static void schedule() {
         if (SpicyPerformance.analyze()) return;
         // Extensions that are not serving playback get the shorter background idle window.
-        com.music.spotui.plugins.SpotishitPlugins.refreshIdleWindows();
+        com.music.spotui.plugins.MusifyPlugins.refreshIdleWindows();
         // A paused song keeps the hidden "Count plays on Spotify" page only briefly.
         com.music.spotui.playcount.PlayCountMirror.appHidden();
         stopWork();
@@ -843,7 +843,7 @@ public final class BackgroundMemory {
                         }
                     });
                 }
-            }, "Spotishit-memory");
+            }, "Musify-memory");
             worker.setDaemon(true);
             worker.start();
         } }, 12000L);
@@ -853,7 +853,7 @@ public final class BackgroundMemory {
         if (shown) {
             returns++;
             rendererDirty = true;
-            com.music.spotui.plugins.SpotishitPlugins.refreshIdleWindows();
+            com.music.spotui.plugins.MusifyPlugins.refreshIdleWindows();
         }
     }
 
@@ -946,7 +946,7 @@ public final class BackgroundMemory {
             } finally {
                 RUNNING.set(false);
             }
-        }, "Spotishit-memory");
+        }, "Musify-memory");
         worker.setDaemon(true);
         worker.start();
     }
@@ -978,7 +978,7 @@ public final class BackgroundMemory {
                 MAIN.removeCallbacks(PAUSE_RECLAIM);
                 MAIN.removeCallbacks(PAUSE_EXTENSIONS);
                 if (!codeDropped) MAIN.postDelayed(PAUSE_RECLAIM, PAUSE_RELEASE_DELAY_MS);
-                MAIN.postDelayed(PAUSE_EXTENSIONS, com.music.spotui.plugins.SpotishitPlugins.PAUSED_IDLE_AFTER_MS);
+                MAIN.postDelayed(PAUSE_EXTENSIONS, com.music.spotui.plugins.MusifyPlugins.PAUSED_IDLE_AFTER_MS);
             }
             return;
         }

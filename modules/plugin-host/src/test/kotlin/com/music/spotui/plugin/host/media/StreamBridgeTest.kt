@@ -114,7 +114,7 @@ class StreamBridgeTest {
         try {
             var caught: DataSourceException? = null
             try {
-                dataSource.open(DataSpec.Builder().setUri(Uri.parse("spotishit-plugin-fd://p/1")).setPosition(16L).build())
+                dataSource.open(DataSpec.Builder().setUri(Uri.parse("musify-plugin-fd://p/1")).setPosition(16L).build())
             } catch (e: DataSourceException) {
                 caught = e
             }
@@ -128,7 +128,7 @@ class StreamBridgeTest {
     fun pipeReopensForwardAndFromRecentBytesButNotBeforeThem() {
         val pipe = ParcelFileDescriptor.createReliablePipe()
         ParcelFileDescriptor.AutoCloseOutputStream(pipe[1]).use { it.write("0123456789".toByteArray()) }
-        val uri = Uri.parse("spotishit-plugin-fd://p/2")
+        val uri = Uri.parse("musify-plugin-fd://p/2")
         val factory = ParcelFileDescriptorDataSourceFactory(pipe[0], seekable = false)
         val buffer = ByteArray(16)
 
@@ -156,7 +156,7 @@ class StreamBridgeTest {
     fun pipeRejectsAnOpenBeforeTheKeptBytes() {
         val pipe = ParcelFileDescriptor.createReliablePipe()
         ParcelFileDescriptor.AutoCloseOutputStream(pipe[1]).use { it.write("0123456789".toByteArray()) }
-        val uri = Uri.parse("spotishit-plugin-fd://p/3")
+        val uri = Uri.parse("musify-plugin-fd://p/3")
         val cursor = PipeCursor(pipe[0], historyBytes = 2)
         val first = ParcelFileDescriptorDataSource(pipe[0], seekable = false, pipe = cursor)
         first.open(DataSpec.Builder().setUri(uri).setPosition(0L).build())
@@ -353,7 +353,7 @@ class StreamBridgeTest {
             producerLease = lease,
         )
         try {
-            ds.open(DataSpec(Uri.parse("spotishit-plugin-fd://p/stall")))
+            ds.open(DataSpec(Uri.parse("musify-plugin-fd://p/stall")))
             assertEquals(4, ds.read(ByteArray(8), 0, 8))
             assertEquals(1, open)
             var caught: DataSourceException? = null
@@ -402,7 +402,7 @@ class StreamBridgeTest {
             },
         )
         try {
-            source.open(DataSpec(Uri.parse("spotishit-plugin-fd://p/arriving"), from.toLong(), C.LENGTH_UNSET.toLong()))
+            source.open(DataSpec(Uri.parse("musify-plugin-fd://p/arriving"), from.toLong(), C.LENGTH_UNSET.toLong()))
             val buffer = ByteArray(64 * 1024)
             var read = 0
             val reached = marks.map { mark ->
@@ -435,7 +435,7 @@ class StreamBridgeTest {
         var open = 1
         val ds = growingSource(file, ProducerLease(AutoCloseable { open -= 1 }))
         try {
-            assertEquals(8L, ds.open(DataSpec(Uri.parse("spotishit-plugin-fd://p/end"))))
+            assertEquals(8L, ds.open(DataSpec(Uri.parse("musify-plugin-fd://p/end"))))
             // The first read checks the size (4 of 8 bytes); the next check is a second later.
             assertEquals(4, ds.read(ByteArray(8), 0, 8))
             assertEquals(1, open)
@@ -458,7 +458,7 @@ class StreamBridgeTest {
         var open = 1
         val ds = growingSource(file, ProducerLease(AutoCloseable { open -= 1 }))
         try {
-            ds.open(DataSpec(Uri.parse("spotishit-plugin-fd://p/close")))
+            ds.open(DataSpec(Uri.parse("musify-plugin-fd://p/close")))
             assertEquals(2, ds.read(ByteArray(2), 0, 2))
             file.appendBytes("efgh".toByteArray())
             // The player stops reading before the end; the next size check would be a second later.
@@ -478,7 +478,7 @@ class StreamBridgeTest {
         var open = 1
         val ds = growingSource(file, ProducerLease(AutoCloseable { open -= 1 }))
         try {
-            ds.open(DataSpec(Uri.parse("spotishit-plugin-fd://p/open")))
+            ds.open(DataSpec(Uri.parse("musify-plugin-fd://p/open")))
             assertEquals(4, ds.read(ByteArray(8), 0, 8))
         } finally {
             ds.close()
@@ -573,7 +573,7 @@ class StreamBridgeTest {
 
     @Test
     fun urlStreamInjectsHeadersIntoHttpDataSourceFactory() {
-        val bridged = PluginStreamBridge(defaultUserAgent = "Musicfy/1.0").bridge(
+        val bridged = PluginStreamBridge(defaultUserAgent = "Musify/1.0").bridge(
             pluginId = "org.example.url",
             streamResult = StreamResult(
                 status = PluginContract.StreamStatus.OK,

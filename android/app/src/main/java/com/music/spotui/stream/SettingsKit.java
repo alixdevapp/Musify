@@ -42,7 +42,7 @@ import java.util.function.BooleanSupplier;
  * The building blocks of the Settings screens: a fixed true-black palette that does not follow the
  * app theme, inset groups of rows with hairline dividers, rows that show their current value on the
  * right, switches, section headers and footers, check-mark choices and the page motion. The layout
- * follows the settings of BitChord (GPL-3.0, credited in NOTICE.md); the code is Spotishit's own.
+ * follows the settings of BitChord (GPL-3.0, credited in NOTICE.md); the code is Musify's own.
  *
  * <p>Everything here is a plain framework view. Nothing animates while a page is still, so an idle
  * Settings page draws no frames, and black pixels cost no power on OLED screens.

@@ -25,7 +25,7 @@ public interface LyricsSurface {
     /** Starts or stops drawing; inactive renderers keep their state but skip frames. */
     void setActive(boolean active);
 
-    /** Shows [data] (Spotishit lyric JSON) for a track, or the loading or status text. */
+    /** Shows [data] (Musify lyric JSON) for a track, or the loading or status text. */
     void setLyrics(String title, String artist, String id, JSONObject data, boolean isLoading, String status);
 
     /** Applies the lyrics settings (size, alignment, effects, global offset). */

@@ -87,7 +87,7 @@ private fun kindOf(item: LibraryUiItem): RowKind = when (item) {
 }
 
 /** Id of the DJ row that the DJ adds to the Library. */
-private const val DJ_ENTRY_ID = "spotishit-dj"
+private const val DJ_ENTRY_ID = "musify-dj"
 
 /** The owner name in a playlist subtitle such as "Playlist • Name". */
 private fun ownerOf(item: LibraryUiItem.Entry): String =

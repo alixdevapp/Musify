@@ -45,18 +45,18 @@ import java.util.concurrent.atomic.AtomicInteger
  * thread. Each widget is drawn with the layout that suits its current size (see
  * [WidgetLayoutRules]) and its style (see [WidgetConfig]); [WidgetBinder] fills its views.
  *
- * While music plays, the screen is on and Spotishit's own screen is not in front, the progress bars
+ * While music plays, the screen is on and Musify's own screen is not in front, the progress bars
  * move with small partial updates that carry no images (see [WidgetTicker]); nothing moves while
  * the screen is off, playback is paused or the app covers the launcher.
  */
-object SpotishitWidgets {
+object MusifyWidgets {
     /**
      * Session command sent by the play button of widgets drawn by earlier versions. PlaybackService
      * toggles playback when it receives it, from a controller of its own package only.
      */
     const val TOGGLE_COMMAND = "com.music.spotui.widget.TOGGLE"
 
-    private const val TAG = "SpotishitWidgets"
+    private const val TAG = "MusifyWidgets"
 
     /**
      * Longest time a new track waits for its cover before the widget is drawn without it. Covers
@@ -75,7 +75,7 @@ object SpotishitWidgets {
     )
 
     /** Draws widgets, loads images and reads the history files, one job at a time. */
-    private val worker: ExecutorService = Workers.single("spotishit-widgets", Thread.NORM_PRIORITY - 1)
+    private val worker: ExecutorService = Workers.single("musify-widgets", Thread.NORM_PRIORITY - 1)
 
     private val main = Handler(Looper.getMainLooper())
     private val renderQueued = AtomicBoolean(false)
@@ -311,7 +311,7 @@ object SpotishitWidgets {
         WidgetConfig.forget(context.applicationContext, widgetIds)
     }
 
-    /** True when at least one Spotishit widget is on a home screen. */
+    /** True when at least one Musify widget is on a home screen. */
     fun hasWidgets(context: Context): Boolean = placed(context, AppWidgetManager.getInstance(context)).isNotEmpty()
 
     /** The placed widgets as Android named them at [at]. */
@@ -434,7 +434,7 @@ object SpotishitWidgets {
             }
         }
         WidgetArt.endDrawing(complete = true)
-        // While Spotishit's own screen is in front the launcher is covered, and the next drawing
+        // While Musify's own screen is in front the launcher is covered, and the next drawing
         // usually follows a track change that needs new covers anyway, so none are kept. A later
         // drawing makes them again from the stored cover files.
         if (SpicyPerformance.inFront()) WidgetArt.clearMemory()

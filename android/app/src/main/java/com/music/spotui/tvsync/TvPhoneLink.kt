@@ -24,7 +24,7 @@ import org.json.JSONObject
 import java.nio.charset.StandardCharsets
 
 /**
- * Tells the paired phone what Spotishit TV is playing, so the phone shows the TV as its playback
+ * Tells the paired phone what Musify TV is playing, so the phone shows the TV as its playback
  * device (like a Spotify Connect device) and its player controls the TV.
  *
  * The TV posts an encrypted, signed event to the phone's companion server (`POST /v1/tv/event`):

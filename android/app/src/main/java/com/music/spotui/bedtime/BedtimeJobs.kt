@@ -118,7 +118,7 @@ internal object BedtimeJobs {
     private fun scheduler(context: Context): JobScheduler? = context.getSystemService(JobScheduler::class.java)
 
     private const val TRIES = "tries"
-    const val TAG = "SpotishitBedtime"
+    const val TAG = "MusifyBedtime"
 }
 
 /**

@@ -185,11 +185,11 @@ class AlacToFlacTest {
     /**
      * Prints how long a four-minute 24-bit, 48 kHz stereo song takes (noise-like audio, the
      * slowest case for both codecs). It writes about 140 MB of temporary files, so it runs only
-     * when SPOTISHIT_BENCHMARKS=1 is set.
+     * when MUSIFY_BENCHMARKS=1 is set.
      */
     @Test
     fun measuresAFourMinuteTrack() {
-        assumeTrue("1".equals(System.getenv("SPOTISHIT_BENCHMARKS")))
+        assumeTrue("1".equals(System.getenv("MUSIFY_BENCHMARKS")))
         val n = 48_000 * 240
         val random = Random(1)
         // Music-like rather than white: a random walk with a little noise, at about -10 dBFS.

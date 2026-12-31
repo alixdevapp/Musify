@@ -40,7 +40,7 @@ class ThemeFilesTest {
     fun aThemeFileRoundTrips() {
         val colors = ThemeStore.palette(ThemeStore.paletteNamed("Nord")!!)
         val text = ThemeStore.file("Nord at night", colors)
-        assertTrue(text.contains("\"format\": \"spotishit-theme\""))
+        assertTrue(text.contains("\"format\": \"musify-theme\""))
         val name = arrayOfNulls<String>(1)
         assertArrayEquals(colors, ThemeStore.fromFile(text, name))
         assertEquals("Nord at night", name[0])
@@ -67,7 +67,7 @@ class ThemeFilesTest {
 
     @Test
     fun fileNamesAreSafe() {
-        assertEquals("nord-at-night.spotishit-theme.json", ThemeFiles.fileName("Nord at night!"))
-        assertEquals("theme.spotishit-theme.json", ThemeFiles.fileName("  ✨ "))
+        assertEquals("nord-at-night.musify-theme.json", ThemeFiles.fileName("Nord at night!"))
+        assertEquals("theme.musify-theme.json", ThemeFiles.fileName("  ✨ "))
     }
 }

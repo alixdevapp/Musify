@@ -43,7 +43,7 @@ class DriveSongsTest {
 
     @Before
     fun clear() {
-        context.getSharedPreferences("spotishit_drive", 0).edit().clear().commit()
+        context.getSharedPreferences("musify_drive", 0).edit().clear().commit()
         DriveStore.resetForTest()
         DriveSongs.forget(context)
         DriveStore.update(context) { it.copy(connected = true) }

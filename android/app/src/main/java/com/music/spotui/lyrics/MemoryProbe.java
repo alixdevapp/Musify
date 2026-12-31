@@ -44,7 +44,7 @@ import java.util.Set;
  * value in "arg". The answer goes to the log; longer ones go into a file in the app's external folder.
  */
 public final class MemoryProbe {
-    public static final String ACTION = "app.musicfy.player.MEMORY_PROBE";
+    public static final String ACTION = "app.musify.player.MEMORY_PROBE";
 
     /** Only the shell and the system hold this permission. */
     private static final String SENDER_PERMISSION = "android.permission.DUMP";
@@ -91,7 +91,7 @@ public final class MemoryProbe {
             MAIN.post(() -> execute(operation, tag, argument));
             return;
         }
-        Thread worker = new Thread(() -> execute(operation, tag, argument), "Spotishit-probe");
+        Thread worker = new Thread(() -> execute(operation, tag, argument), "Musify-probe");
         worker.setDaemon(true);
         worker.start();
     }
@@ -105,7 +105,7 @@ public final class MemoryProbe {
             result = "failed " + error;
         }
         long elapsed = SystemClock.elapsedRealtime() - begun;
-        Log.i("SpotishitProbe", operation + " " + tag + " " + result + " elapsedMs=" + elapsed);
+        Log.i("MusifyProbe", operation + " " + tag + " " + result + " elapsedMs=" + elapsed);
     }
 
     private static String answer(String operation, String tag, String argument) throws Exception {

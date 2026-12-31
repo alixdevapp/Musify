@@ -67,7 +67,7 @@ import com.music.spotui.ui.theme.ZiroTextPrimary
 import com.music.spotui.ui.theme.ZiroTextSecondary
 
 /**
- * The note about songs that are not on Spotify: they are part of a playlist in Spotishit, but not
+ * The note about songs that are not on Spotify: they are part of a playlist in Musify, but not
  * in Spotify's own apps. It is shown once, with the first such song that is added on this phone.
  */
 internal object OutsideSongNote {
@@ -76,7 +76,7 @@ internal object OutsideSongNote {
 
     fun setShown(context: Context) = prefs(context).edit().putBoolean(SHOWN, true).apply()
 
-    private fun prefs(context: Context) = context.getSharedPreferences("spotishit_outside_song_note", Context.MODE_PRIVATE)
+    private fun prefs(context: Context) = context.getSharedPreferences("musify_outside_song_note", Context.MODE_PRIVATE)
 
     private const val SHOWN = "shown"
 }
@@ -105,7 +105,7 @@ internal fun OutsideSongBody(song: AddCandidate, connected: Boolean?, onDrive: (
     ) {
         PlacesOf(song)
         Text(
-            Lang.t("Only in Musicfy"),
+            Lang.t("Only in Musify"),
             color = ZiroTextPrimary,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,

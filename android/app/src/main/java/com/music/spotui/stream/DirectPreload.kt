@@ -37,7 +37,7 @@ import java.util.function.BooleanSupplier
  */
 object DirectPreload {
 
-    private const val TAG = "SpotishitDirectPreload"
+    private const val TAG = "MusifyDirectPreload"
 
     /**
      * How long before the end of the current track the next track's Direct asset may be prepared.
@@ -57,7 +57,7 @@ object DirectPreload {
 
     private val TRACK_ID = Regex("[A-Za-z0-9]{22}")
 
-    private val worker = Workers.single("spotishit-direct-preload", Thread.MIN_PRIORITY + 1)
+    private val worker = Workers.single("musify-direct-preload", Thread.MIN_PRIORITY + 1)
 
     /** One preparation check or request at a time. */
     private val pending = AtomicBoolean(false)

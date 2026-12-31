@@ -28,7 +28,7 @@ import com.music.spotui.ui.widget.WidgetControl
 import com.music.spotui.ui.widget.WidgetState
 
 /**
- * The Spotishit tile in Quick Settings. It shows the current song and plays or pauses it.
+ * The Musify tile in Quick Settings. It shows the current song and plays or pauses it.
  *
  * The tile reads the playback state that PlaybackService records for the home screen widgets and
  * sends the same play or pause command a widget sends. While the service runs, the command is
@@ -127,7 +127,7 @@ class PlaybackTileService : TileService() {
     }
 
     private companion object {
-        const val TAG = "SpotishitTile"
+        const val TAG = "MusifyTile"
         const val REQUEST_TOGGLE = 0x5170
     }
 }

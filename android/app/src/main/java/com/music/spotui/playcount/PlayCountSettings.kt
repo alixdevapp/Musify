@@ -15,10 +15,10 @@ import android.content.Context
 
 /**
  * The "Count plays on Spotify" setting. On by default, including for installs that never saw the
- * welcome screen option. Stored in the private `spotishit_playcount` preferences.
+ * welcome screen option. Stored in the private `musify_playcount` preferences.
  */
 object PlayCountSettings {
-    private const val PREFS = "spotishit_playcount"
+    private const val PREFS = "musify_playcount"
     private const val KEY_ENABLED = "enabled"
     private const val KEY_LEAVE_OUT_ADS = "leave_out_ads"
 

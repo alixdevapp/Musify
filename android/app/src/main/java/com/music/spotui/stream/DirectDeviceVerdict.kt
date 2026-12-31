@@ -28,12 +28,12 @@ import android.util.Log
  * [declined] holds from the first refused track on. The app then offers another source beside Direct
  * ([com.music.spotui.youtube.BuiltInYouTube]), so the songs that establish the verdict play as well.
  *
- * The record is kept in the private `spotishit_direct_device` preferences. Rate limits (HTTP 429)
+ * The record is kept in the private `musify_direct_device` preferences. Rate limits (HTTP 429)
  * are not refusals and never count.
  */
 object DirectDeviceVerdict {
-    private const val TAG = "SpotishitDirect"
-    private const val PREFS = "spotishit_direct_device"
+    private const val TAG = "MusifyDirect"
+    private const val PREFS = "musify_direct_device"
     private const val KEY_BUILD = "build"
     private const val KEY_TRACKS = "refused_tracks"
     private const val KEY_UNTIL = "unavailable_until"

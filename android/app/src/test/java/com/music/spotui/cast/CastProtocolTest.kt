@@ -156,10 +156,10 @@ class CastProtocolTest {
 
     @Test
     fun mediaServerHelpersReadHeadersAndMapContentTypes() {
-        val head = "HTTP/1.1 206 Partial Content\r\nContent-Type: audio/x-flac\r\nX-Spotishit-Mime: audio/flac\r\n\r\n"
+        val head = "HTTP/1.1 206 Partial Content\r\nContent-Type: audio/x-flac\r\nX-Musify-Mime: audio/flac\r\n\r\n"
         val parsed = CastMediaServer.parseHead(head.toByteArray())
         assertEquals(206, parsed?.first)
-        assertEquals("audio/flac", parsed?.second?.get("x-spotishit-mime"))
+        assertEquals("audio/flac", parsed?.second?.get("x-musify-mime"))
         assertNull(CastMediaServer.parseHead("garbage".toByteArray()))
         assertEquals("audio/flac", CastMediaServer.castContentType("audio/x-flac"))
         assertEquals("audio/mp4", CastMediaServer.castContentType("audio/x-m4a; codecs=mp4a"))

@@ -16,7 +16,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Checks which radio stream addresses Spotishit accepts and how the radio capability is declared. */
+/** Checks which radio stream addresses Musify accepts and how the radio capability is declared. */
 class RadioUrlPolicyTest {
     @Test
     fun acceptsHttpsStreams() {

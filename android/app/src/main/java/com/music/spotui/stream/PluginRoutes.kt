@@ -25,7 +25,7 @@ import com.music.spotui.plugin.host.PluginHost
 import com.music.spotui.plugin.host.registry.BuiltInProvider
 import com.music.spotui.plugin.host.registry.ProviderCapability
 import com.music.spotui.plugin.host.registry.ProviderDefaults
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -66,7 +66,7 @@ object PluginRoutes {
     }
 
     /** The started host, or null before the plugin host has been initialized in this process. */
-    fun host(): PluginHost? = SpotishitPlugins.host
+    fun host(): PluginHost? = MusifyPlugins.host
 
     /** True when a source other than Direct can stream. */
     fun streamRouted(): Boolean =

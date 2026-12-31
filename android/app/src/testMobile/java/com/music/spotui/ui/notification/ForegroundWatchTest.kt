@@ -265,7 +265,7 @@ class ForegroundWatchTest {
 
     @Test
     fun theFirstSongNamesARestrictionToAListenerWhoWasNeverAsked() {
-        service.getSharedPreferences("spotishit_background_use", 0).edit().clear().commit()
+        service.getSharedPreferences("musify_background_use", 0).edit().clear().commit()
         firstSong(seen = false)
         play(false)
         comeBack()
@@ -282,7 +282,7 @@ class ForegroundWatchTest {
 
     @Test
     fun nobodyIsAskedWithoutARestriction() {
-        service.getSharedPreferences("spotishit_background_use", 0).edit().clear().commit()
+        service.getSharedPreferences("musify_background_use", 0).edit().clear().commit()
         firstSong(seen = false)
         comeBack()
         ForegroundWatch.playbackChanged()

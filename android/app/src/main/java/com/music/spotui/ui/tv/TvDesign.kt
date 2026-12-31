@@ -23,7 +23,7 @@ import com.music.spotui.ui.theme.ZiroTextPrimary
 /**
  * Colour roles for the TV interface.
  *
- * Every role is read from the active Spotishit theme, so a palette, AMOLED mode or Look synced
+ * Every role is read from the active Musify theme, so a palette, AMOLED mode or Look synced
  * from the phone repaints the TV. Text on artwork stays white because it is drawn over photos;
  * text on themed surfaces uses the theme's text roles.
  */
@@ -37,7 +37,7 @@ object TvColors {
     /** Readable content colour to draw on top of [accent]. */
     fun onAccent(): Color = if (AppPalette.luminance() > 0.45f) Color(0xFF0C0F11) else Color.White
 
-    /** Spotishit brand red, taken from the application icon. */
+    /** Musify brand red, taken from the application icon. */
     val brandRed = Color(0xFFE8405F)
 
     /** Deep brand red used for the far end of brand gradients. */

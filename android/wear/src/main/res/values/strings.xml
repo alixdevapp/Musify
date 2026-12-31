@@ -10,8 +10,8 @@
   sponsored by any music streaming service.
 -->
 <resources>
-    <string name="app_name">Musicfy</string>
-    <string name="tile_label">Musicfy</string>
+    <string name="app_name">Musify</string>
+    <string name="tile_label">Musify</string>
     <string name="tile_description">Now playing, and recognize a song</string>
 
     <!-- The texts of the screens. Their translations are generated from the phone app's language tables. -->
@@ -35,11 +35,11 @@
     <string name="repeat_list">List</string>
     <string name="repeat_once">Once</string>
     <string name="repeat_track">Track</string>
-    <string name="your_phone_detail">Musicfy on the phone plays</string>
+    <string name="your_phone_detail">Musify on the phone plays</string>
     <string name="this_watch_detail">Speaker or Bluetooth headphones</string>
     <string name="output_note">The phone sends each song to the watch. Songs that only play through Direct stay on the phone.</string>
-    <string name="waiting_for_phone">Waiting for Musicfy on your phone</string>
-    <string name="open_on_phone">Open Musicfy on your phone</string>
+    <string name="waiting_for_phone">Waiting for Musify on your phone</string>
+    <string name="open_on_phone">Open Musify on your phone</string>
     <string name="phone_not_connected">Phone not connected</string>
     <string name="on_this_watch">On this watch</string>
     <string name="paused_on_watch">Paused on the watch</string>
@@ -54,7 +54,7 @@
     <string name="like">Add to Liked Songs</string>
     <string name="queue">Queue</string>
     <string name="more">More</string>
-    <string name="needs_microphone">Musicfy needs the microphone to hear the song</string>
+    <string name="needs_microphone">Musify needs the microphone to hear the song</string>
     <string name="no_match">No match. Try again closer to the music.</string>
     <string name="looking_it_up">Looking it up…</string>
     <string name="listening">Listening…</string>
@@ -65,5 +65,5 @@
     <string name="microphone_not_allowed">The microphone is not allowed</string>
     <string name="microphone_not_available">The microphone is not available</string>
     <string name="phone_no_answer">The phone did not answer</string>
-    <string name="open_app">Open Musicfy</string>
+    <string name="open_app">Open Musify</string>
 </resources>

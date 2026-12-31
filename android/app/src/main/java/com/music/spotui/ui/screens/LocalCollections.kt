@@ -186,7 +186,7 @@ internal data class LocalSort(val field: LocalSortField, val descending: Boolean
 
 /** Remembers the sort choice of each list kept on the phone, beside the playlists' choices. */
 internal object LocalSortStore {
-    private const val PREFS = "spotishit_playlist_sort"
+    private const val PREFS = "musify_playlist_sort"
 
     /** Returns the sort saved for the list [id], or Recently added. */
     fun load(context: Context, id: String): LocalSort {

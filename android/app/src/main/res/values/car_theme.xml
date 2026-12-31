@@ -6,7 +6,7 @@
      the listener's own palette where the host accepts custom colours (see auto/CarStyle.kt). -->
 <resources>
     <!-- Read by the Car App Library host through the androidx.car.app.theme meta-data. -->
-    <style name="SpotishitCarAppTheme">
+    <style name="MusifyCarAppTheme">
         <item name="carColorPrimary">#BBA5FF</item>
         <item name="carColorPrimaryDark">#BBA5FF</item>
         <item name="carColorSecondary">#F397CB</item>
@@ -15,7 +15,7 @@
 
     <!-- Read by Android Auto for the media library screens through the
          com.google.android.gms.car.application.theme meta-data. -->
-    <style name="SpotishitCarMediaTheme">
+    <style name="MusifyCarMediaTheme">
         <item name="android:colorPrimaryDark">#10101C</item>
         <item name="android:colorAccent">#BBA5FF</item>
     </style>

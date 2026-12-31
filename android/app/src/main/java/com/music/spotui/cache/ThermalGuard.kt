@@ -21,7 +21,7 @@ import androidx.core.content.ContextCompat
  * Lets the app do less while Android reports that the phone is hot.
  *
  * Android publishes a thermal status from none to shutdown. With "Cool down when the phone is hot"
- * on (the default), Spotishit maps it to a heat level that [BackgroundBudget] and the moving
+ * on (the default), Musify maps it to a heat level that [BackgroundBudget] and the moving
  * backgrounds read:
  *
  * - [WARM] (moderate): no history-based predictions, whole-song or library caching, and the
@@ -34,7 +34,7 @@ import androidx.core.content.ContextCompat
  * for [SNAPSHOT_MS]; a listener registered by [install] drops the cache when the status changes.
  */
 object ThermalGuard {
-    private const val TAG = "SpotishitThermal"
+    private const val TAG = "MusifyThermal"
 
     /** The preference in `settings_prefs`; on unless the user turned it off. */
     const val KEY = "thermal_cool_down"
@@ -69,7 +69,7 @@ object ThermalGuard {
         else -> NONE
     }
 
-    /** Whether the user lets Spotishit cool down when the phone is hot. */
+    /** Whether the user lets Musify cool down when the phone is hot. */
     @JvmStatic
     fun enabled(context: Context): Boolean = runCatching {
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, true)

@@ -27,7 +27,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * A file or folder that Spotishit keeps in Google Drive. [marks] are the app's own properties of it,
+ * A file or folder that Musify keeps in Google Drive. [marks] are the app's own properties of it,
  * [description] is the text the listener reads next to it and [folder] the folder it lies in.
  */
 internal class DriveFile(
@@ -81,7 +81,7 @@ internal class DriveException(val reason: Reason, message: String) : IOException
 }
 
 /**
- * Requests to the Google Drive service (version 3 of its public API) for the files that Spotishit
+ * Requests to the Google Drive service (version 3 of its public API) for the files that Musify
  * created itself. The access asked for covers nothing else in the account.
  *
  * Every call blocks and belongs on a background thread. [token] gives the access token for a

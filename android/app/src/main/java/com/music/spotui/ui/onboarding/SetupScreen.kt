@@ -85,7 +85,7 @@ import com.music.spotui.local.LocalLibraryStore
 import com.music.spotui.modes.AppModes
 import com.music.spotui.plugin.host.registry.ProviderCapability
 import com.music.spotui.plugin.host.registry.ProviderDefaults
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.Controls
 import com.music.spotui.stream.Lang
 import com.music.spotui.ui.extensions.ExtensionIcon
@@ -98,7 +98,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
-private const val TAG = "SpotishitSetup"
+private const val TAG = "MusifySetup"
 
 /** The sources prepared by setup for the standard tiers, in the order saved for them. */
 private val DEFAULT_SOURCES = listOf(
@@ -329,7 +329,7 @@ private suspend fun runSetup(
     if (spotify) {
         // Wait briefly for the plugin host, which starts with the application.
         withTimeoutOrNull(6_000) {
-            while (SpotishitPlugins.host == null) delay(100)
+            while (MusifyPlugins.host == null) delay(100)
         }
         runCatching { store.setAllowHostAccounts(true) }
         runCatching { store.refreshCatalog(force = false) }
@@ -403,7 +403,7 @@ private suspend fun installExtension(store: ExtensionStore, task: SetupTask): Bo
  * saved order keep their place after the default ones.
  */
 private fun applyDefaultOrder(): Boolean {
-    val ordering = SpotishitPlugins.host?.orderingStore ?: return false
+    val ordering = MusifyPlugins.host?.orderingStore ?: return false
     for (capability in listOf(ProviderCapability.STREAM, ProviderCapability.DOWNLOAD)) {
         val existing = ordering.getPreferredOrder(capability).orEmpty()
         val full = DEFAULT_PLAY_ORDER + existing.filter { it !in DEFAULT_PLAY_ORDER }

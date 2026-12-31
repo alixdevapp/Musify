@@ -225,7 +225,7 @@ class InsertedAdsJobTest {
 
     /** Waits until the check of [episodeId] stored its result, which is its last step. */
     private fun awaitStored(episodeId: String) {
-        val prefs = context.getSharedPreferences("spotishit_inserted_ad_results", Context.MODE_PRIVATE)
+        val prefs = context.getSharedPreferences("musify_inserted_ad_results", Context.MODE_PRIVATE)
         val until = System.currentTimeMillis() + 60_000L
         while (prefs.getString(episodeId, null) == null) {
             assertTrue("no result stored for $episodeId", System.currentTimeMillis() < until)

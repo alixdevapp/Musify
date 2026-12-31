@@ -88,7 +88,7 @@ object AlacToFlac {
                     sampleRate = config.sampleRate,
                     channels = config.channels,
                     bitsPerSample = config.bits,
-                    vendor = "Musicfy (from ALAC)",
+                    vendor = "Musify (from ALAC)",
                     comments = tags.comments,
                     pictures = listOfNotNull(tags.cover),
                 )

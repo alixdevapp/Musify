@@ -84,7 +84,7 @@ class MainActivity : ComponentActivity() {
     /** Incoming `.sxt` or `spotishit://extension/<id>` intent consumed by [App]. */
     private val externalExtensionIntent = mutableStateOf<Intent?>(null)
 
-    /** Incoming `spotishit://tv-pair?...` QR link scanned on Mobile and consumed by [App]. */
+    /** Incoming `musify://tv-pair?...` QR link scanned on Mobile and consumed by [App]. */
     private val tvPairUri = mutableStateOf<String?>(null)
 
     private var tvModeActive = false
@@ -104,7 +104,7 @@ class MainActivity : ComponentActivity() {
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { requestSavedMusicAccess() }
 
     private fun requestSavedMusicAccess() {
-        val prefs = getSharedPreferences("spotishit_music_folder", MODE_PRIVATE)
+        val prefs = getSharedPreferences("musify_music_folder", MODE_PRIVATE)
         if (LocalLibraryStore.hasAudioPermission(this) || prefs.getBoolean("asked_audio_access", false)) return
         prefs.edit().putBoolean("asked_audio_access", true).apply()
         savedMusicPermission.launch(LocalLibraryStore.audioPermission())
@@ -268,7 +268,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         SpicyPerformance.foreground(true)
         super.onStart()
-        // The battery saving modes hold the display at 60 Hz while Spotishit is in front.
+        // The battery saving modes hold the display at 60 Hz while Musify is in front.
         com.music.spotui.power.PowerMode.applyWindow(this)
         ForegroundTrim.started(this)
         SpotifyWebPlayer.onHostStarted(this)
@@ -355,7 +355,7 @@ class MainActivity : ComponentActivity() {
     private fun extractTvPairUri(intent: Intent?): String? {
         if (intent?.action != Intent.ACTION_VIEW) return null
         val data = intent.data ?: return null
-        if (data.scheme.equals("spotishit", ignoreCase = true) &&
+        if (data.scheme.equals("musify", ignoreCase = true) &&
             data.host.equals("tv-pair", ignoreCase = true)
         ) {
             return data.toString()

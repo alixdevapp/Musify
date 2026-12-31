@@ -144,7 +144,7 @@ import java.time.Instant
 import java.time.ZoneId
 
 // Fixed brand colours. They are written as literals so the colour theme does not remap them:
-// the red matches the Spotishit TV badge in the profile sidebar and the mirror-ball logo, and the
+// the red matches the Musify TV badge in the profile sidebar and the mirror-ball logo, and the
 // other colours match the badges used on the Settings pages.
 private val TvRed = Color(0xFFE5484D)
 private val TvRedDeep = Color(0xFFB4232B)
@@ -155,7 +155,7 @@ private val Green = Color(0xFF22A861)
 private val Amber = Color(0xFFE0A100)
 
 /**
- * Mobile companion screen for Spotishit TV, opened from the profile sidebar. It has three
+ * Mobile companion screen for Musify TV, opened from the profile sidebar. It has three
  * layouts: a pairing guide when no TV is linked, the linked TVs with Play on TV and Sync when one
  * or more are linked, and a now-playing view while a TV is the playback output. Pairing works by
  * QR code or 6-digit code, and the sync switches choose what is sent to the TV (account session,
@@ -198,7 +198,7 @@ fun TvCompanionScreen(
     }
     val brand = remember {
         runCatching {
-            context.assets.open("settings/spotishit.webp").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
+            context.assets.open("settings/musify.webp").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
         }.getOrNull()
     }
     val castingTv = pairedTvs.firstOrNull { it.pairId == activePairId }
@@ -227,7 +227,7 @@ fun TvCompanionScreen(
         if (busy) return
         scope.launch {
             busy = true
-            statusMessage = Lang.format("Connecting to {} and syncing your Musicfy setup…", uri.tvName)
+            statusMessage = Lang.format("Connecting to {} and syncing your Musify setup…", uri.tvName)
             statusIsError = false
             val res = PhoneCompanionServer.pairByQr(context, uri)
             res.fold(
@@ -381,7 +381,7 @@ fun TvCompanionScreen(
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
                 }
                 Text(
-                    "Musicfy TV",
+                    "Musify TV",
                     color = Color.White,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Black,
@@ -539,7 +539,7 @@ private fun WifiChip(localIp: String?) {
 }
 
 /**
- * A drawn TV showing the Spotishit mirror ball, with rings that ripple out from it. The ripples
+ * A drawn TV showing the Musify mirror ball, with rings that ripple out from it. The ripples
  * are slower and fainter until a TV is linked.
  */
 @Composable
@@ -580,7 +580,7 @@ private fun TvHero(brand: ImageBitmap?, linked: Boolean) {
             if (brand != null) {
                 Image(
                     bitmap = brand,
-                    contentDescription = "Musicfy logo",
+                    contentDescription = "Musify logo",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(76.dp)
@@ -821,7 +821,7 @@ private fun LinkPanel(
                     .background(ZiroSurface)
                     .padding(horizontal = 16.dp, vertical = 8.dp),
             ) {
-                PairStep(1, "Open Musicfy on your TV", last = false)
+                PairStep(1, "Open Musify on your TV", last = false)
                 PairStep(2, "Scan the code it shows", last = false)
                 PairStep(3, "Your setup comes along", last = true)
             }

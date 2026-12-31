@@ -37,7 +37,7 @@ class SeenCoversTest {
         val large = "ab67616d0000b273"
         val parts = listOf(one, two, one, two)
         val service = "https://mosaic.scdn.co/300/" + parts.joinToString("") { small + it }
-        val drawn = "spotishit-mosaic:" + parts.joinToString("|") { "https://i.scdn.co/image/$large$it" }
+        val drawn = "musify-mosaic:" + parts.joinToString("|") { "https://i.scdn.co/image/$large$it" }
         val other = "https://mosaic.scdn.co/640/" + parts.reversed().joinToString("") { large + it }
         assertEquals(SeenCovers.picture(service), SeenCovers.picture(drawn))
         assertEquals(parts.joinToString(""), SeenCovers.picture(service))

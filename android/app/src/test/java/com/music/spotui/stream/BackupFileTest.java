@@ -167,7 +167,7 @@ public class BackupFileTest {
         waitUntil(page::isFinishing);
         String saved = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
         JSONObject backup = new JSONObject(saved);
-        JSONObject sound = backup.getJSONObject("files").getJSONObject("spotishit_sound");
+        JSONObject sound = backup.getJSONObject("files").getJSONObject("musify_sound");
         assertEquals("saved", sound.getJSONObject("probe").getString("v"));
     }
 

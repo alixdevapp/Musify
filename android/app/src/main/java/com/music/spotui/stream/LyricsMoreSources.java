@@ -580,7 +580,7 @@ public final class LyricsMoreSources {
 
     /**
      * The name matcher that BiniLyrics offered, which now answers from lrc.red's own address
-     * (the BiniLyrics address forwards there). Spotishit already asks lrc.red by recording code, so
+     * (the BiniLyrics address forwards there). Musify already asks lrc.red by recording code, so
      * a match with that same code is left to that lookup; this finds the files the catalogue lists
      * under another release of the song, such as the single when the album copy is playing.
      */

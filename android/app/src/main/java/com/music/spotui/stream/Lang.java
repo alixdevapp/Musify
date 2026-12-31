@@ -177,14 +177,14 @@ public final class Lang {
     private static final int MOST_MISSES = 5000;
     private static final int LONGEST_MISS = 300;
     private static final Set<String> MISSES = Collections.synchronizedSet(new HashSet<>());
-    private static final ExecutorService WRITER = Workers.single("spotishit-lang-misses");
+    private static final ExecutorService WRITER = Workers.single("musify-lang-misses");
 
     private Lang() {}
 
     // ---- The chosen language ----
 
     static SharedPreferences prefs(Context c) {
-        return c.getSharedPreferences("spotishit_language", 0);
+        return c.getSharedPreferences("musify_language", 0);
     }
 
     private static Context appOf(Context c) {

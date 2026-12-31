@@ -39,7 +39,7 @@ import java.io.FileNotFoundException
  * The file is read once, on the first [load]; without a file nothing is held and nothing is done.
  */
 object Additions {
-    private const val TAG = "SpotishitAdditions"
+    private const val TAG = "MusifyAdditions"
     private const val FILE = "playlist-additions.json"
 
     private val held = MutableStateFlow<Map<String, List<Addition>>>(emptyMap())

@@ -55,7 +55,7 @@ final class ProtectedDiagnostics {
     };
 
     private static final Object WRITE_LOCK = new Object();
-    private static final ScheduledExecutorService WRITER = Workers.timer("spotishit-protected-diag", Thread.MIN_PRIORITY);
+    private static final ScheduledExecutorService WRITER = Workers.timer("musify-protected-diag", Thread.MIN_PRIORITY);
     private static final SimpleDateFormat TIMESTAMP_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS'Z'", Locale.US);
 
     static {
@@ -594,7 +594,7 @@ final class ProtectedDiagnostics {
             ? attemptReport.toString()
             : ProtectedLogText.concise(journal.isEmpty() ? "No detailed logs yet." : journal.toString());
         String previousAttempt = previousAttemptReport != null ? previousAttemptReport.toString() : "None";
-        return "Musicfy native protected logs " + RELEASE
+        return "Musify native protected logs " + RELEASE
             + "\nAndroid API=" + Build.VERSION.SDK_INT + " manufacturer=" + Build.MANUFACTURER + " model=" + Build.MODEL
             + "\nNative route enabled=" + enabled
             + "\nLast crash=" + (lastCrash != null ? lastCrash : "None recorded")

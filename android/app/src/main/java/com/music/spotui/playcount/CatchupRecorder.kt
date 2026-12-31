@@ -17,7 +17,7 @@ import java.util.Locale
 import java.util.UUID
 
 /**
- * Follows every listen in Spotishit for Spotify Catchup: which parts of the track were heard, and how
+ * Follows every listen in Musify for Spotify Catchup: which parts of the track were heard, and how
  * long the hidden page played the same song. When the listen ends, [CatchupRules.decide] keeps it
  * only if Spotify did not receive it. The listen in progress is saved every few seconds, so a listen
  * survives the end of the process and is continued, not counted twice, when the same song resumes.
@@ -92,7 +92,7 @@ internal class CatchupRecorder(private val host: CatchupHost, private val sender
     }
 
     /**
-     * A tick of Spotishit's player, reported by [SongMirror.onLocal] before it acts on it.
+     * A tick of Musify's player, reported by [SongMirror.onLocal] before it acts on it.
      * [trackId] is the Spotify track playing (null for other content), [skipReason] why the mirror
      * does not count it (null when it does), [restarted] whether the same track began again,
      * [pageCounting] whether the hidden page plays this very track right now, [pageStarting]
@@ -122,7 +122,7 @@ internal class CatchupRecorder(private val host: CatchupHost, private val sender
             listen = null
             finish(current)
         }
-        // Once Spotishit has been quiet for a while, waiting plays may go out.
+        // Once Musify has been quiet for a while, waiting plays may go out.
         if (wasPlaying && !playing) sender.onLocalStopped()
         if (!active || trackId == null) {
             host.publish()
@@ -202,10 +202,10 @@ internal class CatchupRecorder(private val host: CatchupHost, private val sender
     }
 
     /**
-     * A tick of Spotishit's player while "Count plays on Spotify" is off. Every listen would then
+     * A tick of Musify's player while "Count plays on Spotify" is off. Every listen would then
      * be excluded (the reason "setting off" is not one Catchup sends later), so no listen is kept
      * and no song details are looked up. Only what a catch-up needs from the player is followed:
-     * a running catch-up waits while Spotishit plays, and waiting plays may go out once Spotishit
+     * a running catch-up waits while Musify plays, and waiting plays may go out once Musify
      * has been quiet. A listen still open from before the setting changed ends as excluded.
      */
     fun onLocalUncounted(playing: Boolean) {
@@ -336,7 +336,7 @@ internal class CatchupRecorder(private val host: CatchupHost, private val sender
 
         /**
          * Most page time credited for one Connect sample when the page did not already play at the
-         * previous sample. While the page holds playback, Connect samples Spotishit's player every
+         * previous sample. While the page holds playback, Connect samples Musify's player every
          * second, so the page started at most that long before; when it played at both samples, the
          * song's progress between them is credited, however far apart they were.
          */

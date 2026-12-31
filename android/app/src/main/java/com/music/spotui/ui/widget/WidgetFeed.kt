@@ -43,7 +43,7 @@ internal data class WidgetSection(val key: String, val title: String, val items:
  * Nothing here makes a network request; the Home feed is saved when the app loads it.
  */
 internal object WidgetFeed {
-    private const val TAG = "SpotishitWidgets"
+    private const val TAG = "MusifyWidgets"
 
     const val KEY_PICKS = "picks"
     const val KEY_MIX = "mix"
@@ -75,7 +75,7 @@ internal object WidgetFeed {
      * Writes the account rows in the order they arrive, away from the caller's thread, because
      * the callers (the Home feed and Library screens) may run on the main thread.
      */
-    private val writer = Workers.single("spotishit-widget-rows")
+    private val writer = Workers.single("musify-widget-rows")
 
     /** Waits until the account row writes queued so far are done; for tests. */
     internal fun awaitWritesForTest() {
@@ -104,7 +104,7 @@ internal object WidgetFeed {
                         true
                     }
                 }
-                if (changed) SpotishitWidgets.feedChanged(app)
+                if (changed) MusifyWidgets.feedChanged(app)
             }.onFailure { Log.w(TAG, "The Home feed could not be saved for the widgets", it) }
         }
     }
@@ -141,7 +141,7 @@ internal object WidgetFeed {
             }
             // The covers of the previous account's rows and shortcuts go with them.
             WidgetArt.forgetCovers(context)
-            if (removed) SpotishitWidgets.feedChanged(context)
+            if (removed) MusifyWidgets.feedChanged(context)
         }.onFailure { Log.w(TAG, "The account rows could not be removed from the widgets", it) }
     }
 

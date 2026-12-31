@@ -34,7 +34,7 @@ import java.util.concurrent.locks.ReentrantLock
 import java.util.concurrent.locks.ReentrantReadWriteLock
 
 /**
- * Disk cache of the image loader whose index can be closed while Spotishit is hidden.
+ * Disk cache of the image loader whose index can be closed while Musify is hidden.
  *
  * Entries are stored exactly as by the image loader's default disk cache: the same directory,
  * journal format and keys, so the covers already on disk stay cached. The size limit is the image
@@ -215,7 +215,7 @@ class ImageDiskCache internal constructor(
     }
 
     companion object {
-        private const val TAG = "SpotishitImages"
+        private const val TAG = "MusifyImages"
 
         /** The default cache's journal version and value count; both must match to read it. */
         private const val APP_VERSION = 1

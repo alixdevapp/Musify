@@ -118,7 +118,7 @@ internal class SharedFetch<T>(
         const val REUSE_MS = 15_000L
 
         /** Releases finished results once their reuse time is over. */
-        private val expiry = Workers.timer("spotishit-shared-fetch")
+        private val expiry = Workers.timer("musify-shared-fetch")
 
         private fun scheduleExpiry(delayMs: Long, action: () -> Unit) {
             runCatching { expiry.schedule(Runnable { action() }, delayMs, TimeUnit.MILLISECONDS) }

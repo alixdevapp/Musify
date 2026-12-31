@@ -80,7 +80,7 @@ data class LikeEntry(
 object LikeQueue {
 
     private const val TAG = "LikeQueue"
-    private const val PREFS = "spotishit_like_queue"
+    private const val PREFS = "musify_like_queue"
     private const val KEY = "entries"
 
     /** Set in the same write as the entries moved from the earlier queue (see [migrate]); kept for good. */
@@ -90,7 +90,7 @@ object LikeQueue {
     private const val SEEN = "seen"
 
     /** The preference file and keys of the queue of earlier test builds, read by [migrate]. */
-    private const val OLD_PREFS = "spotishit_offline_likes"
+    private const val OLD_PREFS = "musify_offline_likes"
     private const val OLD_KEY = "queue"
     private const val OLD_IDS = "identities"
 
@@ -154,7 +154,7 @@ object LikeQueue {
     @Volatile private var activeOwner = ""
 
     /** Writes taps, one at a time and in the order of the taps (see [put]). */
-    internal var writer: Executor = Workers.single("spotishit-like-queue")
+    internal var writer: Executor = Workers.single("musify-like-queue")
 
     /** The clock of waits; tests replace it. */
     @Volatile internal var clock: () -> Long = System::currentTimeMillis

@@ -25,9 +25,9 @@ sealed class Routes(
     val route : String,
     @DrawableRes val openIcon : Int = icon,
 ) {
-    object Home : Routes(R.drawable.spotishit_tab_home, "Home", "home", R.drawable.spotishit_tab_home_on)
-    object Search : Routes(R.drawable.spotishit_tab_search, "Search", "search")
-    object Library : Routes(R.drawable.spotishit_tab_library, "Library", "library")
+    object Home : Routes(R.drawable.musify_tab_home, "Home", "home", R.drawable.musify_tab_home_on)
+    object Search : Routes(R.drawable.musify_tab_search, "Search", "search")
+    object Library : Routes(R.drawable.musify_tab_library, "Library", "library")
     object Album : Routes(0, "Album", "album")
     object Player : Routes(0, "Player", "player")
     object Artist : Routes(0, "Artist", "artist")
@@ -38,8 +38,8 @@ sealed class Routes(
     object Show : Routes(0, "Show", "show")
     object Episode : Routes(0, "Episode", "episode")
     object Audiobook : Routes(0, "Audiobook", "audiobook")
-    object Liked : Routes(R.drawable.spotishit_tab_liked, "Liked", "liked", R.drawable.spotishit_tab_liked_on)
-    object Downloads : Routes(R.drawable.spotishit_tab_downloads, "Downloads", "downloads")
+    object Liked : Routes(R.drawable.musify_tab_liked, "Liked", "liked", R.drawable.musify_tab_liked_on)
+    object Downloads : Routes(R.drawable.musify_tab_downloads, "Downloads", "downloads")
     object Cached : Routes(0, "Cached", "cached")
     object Category : Routes(0, "Category", "category")
     object Login : Routes(0, "Login", "login")
@@ -51,18 +51,18 @@ sealed class Routes(
     object Bedtime : Routes(0, "Bedtime", "bedtime")
     object Drive : Routes(0, "Google Drive", "drive")
     object DriveSongs : Routes(0, "Google Drive", "drive-songs")
-    object Settings : Routes(R.drawable.spotishit_tab_settings, "Settings", "settings")
-    object History : Routes(R.drawable.spotishit_tab_history, "History", "history")
+    object Settings : Routes(R.drawable.musify_tab_settings, "Settings", "settings")
+    object History : Routes(R.drawable.musify_tab_history, "History", "history")
     object Replay : Routes(0, "Replay", "replay")
     object Catchup : Routes(0, "Spotify Catchup", com.music.spotui.playcount.SpotifyCatchup.CATCHUP_ROUTE)
     object Radio : Routes(0, "Radio", "radio")
     object Servers : Routes(0, "Your servers", "servers")
     object Previews : Routes(0, "Previews", "previews")
     object Extensions : Routes(0, "Extensions", "extensions")
-    object TvCompanion : Routes(0, "Musicfy TV", "tv_companion")
+    object TvCompanion : Routes(0, "Musify TV", "tv_companion")
 }
 
-/** Builds a Spotishit TV companion route, optionally carrying a scanned `spotishit://tv-pair` URI. */
+/** Builds a Musify TV companion route, optionally carrying a scanned `musify://tv-pair` URI. */
 fun tvCompanionRoute(pairUri: String = ""): String =
     if (pairUri.isBlank()) Routes.TvCompanion.route
     else "${Routes.TvCompanion.route}?pairUri=${android.net.Uri.encode(pairUri)}"

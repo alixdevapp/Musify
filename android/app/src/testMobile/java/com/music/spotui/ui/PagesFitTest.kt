@@ -99,8 +99,8 @@ class PagesFitTest {
         id = 7, title = "A title that is much longer than the row of this page has room for", album = "Album",
         singer = "An artist with a long name, Another artist", coverUri = "", url = "spotify:track:1", durationMs = 200_000,
     )
-    private val nowPlaying = app.getSharedPreferences("spotishit_now", 0)
-    private val bottomBar = app.getSharedPreferences("spotishit_controls", 0)
+    private val nowPlaying = app.getSharedPreferences("musify_now", 0)
+    private val bottomBar = app.getSharedPreferences("musify_controls", 0)
     private val output = flow<String?>(TvCast, "_activeName")
     private val issues = flow<List<ExtensionIssues.Issue>>(ExtensionIssues, "dots")
     private val catchup = flow<SpotifyCatchup.Snapshot>(SpotifyCatchup, "_state")
@@ -227,7 +227,7 @@ class PagesFitTest {
         val panel: @Composable (ComponentActivity) -> Unit = {
             SpotuiProfileHub(AccountModel(name = "A listener", plan = "Premium"), {}, {}, {}, {}, {}, {}, {}, Modifier.fillMaxWidth(0.92f))
         }
-        val titles = listOf("Musicfy TV", "Extensions", "Spotify Catchup", "Listening history")
+        val titles = listOf("Musify TV", "Extensions", "Spotify Catchup", "Listening history")
         for (language in listOf("en", "de")) SourceLanguageTables.inLanguage(app, language) {
             for ((width, text) in listOf(300 to 1f, 360 to 1f, 360 to 1.3f, 411 to 2f)) {
                 val cut = PhoneWindow(width, 800, text).open(panel) { shortened() }

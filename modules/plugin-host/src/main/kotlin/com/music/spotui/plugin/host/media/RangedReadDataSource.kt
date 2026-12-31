@@ -177,7 +177,7 @@ class RangedReadDataSource(
     }
 
     companion object {
-        private const val TAG = "SpotishitYouTube"
+        private const val TAG = "MusifyYouTube"
 
         /** Enough to recover from a short range, not enough to wait on a server that sends nothing. */
         private const val MAX_EMPTY_RANGES = 3

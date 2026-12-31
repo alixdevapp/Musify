@@ -115,7 +115,7 @@ fun LikedSongsScreen(navController: NavController) {
     LaunchedEffect(songs.isNotEmpty()) {
         if (songs.isNotEmpty()) {
             val elapsed = (SystemClock.elapsedRealtime() - openedAt).coerceAtLeast(0L)
-            Log.i("SpotishitCache", "LikedSongsScreen rows visible: count=${songs.size} openToRowsMs=$elapsed")
+            Log.i("MusifyCache", "LikedSongsScreen rows visible: count=${songs.size} openToRowsMs=$elapsed")
         }
     }
     KeepLikedSongsRead(model, liked, view.filtering)

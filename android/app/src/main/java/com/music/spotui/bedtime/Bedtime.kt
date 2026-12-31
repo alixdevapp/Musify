@@ -72,9 +72,9 @@ data class BedtimePlan(
     }
 }
 
-/** The bedtime the listener set (`spotishit_bedtime`). [BedtimeJobs] does the work of the night. */
+/** The bedtime the listener set (`musify_bedtime`). [BedtimeJobs] does the work of the night. */
 object Bedtime {
-    const val PREFS = "spotishit_bedtime"
+    const val PREFS = "musify_bedtime"
     private const val ASKED = "asked"
     private const val DAY_MS = 24 * 60 * 60_000L
 

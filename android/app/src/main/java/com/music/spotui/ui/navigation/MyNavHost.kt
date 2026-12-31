@@ -46,7 +46,7 @@ import com.music.spotui.library.ServersScreen
 import com.music.spotui.local.LocalGroup
 import com.music.spotui.modes.AppModes
 import com.music.spotui.playcount.CatchupScreen
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.preview.PlaylistPreviews
 import com.music.spotui.preview.PreviewScreen
 import com.music.spotui.radio.RadioScreen
@@ -563,7 +563,7 @@ private fun NavGraphBuilder.extensions(nav: NavHostController, bars: BarsOverPag
     composable("${Routes.Extensions.route}/{pluginId}/approve") { entry ->
         bars.Show()
         val id = entry.arguments?.getString("pluginId").orEmpty()
-        val host = SpotishitPlugins.host
+        val host = MusifyPlugins.host
         if (host != null) {
             val approval = remember(host) { PluginApprovalStateHolder(host.catalog, host.trustStore) }
             PluginApprovalScreen(
@@ -577,7 +577,7 @@ private fun NavGraphBuilder.extensions(nav: NavHostController, bars: BarsOverPag
     composable("${Routes.Extensions.route}/{pluginId}/dangerous") { entry ->
         bars.Show()
         val id = entry.arguments?.getString("pluginId").orEmpty()
-        val host = SpotishitPlugins.host
+        val host = MusifyPlugins.host
         if (host != null) {
             val dangerous = remember(host) {
                 DangerousModeStateHolder(host.catalog, host.trustStore, host.dangerousModeControl())

@@ -30,7 +30,7 @@ import java.util.concurrent.ExecutorService;
 /** Frees the drawing caches of the render thread by drawing two small frames outside of any window. */
 final class RendererTrim {
     private static final String LOG_TAG = "SpicyMemory";
-    private static final ExecutorService WORK = Workers.single("spotishit-renderer-trim");
+    private static final ExecutorService WORK = Workers.single("musify-renderer-trim");
 
     private RendererTrim() {}
 
@@ -90,7 +90,7 @@ final class RendererTrim {
             reader = ImageReader.newInstance(1, 1, PixelFormat.RGBA_8888, 2,
                     HardwareBuffer.USAGE_GPU_COLOR_OUTPUT | HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE);
             renderer = new HardwareRenderer();
-            node = new RenderNode("SpotishitTrim");
+            node = new RenderNode("MusifyTrim");
             node.setPosition(0, 0, 1, 1);
             RecordingCanvas canvas = node.beginRecording();
             canvas.drawColor(0xff000000);

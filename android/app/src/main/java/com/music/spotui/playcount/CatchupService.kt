@@ -86,8 +86,8 @@ class CatchupService : Service() {
     }
 
     companion object {
-        private const val TAG = "SpotishitCatchup"
-        private const val CHANNEL_ID = "spotishit_catchup"
+        private const val TAG = "MusifyCatchup"
+        private const val CHANNEL_ID = "musify_catchup"
         private const val NOTIFICATION_ID = 0x43A7
         private const val ACTION_STOP = "com.music.spotui.playcount.CATCHUP_STOP"
         private const val ACTION_PAUSE = "com.music.spotui.playcount.CATCHUP_PAUSE"

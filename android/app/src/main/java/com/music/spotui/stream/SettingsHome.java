@@ -59,7 +59,7 @@ import java.util.Set;
  * The Settings screen. Every page has a large title, then short rows in rounded groups on a true
  * black background ({@link SettingsKit}); a row shows its current value on the right and opens a
  * page, a studio or a choice. The home lists Appearance, Sound, Playback, Controls and Data and
- * storage, then Language and About. The account page, Extensions and Spotishit TV are reached from
+ * storage, then Language and About. The account page, Extensions and Musify TV are reached from
  * the profile sidebar; without the Spotify screens the first two are rows here. Each page remembers
  * how far it was scrolled, so Back returns to the same place in the list, and every page change uses
  * the same short slide.
@@ -415,7 +415,7 @@ public final class SettingsHome {
     }
 
     /**
-     * Leaving for another screen (Extensions, Spotishit TV, Customize) keeps the place in the page.
+     * Leaving for another screen (Extensions, Musify TV, Customize) keeps the place in the page.
      */
     private void keepPlace() {
         SCROLLS.put(current, scroll.getScrollY());
@@ -635,7 +635,7 @@ public final class SettingsHome {
     /** The release name from the bundled release file, or an empty string. */
     private String versionName() {
         try (BufferedReader release = new BufferedReader(new InputStreamReader(
-                context.getAssets().open("spotishit-release"), StandardCharsets.UTF_8))) {
+                context.getAssets().open("musify-release"), StandardCharsets.UTF_8))) {
             String line = release.readLine();
             return line == null ? "" : line.trim();
         } catch (Exception ignored) {

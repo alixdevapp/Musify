@@ -18,11 +18,11 @@ import java.util.Locale
 /**
  * The name this phone or TV shows in other Spotify apps' device lists: the device name the owner
  * set in the system settings (for example "Galaxy A17"), else the maker and model. Several
- * phones and TVs running Spotishit on one account can then be told apart (GitHub issue 4).
+ * phones and TVs running Musify on one account can then be told apart (GitHub issue 4).
  */
 object ConnectDeviceName {
 
-    private const val FALLBACK = "Musicfy"
+    private const val FALLBACK = "Musify"
     private const val MAX_LENGTH = 64
 
     @JvmStatic

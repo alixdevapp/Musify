@@ -26,7 +26,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * The capabilities of the network Spotishit's connections use, as Android reports them, with one
+ * The capabilities of the network Musify's connections use, as Android reports them, with one
  * correction.
  *
  * A VPN stays connected when the Wi-Fi or mobile network that carried it is gone, for example in
@@ -45,7 +45,7 @@ object ActiveNetwork {
     private const val ADDRESS = "https://api.spotify.com/"
 
     private val main = Handler(Looper.getMainLooper())
-    private val worker = Workers.pool("Spotishit-vpn-check", 2)
+    private val worker = Workers.pool("Musify-vpn-check", 2)
     private val listeners = CopyOnWriteArrayList<Runnable>()
 
     /** The VPN the answer below belongs to, or null while the active network names a transport of its own. */

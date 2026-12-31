@@ -112,7 +112,7 @@ data class TransitionTiming(
  * [com.music.spotui.stream.CrossfadeStart] (volumes, filters, the incoming start) and by
  * [com.music.spotui.audio.CrossfadeFilterAudioProcessor] (echo and tape stop).
  *
- * The choices are kept in the `spotishit_sound` preferences: `xf_style` (style id) and
+ * The choices are kept in the `musify_sound` preferences: `xf_style` (style id) and
  * `xf_tempo` (tempo match). Before `xf_style` existed, DJ mode (`crossfade_dj_mode` in
  * `settings_prefs`) chose the filter blend, so that setting still selects [TransitionStyle.FILTER]
  * until a style is picked.
@@ -162,7 +162,7 @@ object Transitions {
     /** Reads the stored choices. Called whenever the sound settings are reloaded. */
     @JvmStatic
     fun refresh(context: Context) {
-        val prefs = context.getSharedPreferences("spotishit_sound", 0)
+        val prefs = context.getSharedPreferences("musify_sound", 0)
         val stored = TransitionStyle.of(prefs.getString(PREF_STYLE, null))
         style = stored ?: when {
             context.getSharedPreferences("settings_prefs", 0).getBoolean("crossfade_dj_mode", false) -> TransitionStyle.FILTER
@@ -178,7 +178,7 @@ object Transitions {
 
     @JvmStatic
     fun setStyle(context: Context, value: TransitionStyle) {
-        context.getSharedPreferences("spotishit_sound", 0).edit().putString(PREF_STYLE, value.id).apply()
+        context.getSharedPreferences("musify_sound", 0).edit().putString(PREF_STYLE, value.id).apply()
         // The older DJ mode setting follows the filter style, for code that still reads it.
         context.getSharedPreferences("settings_prefs", 0).edit()
             .putBoolean("crossfade_dj_mode", value == TransitionStyle.FILTER).apply()
@@ -191,7 +191,7 @@ object Transitions {
 
     @JvmStatic
     fun setTempoMatch(context: Context, on: Boolean) {
-        context.getSharedPreferences("spotishit_sound", 0).edit().putBoolean(PREF_TEMPO, on).apply()
+        context.getSharedPreferences("musify_sound", 0).edit().putBoolean(PREF_TEMPO, on).apply()
         tempoMatch = on
         upcoming = null
     }

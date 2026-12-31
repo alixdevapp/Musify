@@ -62,7 +62,7 @@ class WidgetLyricsReloadTest {
         WidgetLyrics.want(app, "2323232323232323232323", "Song C", "Artist", 200_000L) {}
         asked.clear()
         // No widget is placed in the test, so the stored lyrics are not asked for again.
-        assertFalse(SpotishitWidgets.lyricsStored(app))
+        assertFalse(MusifyWidgets.lyricsStored(app))
         assertTrue(asked.isEmpty())
     }
 }

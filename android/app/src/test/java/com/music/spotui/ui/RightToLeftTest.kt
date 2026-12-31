@@ -106,7 +106,7 @@ class RightToLeftTest {
 
     private fun assertPage(case: String, direction: Int, chosen: String?) {
         RuntimeEnvironment.setFontScale(1.3f)
-        val choice = RuntimeEnvironment.getApplication().getSharedPreferences("spotishit_language", 0).edit().clear()
+        val choice = RuntimeEnvironment.getApplication().getSharedPreferences("musify_language", 0).edit().clear()
         if (chosen != null) choice.putString("tag", chosen).putBoolean("chosen", true)
         choice.commit()
         val page = Robolectric.buildActivity(WidgetConfigureActivity::class.java).create().get().resources.configuration

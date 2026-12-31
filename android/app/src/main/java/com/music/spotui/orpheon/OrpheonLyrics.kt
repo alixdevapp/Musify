@@ -22,7 +22,7 @@ import org.json.JSONObject
  *
  * A `lyrics` answer is `{ provider?, synced?, lines: [{ time, end?, text, words?: [{ time, end?,
  * text }], translation?, romanization?, voice?, background? }], translationLanguage? }` or
- * `{ provider?, plain }`; it becomes Spotishit's lyrics JSON (`mode`, `lines` with `start`,
+ * `{ provider?, plain }`; it becomes Musify's lyrics JSON (`mode`, `lines` with `start`,
  * `end`, `text`, `roman`, `words` as character ranges, `opposite`, `translation`, `background`).
  */
 object OrpheonLyrics {
@@ -78,7 +78,7 @@ object OrpheonLyrics {
         return null
     }
 
-    /** Converts one `lyrics` answer to Spotishit lyrics JSON; null when it holds no lines. */
+    /** Converts one `lyrics` answer to Musify lyrics JSON; null when it holds no lines. */
     fun convert(answer: Any?, extensionName: String): JSONObject? {
         val map = answer as? Map<*, *> ?: return null
         val provider = (map["provider"] as? String)?.trim()?.takeIf { it.isNotEmpty() }?.take(60)

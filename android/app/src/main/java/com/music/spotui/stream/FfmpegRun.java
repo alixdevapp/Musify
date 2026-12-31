@@ -33,7 +33,7 @@ import java.util.concurrent.TimeUnit;
  * unchanged.
  */
 final class FfmpegRun {
-    private static final String TAG = "SpotishitFfmpeg";
+    private static final String TAG = "MusifyFfmpeg";
     private static final int LOG_LINES = 40;
 
     /** The longest time one command may run before it is cancelled. */

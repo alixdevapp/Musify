@@ -12,10 +12,10 @@ package com.music.spotui.wear
 
 import android.content.Context
 import androidx.wear.tiles.TileService
-import com.music.spotui.wear.tile.SpotishitTileService
+import com.music.spotui.wear.tile.MusifyTileService
 
-/** Asks the system to redraw the Spotishit tile when something it shows has changed. */
-object SpotishitTile {
+/** Asks the system to redraw the Musify tile when something it shows has changed. */
+object MusifyTile {
     /** What the tile shows, or was asked to show last; null while this process does not know it. */
     @Volatile private var shown: Triple<String, String, Boolean>? = null
 
@@ -26,6 +26,6 @@ object SpotishitTile {
     }
 
     fun changed(context: Context) {
-        if (shows(PhoneLink.now.value)) runCatching { TileService.getUpdater(context.applicationContext).requestUpdate(SpotishitTileService::class.java) }
+        if (shows(PhoneLink.now.value)) runCatching { TileService.getUpdater(context.applicationContext).requestUpdate(MusifyTileService::class.java) }
     }
 }

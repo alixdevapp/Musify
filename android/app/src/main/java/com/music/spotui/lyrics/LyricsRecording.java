@@ -54,7 +54,7 @@ public final class LyricsRecording {
     public interface Done { void done(Fit fit); }
 
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
-    private static final ExecutorService WORK = Workers.single("SpotishitLyricsRecording");
+    private static final ExecutorService WORK = Workers.single("MusifyLyricsRecording");
     private static final Map<String, Fit> CACHE = java.util.Collections.synchronizedMap(new LinkedHashMap<String, Fit>(16, 0.75f, true) {
         protected boolean removeEldestEntry(Map.Entry<String, Fit> eldest) { return size() > 64; }
     });

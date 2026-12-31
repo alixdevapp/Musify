@@ -13,7 +13,7 @@ package com.metrolist.spotify
 
 /**
  * The hashes under which Spotify's web player registered the catalog (GraphQL) queries that
- * Spotishit sends. They ship with each release.
+ * Musify sends. They ship with each release.
  */
 object SpotifyHashProvider {
     private val hashes = mapOf(

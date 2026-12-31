@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.delay
 import kotlin.io.encoding.ExperimentalEncodingApi
 
-/** Spotishit: YouTube answered a request with the HTTP status [code] instead of a result. */
+/** Musify: YouTube answered a request with the HTTP status [code] instead of a result. */
 class InnerTubeStatusException(val code: Int, text: String) : IllegalStateException("InnerTube HTTP $code: $text")
 
 /**
@@ -47,12 +47,12 @@ class InnerTube {
         @Volatile
         var networkAllowed: () -> Boolean = { true }
 
-        /** Spotishit: looks up the names of the servers; the host may choose among their addresses. */
+        /** Musify: looks up the names of the servers; the host may choose among their addresses. */
         @JvmStatic
         @Volatile
         var dns: okhttp3.Dns = okhttp3.Dns.SYSTEM
 
-        /** Spotishit: the connections of every client, kept in one place so the host can close idle ones. */
+        /** Musify: the connections of every client, kept in one place so the host can close idle ones. */
         @JvmStatic
         val connections = okhttp3.ConnectionPool(
             10, // maxIdleConnections

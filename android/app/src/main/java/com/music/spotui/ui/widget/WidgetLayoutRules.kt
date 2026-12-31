@@ -11,7 +11,7 @@
 
 package com.music.spotui.ui.widget
 
-/** The three widgets Spotishit offers in the launcher's widget list. */
+/** The three widgets Musify offers in the launcher's widget list. */
 internal enum class WidgetKind {
     /** The resizable player (CompactWidget). */
     PLAYER,

@@ -42,9 +42,9 @@ public final class ConnectState {
     public static final int USB = 3;
     public static final int REMOTE = 4;
 
-    static final String TAG = "SpotishitConnect";
+    static final String TAG = "MusifyConnect";
     static final Handler MAIN = new Handler(Looper.getMainLooper());
-    static final ExecutorService WORK = Workers.pool("Spotishit-connect", 2);
+    static final ExecutorService WORK = Workers.pool("Musify-connect", 2);
 
     private static final List<WeakReference<Runnable>> LISTENERS = new ArrayList<>();
     private static Context app;
@@ -382,7 +382,7 @@ public final class ConnectState {
     }
 
     /**
-     * Makes a device that is not a Spotify Connect device (a paired Spotishit TV) the output, so
+     * Makes a device that is not a Spotify Connect device (a paired Musify TV) the output, so
      * the picker and the mini-player glyph show it.
      */
     public static void setExternalRemote(String id, String name, String type) {
@@ -415,7 +415,7 @@ public final class ConnectState {
     /**
      * Forgets the Spotify Connect output of the account that was signed in, without sending a
      * command to the device, when the account data is retired (sign-in, sign-out, switch). A paired
-     * Spotishit TV or a speaker chosen as output is not an account's device and stays (M45).
+     * Musify TV or a speaker chosen as output is not an account's device and stays (M45).
      */
     static void forgetAccountRemote() {
         boolean cleared = false;

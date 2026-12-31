@@ -49,7 +49,7 @@ internal object SessionStartup {
         if (state.title.value.isNotBlank()) return {}
         val app = context.applicationContext
         val read = FutureTask { loadLastPlaybackSession(app) }
-        Thread(read, "spotishit-session").start()
+        Thread(read, "musify-session").start()
         return { restore(app, state) { read.get() } }
     }
 

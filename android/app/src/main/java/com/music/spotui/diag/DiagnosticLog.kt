@@ -59,7 +59,7 @@ object DiagnosticLog {
     @JvmStatic
     fun start(context: Context, mainProcess: Boolean) {
         if (!started.compareAndSet(false, true)) return
-        thread(name = "spotishit-log", isDaemon = true) {
+        thread(name = "musify-log", isDaemon = true) {
             try {
                 val file = File(File(context.filesDir, DIR).apply { mkdirs() }, FILE).absolutePath
                 val own = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
@@ -109,7 +109,7 @@ object DiagnosticLog {
     }
 
     /**
-     * Writes the recorded log, oldest part first, to Downloads/Spotishit and opens the share sheet.
+     * Writes the recorded log, oldest part first, to Downloads/Musify and opens the share sheet.
      * Values that look like credentials or e-mail addresses are replaced before writing.
      */
     @JvmStatic
@@ -132,7 +132,7 @@ object DiagnosticLog {
                 val send = Intent(Intent.ACTION_SEND)
                     .setType("text/plain")
                     .putExtra(Intent.EXTRA_STREAM, uri)
-                    .putExtra(Intent.EXTRA_SUBJECT, "Musicfy log")
+                    .putExtra(Intent.EXTRA_SUBJECT, "Musify log")
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 val chooser = Intent.createChooser(send, Lang.t("Share log"))
                 if (context !is android.app.Activity) chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -142,14 +142,14 @@ object DiagnosticLog {
                     Log.w(TAG, "opening the share sheet failed", error)
                 }
             }
-        }, "spotishit-log-share").start()
+        }, "musify-log-share").start()
     }
 
     private fun save(app: Context): android.net.Uri? {
         val text = redact(collect(app))
         val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
-        val name = "spotishit-log-$stamp.txt"
-        val folder = Environment.DIRECTORY_DOWNLOADS + "/Musicfy"
+        val name = "musify-log-$stamp.txt"
+        val folder = Environment.DIRECTORY_DOWNLOADS + "/Musify"
         if (PublicFiles.direct) {
             if (!PublicFiles.allowed(app, ask = true)) return null
             return PublicFiles.create(app, folder, name) { it.write(text.toByteArray(Charsets.UTF_8)) }
@@ -172,11 +172,11 @@ object DiagnosticLog {
     private fun collect(app: Context): String {
         val out = StringBuilder()
         val version = try {
-            app.assets.open("spotishit-release").bufferedReader().use { it.readLine() }
+            app.assets.open("musify-release").bufferedReader().use { it.readLine() }
         } catch (_: Throwable) {
             "?"
         }
-        out.append("Musicfy ").append(version)
+        out.append("Musify ").append(version)
             .append(" | Android ").append(Build.VERSION.RELEASE)
             .append(" | ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL)
             .append(" | saved ").append(Date()).append('\n')

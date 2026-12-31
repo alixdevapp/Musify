@@ -39,9 +39,9 @@ import org.json.JSONObject;
  * them, and the line that the lyrics settings show about it.
  */
 public final class LyricsImport {
-    private static final String TAG = "SpotishitTtml";
+    private static final String TAG = "MusifyTtml";
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
-    private static final ExecutorService WORK = Workers.single("Spotishit-ttml-import");
+    private static final ExecutorService WORK = Workers.single("Musify-ttml-import");
     private static final Object CACHE_LOCK = new Object();
 
     /** The lyrics read last and the file they came from. Guarded by {@link #CACHE_LOCK}. */
@@ -178,7 +178,7 @@ public final class LyricsImport {
             Song song = new Song(id, view.title(), duration);
             Activity activity = activity(view.getContext());
             if (!(activity instanceof ComponentActivity)) {
-                status(id, "Open the lyrics screen from Musicfy to import a file.");
+                status(id, "Open the lyrics screen from Musify to import a file.");
                 return;
             }
             openPicker((ComponentActivity) activity, bridge, song);
@@ -193,7 +193,7 @@ public final class LyricsImport {
         @SuppressWarnings("unchecked")
         ActivityResultLauncher<String[]>[] launcher = new ActivityResultLauncher[1];
         launcher[0] = activity.getActivityResultRegistry().register(
-                "spotishit-ttml-" + System.nanoTime(),
+                "musify-ttml-" + System.nanoTime(),
                 new ActivityResultContracts.OpenDocument(),
                 file -> {
                     try {
@@ -306,7 +306,7 @@ public final class LyricsImport {
                 }
                 new AtomicFile(file).delete();
                 cache("", null);
-                status(id, "Removed your TTML. Musicfy is using its normal lyric sources again.");
+                status(id, "Removed your TTML. Musify is using its normal lyric sources again.");
                 reload(bridge);
                 LyricsEmbed.refresh(context, id);
             } catch (Throwable error) {

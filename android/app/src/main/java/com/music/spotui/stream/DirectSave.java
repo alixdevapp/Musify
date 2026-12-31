@@ -32,7 +32,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
 public final class DirectSave {
-    private static final String TAG = "SpotishitDirect";
+    private static final String TAG = "MusifyDirect";
 
     private static final String APP_VERSION = "1.2.59.502.gc8679f9c";
     static final String LICENSE = "https://spclient.wg.spotify.com/widevine-license/v1/audio/license";
@@ -67,7 +67,7 @@ public final class DirectSave {
                         public final void run() {
                             DirectSave.run(applicationContext, obj, obj2, j);
                         }
-                    }, "Spotishit-direct-save");
+                    }, "Musify-direct-save");
                     thread.setDaemon(true);
                     thread.start();
                     return true;
@@ -77,7 +77,7 @@ public final class DirectSave {
                 }
             } catch (Throwable th) {
                 RUNNING.set(false);
-                Log.w("SpotishitDirect", "download epoch unavailable " + th.getClass().getSimpleName());
+                Log.w("MusifyDirect", "download epoch unavailable " + th.getClass().getSimpleName());
             }
         }
         return false;
@@ -92,7 +92,7 @@ public final class DirectSave {
         }
         String strBearer = NbStream.bearer();
         if (strBearer.isEmpty()) {
-            throw new IOException("Spotify session unavailable; open Musicfy again");
+            throw new IOException("Spotify session unavailable; open Musify again");
         }
         if (!epochCurrent(j2)) {
             throw new IOException("Cancelled");
@@ -103,7 +103,7 @@ public final class DirectSave {
         ProtectedPreparation.Entry entryRequest = ProtectedPreparation.request(context, str, j, strBearer, new Consumer() {
             @Override
             public final void accept(Object obj2) {
-                Log.i("SpotishitDirect", (String) obj2);
+                Log.i("MusifyDirect", (String) obj2);
             }
         }, new Consumer() {
             @Override
@@ -175,7 +175,7 @@ public final class DirectSave {
                 // Cover prefetch is optional.
             }
             if (!PlaybackDownloadAuth.awaitSession(context, epoch)) {
-                throw new IOException(epochCurrent(epoch) ? "Spotify session unavailable; open Musicfy again" : "Cancelled");
+                throw new IOException(epochCurrent(epoch) ? "Spotify session unavailable; open Musify again" : "Cancelled");
             }
             wav = decrypt(context, track, trackId, durationMs, epoch, workspace, started);
             File target = new File(workspace, trackId + "-" + System.nanoTime() + ".m4a");
@@ -246,7 +246,7 @@ public final class DirectSave {
         }, new Consumer() {
             @Override
             public final void accept(Object obj) {
-                Log.i("SpotishitDirect", "authentication: " + ((String) obj));
+                Log.i("MusifyDirect", "authentication: " + ((String) obj));
             }
         });
         if (!countDownLatch.await(45L, TimeUnit.SECONDS)) {
@@ -278,7 +278,7 @@ public final class DirectSave {
             httpURLConnection.setConnectTimeout(20000);
             httpURLConnection.setReadTimeout(30000);
             httpURLConnection.setInstanceFollowRedirects(true);
-            httpURLConnection.setRequestProperty("user-agent", "Musicfy/1.8.410 AndroidXMedia3/1.10.1");
+            httpURLConnection.setRequestProperty("user-agent", "Musify/1.8.410 AndroidXMedia3/1.10.1");
             int responseCode = httpURLConnection.getResponseCode();
             if (responseCode < 200 || responseCode >= 300) {
                 throw new IOException("encrypted audio HTTP " + responseCode);
@@ -297,7 +297,7 @@ public final class DirectSave {
                         fileOutputStream.write(bArr, 0, i);
                         j2 += (long) i;
                         if (j2 - j3 >= 4194304) {
-                            Log.i("SpotishitDirect", "encrypted audio progress bytes=" + j2);
+                            Log.i("MusifyDirect", "encrypted audio progress bytes=" + j2);
                             j3 = j2;
                         }
                     }
@@ -352,7 +352,7 @@ public final class DirectSave {
             return null;
         } catch (Throwable th) {
             file2.delete();
-            Log.w("SpotishitDirect", "m4a encode unavailable " + th.getClass().getSimpleName());
+            Log.w("MusifyDirect", "m4a encode unavailable " + th.getClass().getSimpleName());
             return null;
         }
     }

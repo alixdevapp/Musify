@@ -316,11 +316,11 @@ internal suspend fun saveToGallery(
     context: Context,
     bitmap: Bitmap,
     label: String,
-    prefix: String = "spotishit-replay",
+    prefix: String = "musify-replay",
 ): Boolean = withContext(Dispatchers.IO) {
     val name = "$prefix-${label.replace(' ', '-').lowercase(Locale.ROOT)}.png"
     runCatching {
-        val folder = "${Environment.DIRECTORY_PICTURES}/Musicfy"
+        val folder = "${Environment.DIRECTORY_PICTURES}/Musify"
         if (PublicFiles.direct) {
             PublicFiles.allowed(context, ask = true)
             PublicFiles.create(context, folder, name, bitmap::writePng)

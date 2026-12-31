@@ -24,10 +24,10 @@ import com.music.spotui.stream.ThemeStore
 /**
  * The colours and icons of the templated car screens.
  *
- * The colours come from the listener's own Spotishit palette (Customize > colours): the accent
+ * The colours come from the listener's own Musify palette (Customize > colours): the accent
  * for buttons, the playing row, the player controls and tabs, and the highlight for the current
  * lyric line. A host that does not take custom colours falls back to the car colours of the
- * SpotishitCarAppTheme style (Midnight Iris).
+ * MusifyCarAppTheme style (Midnight Iris).
  */
 object CarStyle {
 
@@ -72,7 +72,7 @@ object CarStyle {
     /** The accent as an ARGB value. */
     fun accentArgb(context: Context): Int = palette(context)[SLOT_ACCENT]
 
-    /** [argb] for both day and night: the car screens are always dark in Spotishit's colours. */
+    /** [argb] for both day and night: the car screens are always dark in Musify's colours. */
     private fun custom(argb: Int): CarColor = CarColor.createCustom(argb or OPAQUE, argb or OPAQUE)
 
     /** A white line icon from the app's drawables, which the host tints to fit its theme. */

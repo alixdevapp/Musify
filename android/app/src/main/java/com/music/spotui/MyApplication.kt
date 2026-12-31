@@ -24,7 +24,7 @@ import com.music.spotui.data.api.Api
 import com.music.spotui.data.api.HomeCache
 import com.music.spotui.data.api.ProfileCache
 import com.music.spotui.data.preferences.listeningHistoryStore
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.Lang
 import com.music.spotui.stream.PlaybackAccounts
 import com.music.spotui.stream.PlaybackProfile
@@ -74,7 +74,7 @@ class MyApplication : Application() {
             PlaybackProfile.initialize()
             if (accountSignInProcess()) {
                 // The account sign-in page keeps its cookies apart from every other web view.
-                runCatching { AppProcess.separateWebData("spotishit_accounts") }
+                runCatching { AppProcess.separateWebData("musify_accounts") }
             }
         }
     }
@@ -134,7 +134,7 @@ class MyApplication : Application() {
                 3_000L,
             )
         }
-        SpotishitPlugins.initialize(this)
+        MusifyPlugins.initialize(this)
         // Bit-perfect USB output follows DACs being plugged in and out while it is on.
         if (com.music.spotui.audio.BitPerfect.isEnabled(this)) com.music.spotui.audio.BitPerfect.init(this)
         // Replay: the listening record (monthly files in filesDir/listening), the artist picture and
@@ -146,7 +146,7 @@ class MyApplication : Application() {
         com.music.spotui.di.ResumePoint.attach()
         // Last.fm and ListenBrainz: listens counted from the same sampler, queued in filesDir/scrobble.
         com.music.spotui.scrobble.Scrobbler.start(this)
-        // Spotishit for Wear OS: publishes the playing song to a paired watch running the watch app.
+        // Musify for Wear OS: publishes the playing song to a paired watch running the watch app.
         runCatching { com.music.spotui.wear.WearHook.start(this) }
         // New releases from followed artists: a periodic job, about every six hours with an account.
         runCatching { com.music.spotui.releases.NewReleases.start(this) }

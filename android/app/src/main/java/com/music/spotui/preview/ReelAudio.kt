@@ -465,7 +465,7 @@ class ReelAudio(context: Context, private val scope: CoroutineScope) {
     }
 
     companion object {
-        private const val TAG = "SpotishitReel"
+        private const val TAG = "MusifyReel"
         private const val FADE_IN_MS = 140L
         private const val FADE_OUT_MS = 110L
         private const val DUCK = 0.25f

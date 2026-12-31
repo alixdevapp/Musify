@@ -66,7 +66,7 @@ class ClockSetBackTest {
 
     @Test
     fun aPictureThatWasMissingOnTheTvIsLookedForAgain() {
-        val prefs = app.getSharedPreferences("spotishit_tv_backdrops_v7", 0)
+        val prefs = app.getSharedPreferences("musify_tv_backdrops_v7", 0)
         prefs.edit().putString("pl:kept", "https://a/b\t${now - HOUR}").putString("pl:ahead", "https://a/b\t$ahead").commit()
         assertEquals("https://a/b", TvBackdrops.cached(app, TvBackdropKey.Playlist("kept")))
         assertNull(TvBackdrops.cached(app, TvBackdropKey.Playlist("ahead")))
@@ -75,7 +75,7 @@ class ClockSetBackTest {
     @Test
     fun aRefusalOfTheDeviceIsCheckedAgain() {
         val until = DirectDeviceVerdict::class.java.getDeclaredField("cachedUntil").apply { isAccessible = true }
-        val prefs = app.getSharedPreferences("spotishit_direct_device", 0)
+        val prefs = app.getSharedPreferences("musify_direct_device", 0)
         // The first look notes the build of the system, which clears what another build left.
         until.setLong(null, -1L)
         DirectDeviceVerdict.unavailable(app)

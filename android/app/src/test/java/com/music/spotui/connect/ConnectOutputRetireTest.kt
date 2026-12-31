@@ -24,7 +24,7 @@ import org.robolectric.annotation.Config
 
 /**
  * Review M45: at an account change the Spotify Connect output chosen by the previous account is
- * forgotten without a command to the device, a paired Spotishit TV stays the output, and a
+ * forgotten without a command to the device, a paired Musify TV stays the output, and a
  * transfer answered after the change is recognised as stale by its account mark.
  */
 @RunWith(RobolectricTestRunner::class)

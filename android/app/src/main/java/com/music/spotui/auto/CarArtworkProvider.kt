@@ -79,7 +79,7 @@ class CarArtworkProvider : ContentProvider() {
     override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?): Int = 0
 
     private companion object {
-        const val TAG = "SpotishitCarArt"
+        const val TAG = "MusifyCarArt"
         const val LOAD_TIMEOUT_S = 12L
     }
 }

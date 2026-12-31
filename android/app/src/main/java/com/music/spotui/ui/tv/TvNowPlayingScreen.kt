@@ -287,7 +287,7 @@ fun TvNowPlayingScreen(
     val sourceLine = when {
         isPreparing && activeSource.isBlank() -> "Preparing playback…"
         activeSource.isNotBlank() -> tvSourceLine(activeSource, activeQuality)
-        else -> "Musicfy TV"
+        else -> "Musify TV"
     }
     val playFocus = remember { FocusRequester() }
     val transportFocus = remember { FocusRequester() }
@@ -575,7 +575,7 @@ fun TvNowPlayingScreen(
                         title = title,
                         artist = singer,
                         album = album,
-                        source = activeSource.ifBlank { "Musicfy TV" },
+                        source = activeSource.ifBlank { "Musify TV" },
                         quality = activeQuality,
                         url = currentSong?.url,
                         onGoToArtist = {
@@ -912,7 +912,7 @@ private fun TvDevicesSidePanel(currentTrackId: String, focus: FocusRequester) {
             Spacer(Modifier.width(12.dp))
             Column {
                 Text("This TV", color = Color.White, fontFamily = AppSans, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Text("Listening on Musicfy TV", color = TvColors.accent(), fontFamily = AppSans, fontSize = 12.sp)
+                Text("Listening on Musify TV", color = TvColors.accent(), fontFamily = AppSans, fontSize = 12.sp)
             }
         }
         feedback?.let { Text(it, color = TvColors.accent(), fontFamily = AppSans, fontSize = 13.sp) }

@@ -44,7 +44,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object BrowseTileImages {
 
-    private const val TAG = "SpotishitBrowse"
+    private const val TAG = "MusifyBrowse"
 
     /** File holding the saved categories, in the app's files directory. */
     private const val FILE = "search-browse.json"

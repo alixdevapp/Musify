@@ -83,7 +83,7 @@ class ConnectRowRoomTest {
     @Test
     fun theQueueButtonStaysWhenShareAndDevicesAreHidden() {
         val app = RuntimeEnvironment.getApplication()
-        val layout = app.getSharedPreferences("spotishit_now", 0)
+        val layout = app.getSharedPreferences("musify_now", 0)
         // The layout is read with the context that the sound settings keep; an earlier test may have left its own.
         val kept = SoundFx::class.java.getDeclaredField("app").apply { isAccessible = true }
         val before = kept.get(null)

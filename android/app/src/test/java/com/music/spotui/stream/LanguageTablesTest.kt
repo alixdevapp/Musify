@@ -120,7 +120,7 @@ class LanguageTablesTest {
 
         /** Names that no language translates. */
         val SAME_IN_EVERY_LANGUAGE = setOf(
-            "Aa", "Flash", "Spotify", "Spotify Catchup", "Musicfy", "Musicfy DJ", "Musicfy TV",
+            "Aa", "Flash", "Spotify", "Spotify Catchup", "Musify", "Musify DJ", "Musify TV",
             "gitlab.com/user/repo or https://…/extension.zip",
         )
     }

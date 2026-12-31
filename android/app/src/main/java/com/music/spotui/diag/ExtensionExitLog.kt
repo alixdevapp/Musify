@@ -27,14 +27,14 @@ import com.music.spotui.threads.Workers
  * records after an extension process ends lets the exported log show the cause.
  */
 object ExtensionExitLog {
-    private const val TAG = "SpotishitPlugins"
+    private const val TAG = "MusifyPlugins"
     private const val MAX_RECORDS = 16
     private const val MAX_TRACE_CHARS = 6_000
     private const val MAX_TRACE_LINES = 60
     private const val MAX_JOURNAL_TRACE_LINES = 25
 
     /** Must match ExtensionSlotService.CRASH_FILE in the plugin host. */
-    private const val CRASH_FILE = "spotishit-diag/last-crash.txt"
+    private const val CRASH_FILE = "musify-diag/last-crash.txt"
 
     private val worker = Workers.single("ext-exit-log")
 

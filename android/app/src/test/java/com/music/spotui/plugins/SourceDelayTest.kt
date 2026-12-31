@@ -17,7 +17,7 @@ import org.junit.Test
 /** Checks how long a source has a song to itself before a tap asks the next one as well. */
 class SourceDelayTest {
     private fun delayMs(offline: Boolean = false, weak: Boolean = false, saving: Boolean = false) =
-        SpotishitPlugins.hedgeDelayMs(offline, weakConnection = weak, saving = saving)
+        MusifyPlugins.hedgeDelayMs(offline, weakConnection = weak, saving = saving)
 
     @Test
     fun aSourceThatSaysNothingIsJoinedLaterWhileSavingAndOnAWeakConnection() {

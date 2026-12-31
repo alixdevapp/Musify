@@ -203,7 +203,7 @@ class ConnectCommandAndClusterParserTest {
                     "name" to "Hidden",
                     "capabilities" to JsonCodec.obj("hidden" to true),
                 ),
-                "self_named" to JsonCodec.obj("device_id" to "self_named", "name" to "Musicfy"),
+                "self_named" to JsonCodec.obj("device_id" to "self_named", "name" to "Musify"),
                 "remote_speaker" to JsonCodec.obj(
                     "device_id" to "remote_speaker",
                     "name" to "Kitchen Speaker",

@@ -184,7 +184,7 @@ internal object WidgetPalette {
     }
 
     /**
-     * A bright, saturated version of [color] for the light around the artwork; Spotishit red when
+     * A bright, saturated version of [color] for the light around the artwork; Musify red when
      * [color] is null or close to grey, because a grey light reads as a smudge.
      */
     fun vivid(color: Int?): Int {

@@ -47,14 +47,14 @@ import org.robolectric.shadows.ShadowLog
  * rate, and a spectrum check of decoded audio from the start of the file.
  *
  * The test sends real requests to third-party services, so it runs only when the environment
- * variable `SPOTISHIT_ORPHEON_LIVE` is `1`. Optional variables:
- * - `SPOTISHIT_ORPHEON_PACKAGES`: folder holding unpacked packages (default
+ * variable `MUSIFY_ORPHEON_LIVE` is `1`. Optional variables:
+ * - `MUSIFY_ORPHEON_PACKAGES`: folder holding unpacked packages (default
  *   `../../out-share/orpheon-packages/unpacked`, relative to the module).
- * - `SPOTISHIT_ORPHEON_ONLY`: comma-separated package folder names to run.
- * - `SPOTISHIT_ORPHEON_SONGS`: comma-separated song indexes to run (default all).
- * - `SPOTISHIT_ORPHEON_PHASES`: comma-separated phases among `tap`, `raw` and `download`.
- * - `SPOTISHIT_ORPHEON_FULL`: `1` downloads and decodes one whole file per package.
- * - `SPOTISHIT_ORPHEON_REPORT`: report path (default `build/orpheon-live/report.txt`).
+ * - `MUSIFY_ORPHEON_ONLY`: comma-separated package folder names to run.
+ * - `MUSIFY_ORPHEON_SONGS`: comma-separated song indexes to run (default all).
+ * - `MUSIFY_ORPHEON_PHASES`: comma-separated phases among `tap`, `raw` and `download`.
+ * - `MUSIFY_ORPHEON_FULL`: `1` downloads and decodes one whole file per package.
+ * - `MUSIFY_ORPHEON_REPORT`: report path (default `build/orpheon-live/report.txt`).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
@@ -88,8 +88,8 @@ class OrpheonLiveHarnessTest {
 
     @Test
     fun resolvesCommonSongsThroughEachPackage() {
-        assumeTrue("set SPOTISHIT_ORPHEON_LIVE=1 to run the live Orpheon check", env("SPOTISHIT_ORPHEON_LIVE") == "1")
-        val reportFile = File(env("SPOTISHIT_ORPHEON_REPORT") ?: "build/orpheon-live/report.txt")
+        assumeTrue("set MUSIFY_ORPHEON_LIVE=1 to run the live Orpheon check", env("MUSIFY_ORPHEON_LIVE") == "1")
+        val reportFile = File(env("MUSIFY_ORPHEON_REPORT") ?: "build/orpheon-live/report.txt")
         reportFile.parentFile?.mkdirs()
         val fileOut = reportFile.outputStream()
         report = PrintStream(TeeStream(fileOut, System.out), true, "UTF-8")
@@ -105,12 +105,12 @@ class OrpheonLiveHarnessTest {
 
     private fun run() {
         val app: Application = RuntimeEnvironment.getApplication()
-        val root = File(env("SPOTISHIT_ORPHEON_PACKAGES") ?: "../../out-share/orpheon-packages/unpacked")
-        val only = env("SPOTISHIT_ORPHEON_ONLY")?.split(',')?.map { it.trim() }?.toSet()
-        val songIndexes = env("SPOTISHIT_ORPHEON_SONGS")?.split(',')?.mapNotNull { it.trim().toIntOrNull() }
-        val phases = env("SPOTISHIT_ORPHEON_PHASES")?.split(',')?.map { it.trim() }?.toSet()
+        val root = File(env("MUSIFY_ORPHEON_PACKAGES") ?: "../../out-share/orpheon-packages/unpacked")
+        val only = env("MUSIFY_ORPHEON_ONLY")?.split(',')?.map { it.trim() }?.toSet()
+        val songIndexes = env("MUSIFY_ORPHEON_SONGS")?.split(',')?.mapNotNull { it.trim().toIntOrNull() }
+        val phases = env("MUSIFY_ORPHEON_PHASES")?.split(',')?.map { it.trim() }?.toSet()
             ?: setOf("tap", "raw", "download")
-        val full = env("SPOTISHIT_ORPHEON_FULL") == "1"
+        val full = env("MUSIFY_ORPHEON_FULL") == "1"
         val folders = root.listFiles()?.filter { it.isDirectory && File(it, "manifest.json").isFile }
             ?.filter { only == null || it.name in only }
             ?.sortedBy { it.name }
@@ -238,7 +238,7 @@ class OrpheonLiveHarnessTest {
     /** Times the first byte and checks decoded audio from the start of the file. */
     private fun checkStart(url: String, headers: Map<String, String>, song: Song) {
         val started = System.currentTimeMillis()
-        val request = Request.Builder().url(url).header("User-Agent", "Musicfy/1.3.2")
+        val request = Request.Builder().url(url).header("User-Agent", "Musify/1.3.2")
             .header("Range", "bytes=0-${START_BYTES - 1}")
         headers.forEach { (name, value) -> if (!name.equals("range", true)) request.header(name, value) }
         runCatching {
@@ -266,7 +266,7 @@ class OrpheonLiveHarnessTest {
     /** Downloads the whole file, decodes every frame and compares the sample count with the header. */
     private fun checkWholeFile(url: String, headers: Map<String, String>, song: Song): Boolean {
         val started = System.currentTimeMillis()
-        val request = Request.Builder().url(url).header("User-Agent", "Musicfy/1.3.2")
+        val request = Request.Builder().url(url).header("User-Agent", "Musify/1.3.2")
         headers.forEach { (name, value) -> request.header(name, value) }
         return runCatching {
             CLIENT.newCall(request.build()).execute().use { response ->

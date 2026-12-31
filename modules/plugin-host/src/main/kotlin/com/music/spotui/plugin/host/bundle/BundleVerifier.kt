@@ -217,7 +217,7 @@ class BundleVerifier(
         if (compat is CompatibilityResult.Incompatible) {
             return BundleInspectionResult.Invalid(
                 "incompatible_api",
-                "This extension requires a newer version of Musicfy.",
+                "This extension requires a newer version of Musify.",
             )
         }
 

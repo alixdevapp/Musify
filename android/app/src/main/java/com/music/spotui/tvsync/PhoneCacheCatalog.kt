@@ -25,7 +25,7 @@ import java.io.OutputStream
 import java.util.Locale
 
 /**
- * Complete copies in Spotishit Mobile's playback cache that the paired TV may stream over the
+ * Complete copies in Musify Mobile's playback cache that the paired TV may stream over the
  * local network, in addition to the phone's saved downloads.
  *
  * Two kinds of copies are offered: Direct playback copies (whole files in the phone's playback

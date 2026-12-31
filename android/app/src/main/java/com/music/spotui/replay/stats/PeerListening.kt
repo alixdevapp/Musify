@@ -16,7 +16,7 @@ import android.content.Context
  * Listening months recorded on other devices.
  *
  * BitChord merges months uploaded by the listener's other devices into the Replay.
- * Spotishit does not sync listening between devices yet, so this source is empty and
+ * Musify does not sync listening between devices yet, so this source is empty and
  * every Replay counts only this phone. [ListeningStats] keeps the merge points so a later
  * sync can fill them in without changing the charts.
  */

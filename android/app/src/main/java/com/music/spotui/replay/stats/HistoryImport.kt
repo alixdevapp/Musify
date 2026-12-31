@@ -24,7 +24,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * Turns the play history Spotishit kept before Replay existed into Replay months.
+ * Turns the play history Musify kept before Replay existed into Replay months.
  *
  * ## The two sources
  *

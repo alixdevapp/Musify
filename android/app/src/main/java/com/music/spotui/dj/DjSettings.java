@@ -26,8 +26,8 @@ import javax.crypto.spec.GCMParameterSpec;
 final class DjSettings {
     static final String DEFAULT_BASE = "https://api.groq.com/openai/v1";
     static final String DEFAULT_MODEL = "llama-3.3-70b-versatile";
-    private static final String PREFS = "spotishit_dj";
-    private static final String ALIAS = "spotishit_dj_key";
+    private static final String PREFS = "musify_dj";
+    private static final String ALIAS = "musify_dj_key";
 
     static final int TALK_OFF = 0;
     static final int TALK_SOMETIMES = 1;

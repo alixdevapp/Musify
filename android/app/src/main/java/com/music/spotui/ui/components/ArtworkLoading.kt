@@ -267,7 +267,7 @@ internal object ArtworkSeen {
     @Volatile
     private var saveScheduled = false
 
-    private val writer = Workers.timer("spotishit-artwork-seen", Thread.MIN_PRIORITY)
+    private val writer = Workers.timer("musify-artwork-seen", Thread.MIN_PRIORITY)
 
     private fun load(context: android.content.Context) {
         if (file != null) return

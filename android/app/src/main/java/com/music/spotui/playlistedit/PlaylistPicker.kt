@@ -46,7 +46,7 @@ import org.json.JSONObject
  * phone only ([Additions]).
  */
 internal object PlaylistPicker {
-    private const val TAG = "SpotishitPicker"
+    private const val TAG = "MusifyPicker"
 
     /** Playlists read per request. */
     private const val PAGE = 50

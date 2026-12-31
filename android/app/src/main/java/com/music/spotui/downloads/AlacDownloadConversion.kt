@@ -28,7 +28,7 @@ import java.util.concurrent.CancellationException
  * [AlacToFlac]); when it fails for any reason the original ALAC file is saved as before.
  */
 object AlacDownloadConversion {
-    private const val TAG = "SpotishitDownloads"
+    private const val TAG = "MusifyDownloads"
 
     /** The outcome to save, and the codec it was converted from ("alac"), or null when unchanged. */
     class Converted(val outcome: DownloadOutcome, val convertedFrom: String?)

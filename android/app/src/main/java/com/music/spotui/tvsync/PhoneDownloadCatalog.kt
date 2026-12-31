@@ -23,7 +23,7 @@ import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * TV-side index of tracks downloaded on the paired Spotishit Mobile device.
+ * TV-side index of tracks downloaded on the paired Musify Mobile device.
  *
  * Seeded from the sync snapshot and refreshed from the phone's `/v1/downloads/index` endpoint on
  * demand so the TV UI can badge phone-hosted tracks and [com.music.spotui.di.SongPlayer] can

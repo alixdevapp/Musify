@@ -19,7 +19,7 @@ import android.util.Log
 
 /** Plans the redraw at the next change of what the widgets show that follows the time of day. */
 internal object WidgetRefreshPlan {
-    private const val TAG = "SpotishitWidgets"
+    private const val TAG = "MusifyWidgets"
 
     /** Broadcast that redraws the widgets when the greeting or the part of the day changes. */
     const val ACTION_REFRESH = "com.music.spotui.widget.REFRESH"

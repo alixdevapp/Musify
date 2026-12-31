@@ -334,7 +334,7 @@ private fun CodeSheet(item: SpotifyCodeState.Item, onDismiss: () -> Unit) {
             }
             Spacer(Modifier.height(14.dp))
             Text(
-                Lang.t("Point the Spotify app or Musicfy's scanner at this code to open it."),
+                Lang.t("Point the Spotify app or Musify's scanner at this code to open it."),
                 color = Muted,
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center,
@@ -524,7 +524,7 @@ private fun ScannerDialog(onDismiss: () -> Unit) {
                     } else {
                         state = ScanState.Problem(
                             Lang.t("Can't open this yet"),
-                            Lang.t("This code points to something Musicfy can't open yet."),
+                            Lang.t("This code points to something Musify can't open yet."),
                         )
                     }
                 }
@@ -633,7 +633,7 @@ private fun ScannerDialog(onDismiss: () -> Unit) {
                         )
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            cameraError?.let { Lang.t(it) } ?: Lang.t("Musicfy uses the camera only while this scanner is open."),
+                            cameraError?.let { Lang.t(it) } ?: Lang.t("Musify uses the camera only while this scanner is open."),
                             color = Muted,
                             fontSize = 14.sp,
                             textAlign = TextAlign.Center,
@@ -795,7 +795,7 @@ internal class CodeCamera(
     @SuppressLint("MissingPermission")
     fun start(surfaceTexture: SurfaceTexture) {
         try {
-            val worker = HandlerThread("SpotishitCodeCamera").apply { start() }
+            val worker = HandlerThread("MusifyCodeCamera").apply { start() }
             val handler = Handler(worker.looper)
             thread = worker
             val manager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager

@@ -74,7 +74,7 @@ class ExtensionCapabilitiesTest {
         )
         assertEquals(
             listOf(
-                "Runs inside Musicfy",
+                "Runs inside Musify",
                 "Connects to other devices",
                 "Uses your Spotify session",
                 "Signs in to its service",

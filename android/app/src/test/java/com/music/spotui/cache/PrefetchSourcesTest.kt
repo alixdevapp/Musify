@@ -37,7 +37,7 @@ import com.music.spotui.plugin.host.PluginHostError
 import com.music.spotui.plugin.host.PluginHostResult
 import com.music.spotui.plugin.host.registry.BuiltInProvider
 import com.music.spotui.plugin.host.registry.ProviderCapability
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
 import org.junit.After
@@ -82,7 +82,7 @@ class PrefetchSourcesTest {
     fun tearDown() {
         ReflectionHelpers.setField(PlaybackCache, "facade", null)
         ReflectionHelpers.setField(PlaybackCache, "appContext", null)
-        ReflectionHelpers.setField(SpotishitPlugins, "started", null)
+        ReflectionHelpers.setField(MusifyPlugins, "started", null)
         cache.release()
         host?.close()
         opened.forEach { runCatching { it.close() } }
@@ -105,7 +105,7 @@ class PrefetchSourcesTest {
     private fun play(vararg sources: BuiltInProvider) {
         host = PluginHost(app, builtInProviders = sources.toList()).also {
             it.orderingStore.setProviderOrder(ProviderCapability.STREAM, sources.map(BuiltInProvider::providerId) + "direct")
-            ReflectionHelpers.setField(SpotishitPlugins, "started", it)
+            ReflectionHelpers.setField(MusifyPlugins, "started", it)
         }
     }
 

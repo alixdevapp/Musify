@@ -29,7 +29,7 @@ import com.music.spotui.plugin.api.v1.TrackDescriptor
 import com.music.spotui.plugin.host.PluginHost
 import com.music.spotui.plugin.host.registry.BuiltInProvider
 import com.music.spotui.plugin.host.registry.ProviderCapability
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import java.io.File
 import java.time.Duration
 import java.util.concurrent.CopyOnWriteArrayList
@@ -75,7 +75,7 @@ class SongOffersTest {
         BackgroundBudget.invalidate()
         host = PluginHost(context, builtInProviders = listOf(Source("one"), Source("two")), allowMeteredPrefetch = true)
         host.orderingStore.setProviderOrder(ProviderCapability.STREAM, listOf("one", "two"))
-        ReflectionHelpers.setField(SpotishitPlugins, "started", host)
+        ReflectionHelpers.setField(MusifyPlugins, "started", host)
         bridge = PluginProviderBridge(host)
     }
 
@@ -84,7 +84,7 @@ class SongOffersTest {
         songs.forEach { PluginRoutes.clearPin(context, it) }
         DriveSongs.forget(context)
         DriveStore.update(context) { it.copy(connected = false) }
-        ReflectionHelpers.setField(SpotishitPlugins, "started", null)
+        ReflectionHelpers.setField(MusifyPlugins, "started", null)
         host.close()
         BackgroundBudget.invalidate()
     }

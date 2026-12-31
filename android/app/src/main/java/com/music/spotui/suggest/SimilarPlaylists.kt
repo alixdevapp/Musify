@@ -36,7 +36,7 @@ data class SimilarPlaylist(val id: String, val name: String, val description: St
  * calls similar, with those moved forward whose text names artists the listener likes.
  */
 object SimilarPlaylists {
-    private const val TAG = "SpotishitSuggest"
+    private const val TAG = "MusifySuggest"
 
     /** How many playlists are shown: three rows of two. */
     const val SHOWN = 6

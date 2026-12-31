@@ -285,7 +285,7 @@ object PlaylistEditLogic {
      * the cover itself to keep the playlist order, as the official app does
      * (see `ui.components.MosaicArtwork`).
      */
-    const val MOSAIC_PREFIX = "spotishit-mosaic:"
+    const val MOSAIC_PREFIX = "musify-mosaic:"
 
     /**
      * The address the catalog's image service gives for [cover]: for a cover the app draws

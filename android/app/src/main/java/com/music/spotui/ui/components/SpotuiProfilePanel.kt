@@ -88,7 +88,7 @@ private val LiveRed = Color(0xFFFF453A)
 /**
  * The profile sidebar in the Settings look: true black and rounded groups with hairlines. Each
  * row leads with a small cover tile in its own colours. It holds the account card, the featured
- * Spotify Catchup card, rows for Appearance, Spotishit TV with its live state and Extensions,
+ * Spotify Catchup card, rows for Appearance, Musify TV with its live state and Extensions,
  * Listening history and Data saver (which opens the data sheet), and Settings and About. Its rows
  * are compact (see [SidebarRowSize]) so the whole list fits on one screen; it still scrolls on a
  * short screen or with large text. Spotify accounts are in Settings › Account, and Home and Your
@@ -119,7 +119,7 @@ fun SpotuiProfileHub(
     }
     val version = remember {
         runCatching {
-            context.assets.open("spotishit-release").bufferedReader().use { it.readLine()?.trim().orEmpty() }
+            context.assets.open("musify-release").bufferedReader().use { it.readLine()?.trim().orEmpty() }
         }.getOrDefault("")
     }
 
@@ -151,7 +151,7 @@ fun SpotuiProfileHub(
             .padding(bottom = 12.dp),
     ) {
         Text(
-            text = "Musicfy",
+            text = "Musify",
             color = SettingsLook.Text,
             fontSize = 27.sp,
             fontWeight = FontWeight.Black,
@@ -168,7 +168,7 @@ fun SpotuiProfileHub(
             PanelRow("Appearance", "palette", TileColors.Appearance, onAppearance)
             TileDivider()
             PanelRow(
-                title = "Musicfy TV",
+                title = "Musify TV",
                 icon = "tv",
                 colors = TileColors.Tv,
                 onClick = onTv,
@@ -221,7 +221,7 @@ fun SpotuiProfileHub(
             TileDivider()
             PanelRow("About", "about", TileColors.About, onAbout, value = version)
         }
-        SettingsFooter("Musicfy · Based on Spotishit by O.B.L.")
+        SettingsFooter("Musify")
     }
     }
     }

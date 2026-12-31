@@ -19,7 +19,7 @@ import java.util.UUID;
 
 public final class DirectDownload {
     private static final String NO_KEY = "ERR: no usable key for this track (remembered from playback)";
-    private static final String TAG = "SpotishitDirect";
+    private static final String TAG = "MusifyDirect";
 
     private DirectDownload() {
     }
@@ -39,7 +39,7 @@ public final class DirectDownload {
 
     static boolean noKey(Context context, String str) {
         if (str != null && str.matches("[A-Za-z0-9]{22}") && context.getSharedPreferences("spotify_protected", 0).getBoolean("enabled", true)) {
-            long j = context.getSharedPreferences("spotishit_stream_no_key", 0).getLong(str, 0L);
+            long j = context.getSharedPreferences("musify_stream_no_key", 0).getLong(str, 0L);
             if (j > 0 && System.currentTimeMillis() - j < 86400000) {
                 return true;
             }

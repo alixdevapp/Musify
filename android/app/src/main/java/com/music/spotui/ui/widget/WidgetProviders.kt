@@ -21,12 +21,12 @@ import android.os.Bundle
  * placed, after a reboot and when the app is updated, and [onAppWidgetOptionsChanged] after the
  * user resizes one; both redraw with the layout that fits the new size.
  */
-abstract class SpotishitWidgetProvider : AppWidgetProvider() {
+abstract class MusifyWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, widgetIds: IntArray) {
         // The broadcast is kept open until the widgets are drawn, so the process is not
         // stopped halfway, for example right after a reboot.
         val pending = goAsync()
-        SpotishitWidgets.refresh(context) { runCatching { pending.finish() } }
+        MusifyWidgets.refresh(context) { runCatching { pending.finish() } }
     }
 
     override fun onAppWidgetOptionsChanged(
@@ -35,11 +35,11 @@ abstract class SpotishitWidgetProvider : AppWidgetProvider() {
         widgetId: Int,
         newOptions: Bundle,
     ) {
-        SpotishitWidgets.render(context, widgetId)
+        MusifyWidgets.render(context, widgetId)
     }
 
     override fun onDeleted(context: Context, widgetIds: IntArray) {
-        SpotishitWidgets.removed(context, widgetIds)
+        MusifyWidgets.removed(context, widgetIds)
     }
 }
 
@@ -48,13 +48,13 @@ abstract class SpotishitWidgetProvider : AppWidgetProvider() {
  * high it adds the progress bar, shuffle, repeat and the DJ; taller it lists what plays next, or
  * places to jump back into while nothing plays. Narrow and tall, it shows the cover.
  */
-class CompactWidget : SpotishitWidgetProvider()
+class CompactWidget : MusifyWidgetProvider()
 
 /**
  * The For you widget: a greeting with the DJ, the current track, places to jump back into, songs
  * picked for the time of day, the account's Made For You mixes and the Library, as its size allows.
  */
-class LibraryWidget : SpotishitWidgetProvider()
+class LibraryWidget : MusifyWidgetProvider()
 
 /** The cover widget: the current track's artwork across the whole widget, with the controls on it. */
-class CoverWidget : SpotishitWidgetProvider()
+class CoverWidget : MusifyWidgetProvider()

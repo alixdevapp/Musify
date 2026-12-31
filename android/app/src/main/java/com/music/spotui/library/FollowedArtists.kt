@@ -51,7 +51,7 @@ import kotlinx.coroutines.withContext
  * thread and belongs to one account; it is forgotten when another account signs in.
  */
 object FollowedArtists {
-    private const val TAG = "SpotishitFollows"
+    private const val TAG = "MusifyFollows"
 
     /** How long Spotify's answer for an artist is used before it is asked again. */
     internal const val FRESH_MS = 5 * 60_000L

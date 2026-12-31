@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap
  * The signed-in account's top artists and songs as Spotify ranks them, for the "On Spotify"
  * section of Replay.
  *
- * These are Spotify's figures, kept apart from everything Spotishit counts: Spotify returns a
+ * These are Spotify's figures, kept apart from everything Musify counts: Spotify returns a
  * ranking for a time range, with no listening time and no play counts, so the section shows
  * ranks only and never adds anything to Replay's minutes or plays.
  *

@@ -17,11 +17,11 @@ import com.music.spotui.data.api.RetryPause
 import java.util.Locale
 
 /**
- * Sends the waiting plays of Spotify Catchup when nothing plays in Spotishit, the phone is on a
+ * Sends the waiting plays of Spotify Catchup when nothing plays in Musify, the phone is on a
  * steady connection (Wi-Fi unless mobile data is allowed) and no other device plays on the account.
  * It borrows the mirror's page, starts each song at the first position heard, seeks through the
  * parts that were heard, pauses at the end and removes the play from the list. It yields at once
- * when Spotishit starts playing or when another Spotify app takes control. Main thread.
+ * when Musify starts playing or when another Spotify app takes control. Main thread.
  */
 internal class CatchupSender(private val host: CatchupHost, private val lender: () -> SongMirror) {
     enum class Phase { IDLE, CHECKING, PREPARING, STARTING, PLAYING, BETWEEN }
@@ -88,7 +88,7 @@ internal class CatchupSender(private val host: CatchupHost, private val lender: 
     private var wasOnline = true
     private var startedUp = false
 
-    /** Whether Spotishit plays, and when it last did (elapsed time). */
+    /** Whether Musify plays, and when it last did (elapsed time). */
     var localPlaying = false
         private set
     private var lastLocalPlayingAt = 0L
@@ -128,14 +128,14 @@ internal class CatchupSender(private val host: CatchupHost, private val lender: 
         scheduleEvaluate(5_000L)
     }
 
-    /** Spotishit's player ticked: it plays [trackId] (null when that song is not counted) or nothing. */
+    /** Musify's player ticked: it plays [trackId] (null when that song is not counted) or nothing. */
     fun onLocal(playing: Boolean, trackId: String?) {
         localPlaying = playing
         if (playing) lastLocalPlayingAt = host.elapsed()
         if (playing && phase != Phase.IDLE) yieldForLocal(trackId)
     }
 
-    /** Spotishit stopped playing: once it has been quiet for a while, waiting plays may go out. */
+    /** Musify stopped playing: once it has been quiet for a while, waiting plays may go out. */
     fun onLocalStopped() {
         if (phase == Phase.IDLE) scheduleEvaluate(IDLE_WAIT_MS + 1_000L)
     }
@@ -642,11 +642,11 @@ internal class CatchupSender(private val host: CatchupHost, private val lender: 
     }
 
     /**
-     * Spotishit plays [trackId] (null when that song is not counted): the page goes back to the
+     * Musify plays [trackId] (null when that song is not counted): the page goes back to the
      * mirror at once. The page stops, unless it plays that same song and the mirror goes on with it.
      */
     private fun yieldForLocal(trackId: String?) {
-        host.log("Musicfy plays: catch-up waits")
+        host.log("Musify plays: catch-up waits")
         stopReplay("Waiting while you listen", 0L, pausePage = trackId == null || replay?.trackId != trackId)
     }
 
@@ -656,7 +656,7 @@ internal class CatchupSender(private val host: CatchupHost, private val lender: 
         val r = replay
         if (r != null && host.elapsed() - r.startAt < OWN_START_MS) return
         if (phase == Phase.IDLE) return
-        // Commands sent by this phone's own devices (Spotishit's Connect device, its observer and
+        // Commands sent by this phone's own devices (Musify's Connect device, its observer and
         // the page) are not another app taking control.
         val sender = runCatching {
             (RemoteCommandParser.parseDealerFrame(dealerText) as? DealerFrame.Request)?.envelope?.sentByDeviceId
@@ -733,7 +733,7 @@ internal class CatchupSender(private val host: CatchupHost, private val lender: 
     }
 
     private companion object {
-        /** After Spotishit stops playing, Catchup waits this long before it uses the page. */
+        /** After Musify stops playing, Catchup waits this long before it uses the page. */
         const val IDLE_WAIT_MS = 45_000L
 
         /** Conditions are looked at again this often while plays wait. */

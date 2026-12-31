@@ -60,7 +60,7 @@ internal object ScrobbleHttp {
 
     /** A generic client name; no personal details are sent in headers. */
     val userAgent: String by lazy {
-        "Musicfy/" + runCatching { com.music.spotui.BuildConfig.VERSION_NAME }.getOrDefault("1")
+        "Musify/" + runCatching { com.music.spotui.BuildConfig.VERSION_NAME }.getOrDefault("1")
     }
 }
 
@@ -115,7 +115,7 @@ class LastFmService(
         return when (json.optInt("error")) {
             // 14: the token has not been allowed yet.
             14 -> SessionAnswer.NotYet
-            0 -> SessionAnswer.Failed("Last.fm sent an answer Musicfy could not read")
+            0 -> SessionAnswer.Failed("Last.fm sent an answer Musify could not read")
             else -> SessionAnswer.Failed(json.optString("message").ifBlank { "Last.fm refused the sign-in" })
         }
     }
@@ -361,8 +361,8 @@ class ListenBrainzService(
 
         fun metadata(track: ScrobbleTrack): JSONObject {
             val info = JSONObject()
-                .put("submission_client", "Musicfy")
-                .put("media_player", "Musicfy")
+                .put("submission_client", "Musify")
+                .put("media_player", "Musify")
             runCatching { info.put("submission_client_version", com.music.spotui.BuildConfig.VERSION_NAME) }
             if (track.durationMs > 0) info.put("duration_ms", track.durationMs)
             if (track.spotifyId.isNotBlank()) {

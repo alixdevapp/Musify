@@ -65,7 +65,7 @@ data class CastMediaInfo(
 )
 
 /**
- * Builds the JSON messages that Spotishit sends to a Cast receiver and reads the ones it answers
+ * Builds the JSON messages that Musify sends to a Cast receiver and reads the ones it answers
  * with. The namespaces and message shapes are those of the Cast V2 receiver and media channels
  * used by the Default Media Receiver, which plays a media URL with title, artist and artwork.
  */

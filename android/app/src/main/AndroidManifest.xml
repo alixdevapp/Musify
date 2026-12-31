@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Manifest parity with the shipped smali build (v1.8.737). The application id is
-  app.musicfy.player while the code namespace stays com.music.spotui, so every
+  app.musify.player while the code namespace stays com.music.spotui, so every
   component name is fully qualified.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -44,7 +44,7 @@
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage"/>
 
     <!-- Android Auto: lets the car app service show the templated media player (see
-         com.music.spotui.auto.SpotishitCarAppService). -->
+         com.music.spotui.auto.MusifyCarAppService). -->
     <uses-permission android:name="androidx.car.app.MEDIA_TEMPLATES"/>
     <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
@@ -84,7 +84,7 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:networkSecurityConfig="@xml/spotishit_network"
+        android:networkSecurityConfig="@xml/musify_network"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/splashScreenTheme">
@@ -113,15 +113,15 @@
                 <data android:scheme="spotishit" android:host="extension" />
             </intent-filter>
 
-            <!-- Opens spotishit://tv-pair?... QR links scanned from Spotishit TV. -->
+            <!-- Opens musify://tv-pair?... QR links scanned from Musify TV. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="spotishit" android:host="tv-pair" />
+                <data android:scheme="musify" android:host="tv-pair" />
             </intent-filter>
 
-            <!-- Opens downloaded .sxt extension bundles with Spotishit MIME type from browsers. -->
+            <!-- Opens downloaded .sxt extension bundles with Musify MIME type from browsers. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -160,7 +160,7 @@
                 <data android:pathPattern=".*\\..*\\..*\\..*\\..*\\..*\\.sxt" />
             </intent-filter>
 
-            <!-- Handles .sxt files shared to Spotishit. -->
+            <!-- Handles .sxt files shared to Musify. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -173,9 +173,9 @@
             </intent-filter>
 
             <!--
-                 Lists Spotishit as an icon pack (res/xml/drawable.xml, res/xml/appfilter.xml) so
+                 Lists Musify as an icon pack (res/xml/drawable.xml, res/xml/appfilter.xml) so
                  icon theme apps such as Theme Park and launchers such as Nova can offer its icon
-                 styles for Spotishit itself. The pack has no entries for other apps.
+                 styles for Musify itself. The pack has no entries for other apps.
             -->
             <intent-filter>
                 <action android:name="org.adw.launcher.THEMES" />
@@ -345,13 +345,13 @@
             android:name="com.music.spotui.accounts.AccountSignInActivity"
             android:exported="false"
             android:label="@string/label_add_account"
-            android:process=":spotishit_accounts"
+            android:process=":musify_accounts"
             android:windowSoftInputMode="adjustResize"
             android:theme="@android:style/Theme.Material.NoActionBar" />
 
         <provider
             android:name="com.music.spotui.accounts.AccountPoolProvider"
-            android:authorities="app.musicfy.player.accountpool"
+            android:authorities="app.musify.player.accountpool"
             android:exported="false"
             android:grantUriPermissions="false" />
 
@@ -359,7 +359,7 @@
              screen signs in, and the service refreshes it, all in a separate process. -->
         <provider
             android:name="com.music.spotui.stream.PlaybackAccountProvider"
-            android:authorities="app.musicfy.player.playbackaccounts"
+            android:authorities="app.musify.player.playbackaccounts"
             android:exported="false"
             android:grantUriPermissions="false" />
 
@@ -418,10 +418,10 @@
              the templated screens use the car colours of the second one. -->
         <meta-data
             android:name="com.google.android.gms.car.application.theme"
-            android:resource="@style/SpotishitCarMediaTheme" />
+            android:resource="@style/MusifyCarMediaTheme" />
         <meta-data
             android:name="androidx.car.app.theme"
-            android:resource="@style/SpotishitCarAppTheme" />
+            android:resource="@style/MusifyCarAppTheme" />
         <!-- The templated screens need the media player template, which hosts offer from
              car API level 8; older hosts use the media library service below instead. -->
         <meta-data
@@ -431,7 +431,7 @@
         <!-- Android Auto screens drawn with the car's templates: tabs, lists, the player, the
              queue and lyrics. Playback and browsing go through PlaybackService. -->
         <service
-            android:name="com.music.spotui.auto.SpotishitCarAppService"
+            android:name="com.music.spotui.auto.MusifyCarAppService"
             android:exported="true">
             <intent-filter>
                 <action android:name="androidx.car.app.CarAppService" />
@@ -570,7 +570,7 @@
             android:exported="true"
             android:excludeFromRecents="true"
             android:noHistory="true"
-            android:taskAffinity="app.musicfy.player.widgetstudio"
+            android:taskAffinity="app.musify.player.widgetstudio"
             android:theme="@android:style/Theme.DeviceDefault.Wallpaper.NoTitleBar">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
@@ -650,7 +650,7 @@
         <service
             android:name="com.music.spotui.lyrics.LyricsHost"
             android:exported="false"
-            android:process=":spotishit_lyrics" />
+            android:process=":musify_lyrics" />
 
         <!-- Host-owned browser sign-in sheet for sandboxed extensions. -->
         <activity

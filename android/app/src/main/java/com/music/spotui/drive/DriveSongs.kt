@@ -43,7 +43,7 @@ import okio.source
  * no requests, which are fetched from another source instead.
  */
 internal object DriveSongs {
-    private const val TAG = "SpotishitDrive"
+    private const val TAG = "MusifyDrive"
     private const val SONG = "song"
     private const val TRACK = "track"
     private const val CHOSEN = "chosen"
@@ -516,7 +516,7 @@ internal object DriveSongs {
     }
 
     /** How long the listener waited for each song that is not in Drive yet. */
-    private fun waits(context: Context) = context.getSharedPreferences("spotishit_drive_waits", Context.MODE_PRIVATE)
+    private fun waits(context: Context) = context.getSharedPreferences("musify_drive_waits", Context.MODE_PRIVATE)
 
     /** Whether the cache [key] names bytes that only Drive has. */
     fun owns(key: String): Boolean = PlaybackCache.nameOf(key)?.asset?.startsWith(OWN_ASSET) == true
@@ -589,5 +589,5 @@ internal object DriveLeftOut {
 
     fun clear(context: Context) = prefs(context).edit().clear().apply()
 
-    private fun prefs(context: Context) = context.getSharedPreferences("spotishit_drive_left_out", Context.MODE_PRIVATE)
+    private fun prefs(context: Context) = context.getSharedPreferences("musify_drive_left_out", Context.MODE_PRIVATE)
 }

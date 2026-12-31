@@ -19,15 +19,15 @@ import java.util.List;
 
 /** Framework component for playback buttons. */
 public final class PlaybackButtons {
-    static final String LIKE = "app.musicfy.player.LIKE";
-    static final String SHUFFLE = "app.musicfy.player.SHUFFLE";
-    static final String SMART = "app.musicfy.player.SMART_SHUFFLE";
+    static final String LIKE = "app.musify.player.LIKE";
+    static final String SHUFFLE = "app.musify.player.SHUFFLE";
+    static final String SMART = "app.musify.player.SMART_SHUFFLE";
 
     private PlaybackButtons() { }
 
     static String collectionLabel(boolean liked) { return liked ? "Remove from collection" : "Add to collection"; }
 
-    static int shuffleIcon(boolean on, boolean smart) { return smart ? R.drawable.spotishit_np_smart_shuffle : on ? R.drawable.spotishit_np_shuffle_on : R.drawable.spotishit_np_shuffle; }
+    static int shuffleIcon(boolean on, boolean smart) { return smart ? R.drawable.musify_np_smart_shuffle : on ? R.drawable.musify_np_shuffle_on : R.drawable.musify_np_shuffle; }
 
     static int rank(String action) { return SHUFFLE.equals(action) ? 0 : LIKE.equals(action) ? 1 : SMART.equals(action) ? 2 : 3; }
 
@@ -45,10 +45,10 @@ public final class PlaybackButtons {
             switch (action(button)) {
                 case LIKE:
                     boolean liked = button.icon == CommandButton.ICON_HEART_FILLED;
-                    result.add(rebuild(button, Lang.t(collectionLabel(liked)), liked ? R.drawable.spotishit_np_added : R.drawable.spotishit_np_add));
+                    result.add(rebuild(button, Lang.t(collectionLabel(liked)), liked ? R.drawable.musify_np_added : R.drawable.musify_np_add));
                     break;
                 case SHUFFLE: result.add(rebuild(button, Lang.t("Toggle shuffle"), shuffleIcon(button.icon == CommandButton.ICON_SHUFFLE_ON, smartOn))); break;
-                case SMART: result.add(rebuild(button, button.displayName.toString(), R.drawable.spotishit_np_smart_shuffle)); break;
+                case SMART: result.add(rebuild(button, button.displayName.toString(), R.drawable.musify_np_smart_shuffle)); break;
                 default: result.add(button); break;
             }
         }

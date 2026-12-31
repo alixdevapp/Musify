@@ -57,7 +57,7 @@ final class PlaybackAuthView {
     private WebView popup;
     private WebView bootstrap;
     private Runnable timeout;
-    private String report = "Musicfy account setup " + ProtectedDiagnostics.RELEASE;
+    private String report = "Musify account setup " + ProtectedDiagnostics.RELEASE;
     private long begun;
     PlaybackAuthView(Context context, Bundle request, Consumer<Bundle> ready, Consumer<Event> status) {
         PlaybackProfile.require(); this.context = context; this.request = new Bundle(request);

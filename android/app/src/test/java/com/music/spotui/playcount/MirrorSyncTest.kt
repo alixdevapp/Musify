@@ -23,7 +23,7 @@ import org.junit.Test
 
 /**
  * The rules that keep the play count page, and with it the other Spotify devices, in step with
- * Spotishit. The sequences are the ones a desktop caused on 2026-12-21, when its commands were lost.
+ * Musify. The sequences are the ones a desktop caused on 2026-12-21, when its commands were lost.
  */
 class MirrorSyncTest {
     private val before = "spotify:track:4BtmxUtGTm1Fo4jXrBbjD1"
@@ -112,9 +112,9 @@ class MirrorSyncTest {
         assertEquals(Match.NONE, starts.match(TrackPlaybackCommand(song, false, 9_200L), 11_000L))
     }
 
-    /** Two quick skips in Spotishit: the answer to the first start arrives after the second was sent. */
+    /** Two quick skips in Musify: the answer to the first start arrives after the second was sent. */
     @Test
-    fun aLateAnswerDoesNotTakeSpotishitBack() {
+    fun aLateAnswerDoesNotTakeMusifyBack() {
         val starts = OwnStarts()
         starts.sent(song, 0L, "spotify:playlist:x", now = 1_000L)
         starts.sent(after, 0L, "spotify:playlist:x", now = 1_500L)
@@ -125,7 +125,7 @@ class MirrorSyncTest {
 
     /**
      * On 2026-12-23 the connection was lost at a skip. The request for that song reached Spotify
-     * 31 seconds later, when Spotishit played another song, which its answer then skipped.
+     * 31 seconds later, when Musify played another song, which its answer then skipped.
      */
     @Test
     fun theAnswerToAStartThatWasHeldUpOfflineIsNotFollowed() {
@@ -172,7 +172,7 @@ class MirrorSyncTest {
         assertEquals(Match.NONE, starts.match(wrong, 1_400L))
     }
 
-    /** On 2026-12-22 five starts in a row were answered so, and each one skipped Spotishit's song. */
+    /** On 2026-12-22 five starts in a row were answered so, and each one skipped Musify's song. */
     @Test
     fun aSongStartedAloneThatLeadsToAnotherSongIsNotASkip() {
         val starts = OwnStarts()
@@ -207,7 +207,7 @@ class MirrorSyncTest {
         assertEquals("a page that knows the song before names it itself", Follow.None, follow(same(seek = 0L, back = before), position = 1_000L))
     }
 
-    /** The page can still be on the song before while Spotishit's next song is on its way to it. */
+    /** The page can still be on the song before while Musify's next song is on its way to it. */
     @Test
     fun aPauseIsForWhatIsHeardWhicheverSongThePageShows() {
         assertEquals(Follow.Pause, follow(same(paused = true), position = 500L, local = after))
@@ -217,7 +217,7 @@ class MirrorSyncTest {
     }
 
     @Test
-    fun songsOfThePagesListAreRowsOfSpotishitsQueue() {
+    fun songsOfThePagesListAreRowsOfMusifysQueue() {
         val list = "spotify:playlist:x"
         fun to(uri: String, context: String = list) = TrackPlaybackCommand(uri, false, null, stateId = "n", prevStateId = "o", contextUri = context, following = listOf(uri))
         assertEquals(Follow.Next, follow(to(after), 30_000L, list = list))
@@ -255,30 +255,30 @@ class MirrorSyncTest {
         assertEquals("shuffle on the desktop", Step.ToLocal(shuffled), sync.step(shuffled, off, 1_000L))
         assertEquals("on its way", Step.None, sync.step(shuffled, off, 1_500L))
         assertEquals(Step.None, sync.step(shuffled, shuffled, 2_000L))
-        assertEquals("repeat in Musicfy", Step.ToPage(PageOptions(true, 1)), sync.step(shuffled, PageOptions(true, 1), 3_000L))
+        assertEquals("repeat in Musify", Step.ToPage(PageOptions(true, 1)), sync.step(shuffled, PageOptions(true, 1), 3_000L))
         assertEquals(Step.None, sync.step(PageOptions(true, 1), PageOptions(true, 1), 3_400L))
         assertEquals("both off again on the desktop", Step.ToLocal(off), sync.step(off, PageOptions(true, 1), 4_000L))
     }
 
     @Test
-    fun changesOnTheDesktopFollowEachOtherWhileSpotishitIsNotRead() {
-        // As logged on 2026-12-21: paused, Spotishit is not sampled, so no state ever shows both alike.
+    fun changesOnTheDesktopFollowEachOtherWhileMusifyIsNotRead() {
+        // As logged on 2026-12-21: paused, Musify is not sampled, so no state ever shows both alike.
         val sync = OptionSync()
         assertEquals(Step.None, sync.step(off, off, 0L))
         assertEquals("shuffle on", Step.ToLocal(shuffled), sync.step(shuffled, off, 1_000L))
         assertEquals("shuffle off", Step.ToLocal(off), sync.step(off, shuffled, 3_500L))
         assertEquals("repeat the list", Step.ToLocal(repeated), sync.step(repeated, off, 6_000L))
         assertEquals("repeat one", Step.ToLocal(PageOptions(false, 2)), sync.step(PageOptions(false, 2), repeated, 8_000L))
-        assertEquals("shuffle before Musicfy shows it", Step.ToLocal(PageOptions(true, 2)), sync.step(PageOptions(true, 2), repeated, 8_300L))
+        assertEquals("shuffle before Musify shows it", Step.ToLocal(PageOptions(true, 2)), sync.step(PageOptions(true, 2), repeated, 8_300L))
     }
 
     /** The page runs one request after the other and reports its state after each of them. */
     @Test
-    fun aHalfAnsweredRequestDoesNotChangeSpotishit() {
+    fun aHalfAnsweredRequestDoesNotChangeMusify() {
         val both = PageOptions(true, 1)
         val sync = OptionSync()
         assertEquals(Step.None, sync.step(off, off, 0L))
-        assertEquals("shuffle and repeat in Musicfy", Step.ToPage(both), sync.step(off, both, 1_000L))
+        assertEquals("shuffle and repeat in Musify", Step.ToPage(both), sync.step(off, both, 1_000L))
         assertEquals("shuffle is set, repeat follows", Step.None, sync.step(shuffled, both, 1_200L))
         assertEquals(Step.None, sync.step(both, both, 1_400L))
 
@@ -312,7 +312,7 @@ class MirrorSyncTest {
     }
 
     @Test
-    fun aSettingThePageDoesNotTakeStaysInSpotishit() {
+    fun aSettingThePageDoesNotTakeStaysInMusify() {
         val both = PageOptions(true, 1)
         val sync = OptionSync()
         assertEquals(Step.None, sync.step(off, off, 0L))
@@ -327,7 +327,7 @@ class MirrorSyncTest {
         val queue = listOf("a", "b", "c", "d")
         assertEquals(1, MirrorList.nextRow("d", queue, 0, shuffled = false))
         assertEquals(3, MirrorList.nextRow("d", queue, 0, shuffled = true))
-        assertEquals("a song Musicfy does not hold", 1, MirrorList.nextRow("x", queue, 0, shuffled = true))
+        assertEquals("a song Musify does not hold", 1, MirrorList.nextRow("x", queue, 0, shuffled = true))
         assertEquals("a song already played", 3, MirrorList.nextRow("a", queue, 2, shuffled = true))
     }
 
@@ -339,7 +339,7 @@ class MirrorSyncTest {
     }
 
     @Test
-    fun aNewStartTakesSpotishitsSettingsAndRefusalsEnd() {
+    fun aNewStartTakesMusifysSettingsAndRefusalsEnd() {
         val sync = OptionSync()
         assertEquals("nothing agreed yet", Step.ToPage(off), sync.step(repeated, off, 0L))
         assertEquals(Step.ToPage(off), sync.step(repeated, off, 3_000L))
@@ -350,7 +350,7 @@ class MirrorSyncTest {
         sync.reset()
         sync.step(off, off, 10_000L)
         assertEquals(Step.ToLocal(repeated), sync.step(repeated, off, 11_000L))
-        assertEquals("Musicfy kept its own setting, so the page shows that", Step.ToPage(off), sync.step(repeated, off, 14_000L))
+        assertEquals("Musify kept its own setting, so the page shows that", Step.ToPage(off), sync.step(repeated, off, 14_000L))
     }
 
     @Test

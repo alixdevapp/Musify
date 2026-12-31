@@ -35,9 +35,9 @@ dependencyResolutionManagement {
 // Build-time bytecode hooks for the library classes that the shipped build patches.
 includeBuild("build-logic")
 
-rootProject.name = "spotishit"
+rootProject.name = "musify"
 include(":app")
-// Spotishit for Wear OS (watch app); it shares wear/shared with the phone app.
+// Musify for Wear OS (watch app); it shares wear/shared with the phone app.
 include(":wear")
 // The HTTP client of :spotify and :innertube, a thin layer over OkHttp.
 include(":http")

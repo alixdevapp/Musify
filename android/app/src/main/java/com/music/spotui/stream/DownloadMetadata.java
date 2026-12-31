@@ -75,9 +75,9 @@ public final class DownloadMetadata {
         if (installed) return;
         installed = true;
         AppUse.INSTANCE.whenUsed(() -> {
-            Log.i("SpotishitRepair", "saved music repair scheduled");
+            Log.i("MusifyRepair", "saved music repair scheduled");
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                Thread worker = new Thread(() -> repair(context.getApplicationContext()), "Spotishit-download-tags");
+                Thread worker = new Thread(() -> repair(context.getApplicationContext()), "Musify-download-tags");
                 worker.setDaemon(true); worker.start();
             }, 2500L);
             return Unit.INSTANCE;
@@ -87,15 +87,15 @@ public final class DownloadMetadata {
     private static String stamp(File file) { return "1:" + file.length() + ":" + file.lastModified(); }
 
     private static boolean tagged(Context context, File file) {
-        return stamp(file).equals(context.getSharedPreferences("spotishit_music_folder", 0).getString("tags:" + file.getAbsolutePath(), ""));
+        return stamp(file).equals(context.getSharedPreferences("musify_music_folder", 0).getString("tags:" + file.getAbsolutePath(), ""));
     }
 
     public static void saved(Context context, File file) {
-        context.getSharedPreferences("spotishit_music_folder", 0).edit().putString("tags:" + file.getAbsolutePath(), stamp(file)).apply();
+        context.getSharedPreferences("musify_music_folder", 0).edit().putString("tags:" + file.getAbsolutePath(), stamp(file)).apply();
     }
 
     /** Preference file that holds the stamps and the per-file repair outcomes. */
-    private static final String PREFS = "spotishit_music_folder";
+    private static final String PREFS = "musify_music_folder";
 
     private static String mark(Context context, String key) {
         return context.getSharedPreferences(PREFS, 0).getString(key, "");
@@ -119,7 +119,7 @@ public final class DownloadMetadata {
         try {
             return DownloadCacheKt.getDownloadedEntries(context);
         } catch (RuntimeException error) {
-            Log.w("SpotishitRepair", "saved music list unavailable " + error.getClass().getSimpleName());
+            Log.w("MusifyRepair", "saved music list unavailable " + error.getClass().getSimpleName());
             return java.util.Collections.emptyList();
         }
     }
@@ -129,14 +129,14 @@ public final class DownloadMetadata {
      * in-place replacements, resolves numbered duplicates, and then tags saved files that do not
      * yet carry the stamp. Each file is attempted at most once: the path is recorded before the
      * attempt and the outcome is recorded after it. Changes and skipped files are logged under
-     * the SpotishitRepair tag; files already handled are passed over silently.
+     * the MusifyRepair tag; files already handled are passed over silently.
      */
     private static void repair(Context context) {
-        Log.i("SpotishitRepair", "saved music repair pass started");
+        Log.i("MusifyRepair", "saved music repair pass started");
         try { MusicFolder.recoverRetags(context); }
-        catch (Throwable error) { Log.w("SpotishitRepair", "retag recovery deferred " + error.getClass().getSimpleName()); }
+        catch (Throwable error) { Log.w("MusifyRepair", "retag recovery deferred " + error.getClass().getSimpleName()); }
         List<Pair<SongsModel, String>> saved = savedEntries(context);
-        Log.i("SpotishitRepair", "saved music repair pass entries=" + saved.size());
+        Log.i("MusifyRepair", "saved music repair pass entries=" + saved.size());
         for (Pair<SongsModel, String> entry : saved) {
             if (DownloadFolder.isDocument(entry.getSecond())) { continue; }
             File file = new File(entry.getSecond());
@@ -147,8 +147,8 @@ public final class DownloadMetadata {
                 record(context, key, "started");
                 String outcome = MusicFolder.resolveDuplicate(context, entry.getFirst(), file);
                 record(context, key, outcome);
-                Log.i("SpotishitRepair", "saved music duplicate check: " + outcome + " name=" + file.getName());
-            } catch (Throwable error) { Log.w("SpotishitRepair", "duplicate check deferred " + error.getClass().getSimpleName()); }
+                Log.i("MusifyRepair", "saved music duplicate check: " + outcome + " name=" + file.getName());
+            } catch (Throwable error) { Log.w("MusifyRepair", "duplicate check deferred " + error.getClass().getSimpleName()); }
         }
         for (Pair<SongsModel, String> entry : savedEntries(context)) {
             try {
@@ -175,7 +175,7 @@ public final class DownloadMetadata {
                         if (RepairRules.TIMED_OUT.equals(outcome)) {
                             record(context, tryKey, String.valueOf(timeouts + 1));
                         }
-                        Log.i("SpotishitRepair", "saved music repair: " + outcome + " name=" + canonical.getName());
+                        Log.i("MusifyRepair", "saved music repair: " + outcome + " name=" + canonical.getName());
                         break;
                     }
                     case TAGGED:
@@ -183,16 +183,16 @@ public final class DownloadMetadata {
                         break;
                     case PRIVATE_COPY:
                         record(context, key, "skipped: private copy");
-                        Log.i("SpotishitRepair", "saved music repair skipped: private copy name=" + canonical.getName());
+                        Log.i("MusifyRepair", "saved music repair skipped: private copy name=" + canonical.getName());
                         break;
                     case UNREGISTERED:
                         record(context, key, "skipped: not registered");
-                        Log.w("SpotishitRepair", "saved music repair skipped: not registered name=" + canonical.getName());
+                        Log.w("MusifyRepair", "saved music repair skipped: not registered name=" + canonical.getName());
                         break;
                     default:
                         break;
                 }
-            } catch (Throwable error) { Log.w("SpotishitRepair", "saved music repair deferred " + error.getClass().getSimpleName()); }
+            } catch (Throwable error) { Log.w("MusifyRepair", "saved music repair deferred " + error.getClass().getSimpleName()); }
         }
     }
 
@@ -306,20 +306,20 @@ public final class DownloadMetadata {
             MediaMetadataRetriever reader = new MediaMetadataRetriever();
             try { reader.setDataSource(source.getAbsolutePath()); missingCover = artwork == null && reader.getEmbeddedPicture() == null && !song.getCoverUri().isEmpty(); }
             finally { reader.release(); }
-            if (missingCover) { Log.w("SpotishitTags", "cover unavailable; original audio retained for retry"); return kept(source); }
-            output = File.createTempFile("spotishit-tags-", extension, context.getCacheDir());
+            if (missingCover) { Log.w("MusifyTags", "cover unavailable; original audio retained for retry"); return kept(source); }
+            output = File.createTempFile("musify-tags-", extension, context.getCacheDir());
             String block = artwork != null && (extension.equals(".ogg") || extension.equals(".opus")) ? picture(artwork) : null;
             DownloadTrackInfo.Info release = DownloadTrackInfo.lookup(song.getSpotifyTrackId());
             String command = command(song, source, artwork, output, block, release);
             Object tagged = NbStream.legacy("runFfmpeg", new Class[]{String.class}, command);
             if (tagged == null) {
                 output.delete();
-                Log.i("SpotishitTags", "no download provider for tagging; original audio retained");
+                Log.i("MusifyTags", "no download provider for tagging; original audio retained");
                 return kept(source);
             }
             if (FfmpegRun.timedOutOnThisThread()) {
                 output.delete();
-                Log.w("SpotishitTags", "metadata tags timed out after " + FfmpegRun.TIMEOUT_MS + " ms; original audio retained for a later start");
+                Log.w("MusifyTags", "metadata tags timed out after " + FfmpegRun.TIMEOUT_MS + " ms; original audio retained for a later start");
                 return new Prepared(source, Prepared.Status.TIMED_OUT);
             }
             if (!Boolean.TRUE.equals(tagged) || output.length() == 0
@@ -329,12 +329,12 @@ public final class DownloadMetadata {
                 try { check.setDataSource(output.getAbsolutePath()); if (check.getEmbeddedPicture() == null) throw new IllegalStateException("Cover was not embedded"); }
                 finally { check.release(); }
             }
-            Log.i("SpotishitTags", "embedded artwork and known track metadata format=" + extension);
+            Log.i("MusifyTags", "embedded artwork and known track metadata format=" + extension);
             boolean complete = release != null || !DownloadTrackInfo.isCatalogId(song.getSpotifyTrackId());
             return new Prepared(output, complete ? Prepared.Status.TAGGED : Prepared.Status.PARTLY);
         } catch (Throwable error) {
             if (output != null) output.delete();
-            Log.w("SpotishitTags", "metadata repair deferred; original audio retained " + error.getClass().getSimpleName());
+            Log.w("MusifyTags", "metadata repair deferred; original audio retained " + error.getClass().getSimpleName());
             return new Prepared(source, Prepared.Status.FAILED);
         }
     }

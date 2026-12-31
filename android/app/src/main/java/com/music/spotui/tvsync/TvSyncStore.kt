@@ -21,7 +21,7 @@ import kotlinx.serialization.json.Json
 import java.util.UUID
 
 /**
- * Persistent storage and observable state for Spotishit Mobile ↔ Spotishit TV pairing.
+ * Persistent storage and observable state for Musify Mobile ↔ Musify TV pairing.
  *
  * Keeps the paired phone record on TV, the list of paired TVs and sync toggles on Mobile, and a
  * reactive [themeRevision] counter so the TV Compose shell immediately repaints when a theme or
@@ -29,7 +29,7 @@ import java.util.UUID
  */
 object TvSyncStore {
 
-    private const val PREFS = "spotishit_tv_sync"
+    private const val PREFS = "musify_tv_sync"
     private const val KEY_DEVICE_ID = "device_id"
     private const val KEY_PAIRED_PHONE = "paired_phone"
     private const val KEY_PAIRED_TVS = "paired_tvs"

@@ -8,9 +8,9 @@ the project root. Spotishit is not affiliated with, endorsed by, or
 sponsored by any music streaming service.
 -->
 
-# Spotishit Plugin Host (`modules/plugin-host`)
+# Musify Plugin Host (`modules/plugin-host`)
 
-Android library module (`com.music.spotui.plugin.host`) implementing the host side of the Spotishit plugin architecture defined in `docs/plugins/ARCHITECTURE.md`.
+Android library module (`com.music.spotui.plugin.host`) implementing the host side of the Musify plugin architecture defined in `docs/plugins/ARCHITECTURE.md`.
 
 ## Responsibilities
 
@@ -45,7 +45,7 @@ Requires JDK 21 and Android SDK (`compileSdk 36`, `minSdk 26`). The module is no
    - Create one `PluginHost` instance scoped to the `Application` (for example via Hilt `@Singleton`), call `pluginHost.start()` after startup, and `pluginHost.close()` on teardown.
    - Forward ExoPlayer/Media3 state transitions, queue updates, and position discontinuities to `pluginHost.observerFanOut` and `pluginHost.dispatcher.notifyLocalTrackPlayback(snapshot)`.
    - On playback resolution, call `pluginHost.dispatcher.resolvePlayback(track, interactiveTap, pinnedProviderId)` and bridge the resulting `StreamResult` with `pluginHost.streamBridge.bridge(...)` into a Media3 `MediaItem` + `DataSource.Factory`.
-   - Build Settings → Plugins and `DangerousModeConsentActivity` around `pluginHost.catalog.plugins`, `pluginHost.trustStore`, `pluginHost.orderingStore`, `pluginHost.dangerousLoader`, and the disclosure strings in `@string/spotishit_plugin_dangerous_*`.
+   - Build Settings → Plugins and `DangerousModeConsentActivity` around `pluginHost.catalog.plugins`, `pluginHost.trustStore`, `pluginHost.orderingStore`, `pluginHost.dangerousLoader`, and the disclosure strings in `@string/musify_plugin_dangerous_*`.
 
 ## License
 

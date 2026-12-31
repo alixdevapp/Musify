@@ -203,7 +203,7 @@ object ClusterParser {
                     continue
                 }
                 val name = info.optString("name")
-                if (name.isEmpty() || name.lowercase(Locale.ROOT).startsWith("spotishit")) {
+                if (name.isEmpty() || name.lowercase(Locale.ROOT).startsWith("musify")) {
                     continue
                 }
                 val capabilities = info.optObject("capabilities")

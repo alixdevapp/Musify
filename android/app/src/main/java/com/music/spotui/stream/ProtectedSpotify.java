@@ -770,7 +770,7 @@ public final class ProtectedSpotify {
                 ProtectedAudioOutput.configure(this.player);
                 trace("native output configured with media focus and unity app gain");
                 step("drm-setup");
-                DataSource.Factory readTimeoutMs = new DefaultHttpDataSource.Factory().setUserAgent("Musicfy/1.8.410 AndroidXMedia3/1.10.1").setConnectTimeoutMs(8000).setReadTimeoutMs(8000);
+                DataSource.Factory readTimeoutMs = new DefaultHttpDataSource.Factory().setUserAgent("Musify/1.8.410 AndroidXMedia3/1.10.1").setConnectTimeoutMs(8000).setReadTimeoutMs(8000);
                 HttpMediaDrmCallback httpMediaDrmCallback = new HttpMediaDrmCallback(ProtectedSpotify.LICENSE, true, readTimeoutMs);
                 ProtectedWebAuth.State stateCurrent = ProtectedWebAuth.current(str2);
                 httpMediaDrmCallback.setKeyRequestProperty("Authorization", "Bearer " + (stateCurrent == null ? str2 : stateCurrent.bearer));
@@ -783,7 +783,7 @@ public final class ProtectedSpotify {
                 trace("native DRM builder accepted; unused session keepalive disabled with TIME_UNSET");
                 Object objInvokeOwner = ProtectedSpotify.invokeOwner("newNativePlaybackIdentity", new Class[]{String.class, Integer.class}, this.query, Integer.valueOf(((Number) this.song.getClass().getMethod("getId", null).invoke(this.song, null)).intValue()));
                 ((Map) ProtectedSpotify.field(ProtectedSpotify.OWNER, "nativeIdentityByPlayer")).put(this.player, objInvokeOwner);
-                MediaItem mediaItemBuild = ((MediaItem) ProtectedSpotify.invokeOwner("buildMediaItem", new Class[]{String.class, String.class, objInvokeOwner.getClass()}, str, "audio/mp4", objInvokeOwner)).buildUpon().setCustomCacheKey("spotishit-protected:" + this.assetId).setDrmConfiguration(new MediaItem.DrmConfiguration.Builder(C.WIDEVINE_UUID).setLicenseUri(ProtectedSpotify.LICENSE).setForceDefaultLicenseUri(true).setPlayClearContentWithoutKey(false).build()).build();
+                MediaItem mediaItemBuild = ((MediaItem) ProtectedSpotify.invokeOwner("buildMediaItem", new Class[]{String.class, String.class, objInvokeOwner.getClass()}, str, "audio/mp4", objInvokeOwner)).buildUpon().setCustomCacheKey("musify-protected:" + this.assetId).setDrmConfiguration(new MediaItem.DrmConfiguration.Builder(C.WIDEVINE_UUID).setLicenseUri(ProtectedSpotify.LICENSE).setForceDefaultLicenseUri(true).setPlayClearContentWithoutKey(false).build()).build();
                 step("media-source");
                 this.resolvedCdn = str;
                 this.samples = new ProtectedSamples(new Consumer() {

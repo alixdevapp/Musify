@@ -47,7 +47,7 @@ import java.util.concurrent.ExecutorService;
  * stored once.
  */
 public final class DirectEagerCache {
-    private static final String TAG = "SpotishitDirect";
+    private static final String TAG = "MusifyDirect";
     private static final String DOWNLOAD_CACHE = "com.music.spotui.data.preferences.DownloadCacheKt";
     private static final String OWNER = "com.music.spotui.di.SongPlayer";
     private static final long MIN_WAV_BYTES = 128L * 1024L;
@@ -55,7 +55,7 @@ public final class DirectEagerCache {
     private static final long MAX_ASSET_BYTES = 64L * 1024L * 1024L;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
-    private static final ExecutorService WORKER = Workers.single("spotishit-direct-eager-cache", Thread.NORM_PRIORITY - 1);
+    private static final ExecutorService WORKER = Workers.single("musify-direct-eager-cache", Thread.NORM_PRIORITY - 1);
 
     /** Track ids with a copy being written, so one track is never written twice at once. */
     private static final Set<String> IN_FLIGHT = Collections.synchronizedSet(new HashSet<>());
@@ -215,7 +215,7 @@ public final class DirectEagerCache {
      */
     private static long fetch(Context context, String cdnUrl, String assetId, File target) throws Exception {
         DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory()
-                .setUserAgent("Musicfy/1.8.410 AndroidXMedia3/1.10.1")
+                .setUserAgent("Musify/1.8.410 AndroidXMedia3/1.10.1")
                 .setConnectTimeoutMs(10_000)
                 .setReadTimeoutMs(15_000)
                 .setAllowCrossProtocolRedirects(true);
@@ -226,7 +226,7 @@ public final class DirectEagerCache {
                 Object cached = PlaybackReflect.call(PlaybackReflect.owner(OWNER), "cacheDataSourceFactory", context);
                 if (cached instanceof CacheDataSource.Factory) {
                     factory = ((CacheDataSource.Factory) cached).setUpstreamDataSourceFactory(http);
-                    key = "spotishit-protected:" + assetId;
+                    key = "musify-protected:" + assetId;
                 }
             } catch (Throwable ignored) {
                 // The plain request below reads the same bytes.

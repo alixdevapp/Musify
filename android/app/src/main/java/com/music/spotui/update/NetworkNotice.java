@@ -37,7 +37,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * compact themed Offline and Limited network notice.
  */
 public final class NetworkNotice {
-    private static final String TAG = "SpotishitNetwork";
+    private static final String TAG = "MusifyNetwork";
     static final int ONLINE = 0;
     static final int OFFLINE = 1;
     static final int LIMITED = 2;
@@ -50,7 +50,7 @@ public final class NetworkNotice {
     private static final ConnectionLosses LOSSES = new ConnectionLosses();
     private static volatile boolean lastSnapshotValidatedOnline = true;
     private static volatile ConnectivitySnapshot lastSnapshot;
-    private static final ExecutorService SAVED_CHECK_EXECUTOR = Workers.single("Spotishit-network-saved");
+    private static final ExecutorService SAVED_CHECK_EXECUTOR = Workers.single("Musify-network-saved");
 
     private static Handler main;
     private static ConnectivityManager manager;
@@ -110,7 +110,7 @@ public final class NetworkNotice {
         try {
             host = new WeakReference<>(activity);
             appContext = activity.getApplicationContext();
-            String test = activity.getIntent() == null ? null : activity.getIntent().getStringExtra("spotishit_network_test");
+            String test = activity.getIntent() == null ? null : activity.getIntent().getStringExtra("musify_network_test");
             forced = forcedState(test);
             initialize(appContext);
             refreshSavedAvailabilityAsync(false);

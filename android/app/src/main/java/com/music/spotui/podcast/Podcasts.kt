@@ -78,7 +78,7 @@ data class EpisodeInfo(
  */
 object Podcasts {
     private const val TAG = "Podcasts"
-    private const val PREFS = "spotishit_podcasts"
+    private const val PREFS = "musify_podcasts"
     /**
      * The stored followed shows of one account are kept under this prefix plus its owner id. A
      * copy an earlier build stored without an owner (`followed_shows`) is left unread.
@@ -190,7 +190,7 @@ object Podcasts {
         context.applicationContext.getSharedPreferences(PREFS_PLAYBACK, Context.MODE_PRIVATE).edit().putBoolean(KEY_SERVICE_COPY, on).apply()
     }
 
-    private const val PREFS_PLAYBACK = "spotishit_podcast_playback"
+    private const val PREFS_PLAYBACK = "musify_podcast_playback"
     private const val KEY_SERVICE_COPY = "service_copy"
     private const val COPY_TTL_MS = 20L * 60_000L
 

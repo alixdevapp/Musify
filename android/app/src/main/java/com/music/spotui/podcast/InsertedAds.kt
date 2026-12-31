@@ -49,7 +49,7 @@ import okhttp3.Request
  *    later episode.
  * 2. The frame hashes of episodes played before (`episodes/`): frames shared with another
  *    episode were joined in, because each recording is encoded on its own.
- * 3. On an unmetered network, a second copy of the episode requested under Spotishit's own name
+ * 3. On an unmetered network, a second copy of the episode requested under Musify's own name
  *    (setting "Compare with a second copy"), which the host usually fills with other
  *    advertisements. It is requested only while the difference between the file's length and the
  *    episode length the catalog lists is not yet accounted for.
@@ -62,13 +62,13 @@ import okhttp3.Request
  * here and in later episodes (`kept.bin`).
  *
  * Only MP3 files are read; other formats are left alone. Everything is stored on this device in
- * `no_backup/podcast-ads`, results in `spotishit_inserted_ad_results` and settings in
- * `spotishit_inserted_ads`.
+ * `no_backup/podcast-ads`, results in `musify_inserted_ad_results` and settings in
+ * `musify_inserted_ads`.
  */
 object InsertedAds {
-    private const val TAG = "SpotishitAds"
-    private const val PREFS = "spotishit_inserted_ads"
-    private const val RESULTS_PREFS = "spotishit_inserted_ad_results"
+    private const val TAG = "MusifyAds"
+    private const val PREFS = "musify_inserted_ads"
+    private const val RESULTS_PREFS = "musify_inserted_ad_results"
     private const val KEY_ON = "on"
     private const val KEY_COMPARE = "compare_copy"
 
@@ -139,9 +139,9 @@ object InsertedAds {
     /** How long the second copy may still take after the first one was read. */
     private const val COMPARE_WAIT_MS = 4L * 60_000L
 
-    private val worker = Workers.single("SpotishitAds")
-    private val copyWorker = Workers.single("SpotishitAdsCopy")
-    private val keepWorker = Workers.single("SpotishitAdsKeep")
+    private val worker = Workers.single("MusifyAds")
+    private val copyWorker = Workers.single("MusifyAdsCopy")
+    private val keepWorker = Workers.single("MusifyAdsKeep")
     private val storeLock = Any()
 
     private val found = ConcurrentHashMap<String, List<LongRange>>()
@@ -825,7 +825,7 @@ object InsertedAds {
     }
 
     /**
-     * The second copy of the episode, requested under Spotishit's own name so the host chooses
+     * The second copy of the episode, requested under Musify's own name so the host chooses
      * its advertisements anew. Only frame hashes are kept, and reading stops when the network
      * becomes metered.
      */
@@ -859,7 +859,7 @@ object InsertedAds {
                 // A downloaded episode is compared with the file its publisher serves now.
                 val address = if (job.file == null) job.url else runBlocking { Podcasts.audioUrl(job.app, job.episodeId) }?.first ?: return
                 val request = Request.Builder().url(address)
-                    .header("User-Agent", "Musicfy/${com.music.spotui.BuildConfig.VERSION_NAME} (Android; podcast comparison)")
+                    .header("User-Agent", "Musify/${com.music.spotui.BuildConfig.VERSION_NAME} (Android; podcast comparison)")
                     .header("Accept-Encoding", "identity")
                     .build()
                 val c = client.newCall(request)

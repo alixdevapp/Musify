@@ -31,7 +31,7 @@ class CountScenarioTest {
         val player = phone.player
         val spotify = phone.spotify
 
-        /** [count] songs of two to five minutes whose recording in Spotishit is longer than Spotify's by [apart] ms. */
+        /** [count] songs of two to five minutes whose recording in Musify is longer than Spotify's by [apart] ms. */
         fun songs(count: Int, apart: LongRange = -300L..300L): List<SimSong> =
             phone.tracks.filter { it.pageMs >= 110_000L && it.localMs - it.pageMs in apart }.take(count).also { assertEquals(count, it.size) }
 
@@ -69,11 +69,11 @@ class CountScenarioTest {
     @Test
     fun aSongThatRepeatsStandsThereOncePerListen() = assertRepeats(-300L..300L)
 
-    /** Spotishit begins the song again before the page is at the end of it. */
+    /** Musify begins the song again before the page is at the end of it. */
     @Test
     fun aShorterRecordingThatRepeatsStandsThereOncePerListen() = assertRepeats(-6_000L..-2_000L)
 
-    /** The page begins the song again before Spotishit is at the end of it. */
+    /** The page begins the song again before Musify is at the end of it. */
     @Test
     fun aLongerRecordingThatRepeatsStandsThereOncePerListen() = assertRepeats(2_000L..7_000L)
 
@@ -219,19 +219,19 @@ class CountScenarioTest {
 
     /** The first request reached Spotify after the second one, which had started the song. */
     @Test
-    fun aStartThatArrivesLateDoesNotMoveSpotishitBack() = history(plays = 2) {
+    fun aStartThatArrivesLateDoesNotMoveMusifyBack() = history(plays = 2) {
         play(songs(3))
         pass(50.0)
         spotify.fates += Fate(reachesMs = 14_000L, repliesMs = 3_000L, NO_ANSWER)
         spotify.fates += Fate(reachesMs = 300L, repliesMs = 400L)
         player.skip(true)
         pass(60.0)
-        check("Musicfy went back", player.position() > 55_000L)
+        check("Musify went back", player.position() > 55_000L)
     }
 
     /** The page went on to the song by itself while the start of it was under way. */
     @Test
-    fun aStartOfASongThatThePageIsOnDoesNotMoveSpotishitBack() {
+    fun aStartOfASongThatThePageIsOnDoesNotMoveMusifyBack() {
         for (step in 1..12) history(plays = 2) {
             val songs = songs(1, -4_000L..-2_000L) + songs(2)
             play(songs)
@@ -239,13 +239,13 @@ class CountScenarioTest {
             spotify.fates += Fate(reachesMs = 3_000L + step * 300L, repliesMs = 3_100L + step * 300L)
             while (player.song === songs[0]) pass(0.5)
             pass(50.0)
-            check("Musicfy went back", player.position() > 45_000L)
+            check("Musify went back", player.position() > 45_000L)
         }
     }
 
     /** With repeat for one song the page begins it again by itself, before the start of the new play arrives. */
     @Test
-    fun aStartOfASongThatRepeatsDoesNotMoveSpotishitBack() {
+    fun aStartOfASongThatRepeatsDoesNotMoveMusifyBack() {
         for (step in 1..12) history(plays = 2) {
             play(songs(3))
             pass(20.0)
@@ -254,7 +254,7 @@ class CountScenarioTest {
             spotify.fates += Fate(reachesMs = step * 500L, repliesMs = 100L + step * 500L)
             while (player.ledger.plays.size < 2) pass(0.5)
             pass(50.0)
-            check("Musicfy went back", player.position() > 45_000L)
+            check("Musify went back", player.position() > 45_000L)
         }
     }
 

@@ -113,7 +113,7 @@ class SharedPreferencesTrustStorage(
     }
 
     companion object {
-        const val DEFAULT_PREFS_NAME: String = "spotishit_plugin_trust"
+        const val DEFAULT_PREFS_NAME: String = "musify_plugin_trust"
         private const val KEY_PREFIX: String = "trust_"
     }
 }

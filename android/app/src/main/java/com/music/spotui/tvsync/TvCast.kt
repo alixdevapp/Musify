@@ -36,7 +36,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /**
- * Plays the phone's queue on a paired Spotishit TV and lets the phone's own player controls
+ * Plays the phone's queue on a paired Musify TV and lets the phone's own player controls
  * control it, the way a Spotify Connect device is controlled.
  *
  * While a TV is the output, the phone's player stays paused: play, pause, seek and track
@@ -60,11 +60,11 @@ object TvCast {
     private const val POLL_MS = 1_000L
     private const val MAX_FAILED_POLLS = 6
 
-    /** Prefix of the Connect output id used for a Spotishit TV. */
+    /** Prefix of the Connect output id used for a Musify TV. */
     const val OUTPUT_PREFIX = "tv:"
 
     /** Device type reported to the Connect picker; it selects the TV glyph. */
-    const val OUTPUT_TYPE = "Musicfy TV"
+    const val OUTPUT_TYPE = "Musify TV"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 

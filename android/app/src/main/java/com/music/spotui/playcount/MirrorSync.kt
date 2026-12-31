@@ -16,8 +16,8 @@ import com.music.spotui.connect.protocol.TrackUri
 import kotlin.math.abs
 
 /**
- * The songs around the one the page is started with, in the order Spotishit plays them. Other
- * Spotify apps then show Spotishit's queue, and their Next and Previous lead to its songs.
+ * The songs around the one the page is started with, in the order Musify plays them. Other
+ * Spotify apps then show Musify's queue, and their Next and Previous lead to its songs.
  */
 data class MirrorList(
     /** The playlist or album the queue comes from, or the started song's own address. */
@@ -66,7 +66,7 @@ data class MirrorList(
 
 /** Shuffle and repeat as the Web Player names them: [repeat] is 0 for off, 1 for the list, 2 for one song. */
 data class PageOptions(val shuffle: Boolean, val repeat: Int) {
-    /** [repeat] as Spotishit's Connect models name it (see [ConnectRepeatMode]). */
+    /** [repeat] as Musify's Connect models name it (see [ConnectRepeatMode]). */
     val connectRepeat: Int
         get() = when (repeat) {
             1 -> ConnectRepeatMode.CONTEXT
@@ -75,7 +75,7 @@ data class PageOptions(val shuffle: Boolean, val repeat: Int) {
         }
 
     companion object {
-        /** The options of Spotishit's player in the Web Player's terms. */
+        /** The options of Musify's player in the Web Player's terms. */
         fun of(shuffle: Boolean, connectRepeat: Int): PageOptions = PageOptions(
             shuffle,
             when (connectRepeat) {
@@ -88,10 +88,10 @@ data class PageOptions(val shuffle: Boolean, val repeat: Int) {
 }
 
 /**
- * Recognises the state Spotify sends in answer to a start that Spotishit asked for. Each start is
+ * Recognises the state Spotify sends in answer to a start that Musify asked for. Each start is
  * answered by one state. Every other state is a request of another Spotify app and is followed,
  * also right after a start. A request that was on its way when the connection was lost can reach
- * Spotify minutes later, when Spotishit plays another song already; its answer is told apart as
+ * Spotify minutes later, when Musify plays another song already; its answer is told apart as
  * well ([LATE_MS]). Times are milliseconds.
  */
 class OwnStarts {
@@ -204,10 +204,10 @@ class OwnStarts {
 }
 
 /**
- * Keeps shuffle and repeat the same on the page and on Spotishit's player. The side that changed
+ * Keeps shuffle and repeat the same on the page and on Musify's player. The side that changed
  * since both last agreed is followed by the other one, so a change on another device reaches
- * Spotishit and a change in Spotishit shows on the other devices. A request counts as agreed once
- * it is made: the side that was asked is not always read again before the next change (Spotishit
+ * Musify and a change in Musify shows on the other devices. A request counts as agreed once
+ * it is made: the side that was asked is not always read again before the next change (Musify
  * is not sampled while it is paused). Times are milliseconds.
  */
 class OptionSync {
@@ -217,7 +217,7 @@ class OptionSync {
         /** The page is set to [options]. */
         data class ToPage(val options: PageOptions) : Step()
 
-        /** Spotishit's player is set to [options]. */
+        /** Musify's player is set to [options]. */
         data class ToLocal(val options: PageOptions) : Step()
     }
 
@@ -230,7 +230,7 @@ class OptionSync {
     private val requests = ArrayList<Pair<PageOptions, Long>>()
     private var tries = 0
 
-    /** Another song or list starts on the page; Spotishit's settings count from there. */
+    /** Another song or list starts on the page; Musify's settings count from there. */
     fun reset() {
         agreed = null
         asked = Step.None
@@ -238,7 +238,7 @@ class OptionSync {
         tries = 0
     }
 
-    /** What to do when the page shows [page] and Spotishit has [local]. */
+    /** What to do when the page shows [page] and Musify has [local]. */
     fun step(page: PageOptions?, local: PageOptions, now: Long): Step {
         if (page == null) return Step.None
         if (page == local) {
@@ -253,7 +253,7 @@ class OptionSync {
         // The page shows a request that was withdrawn before it got there.
         requests.removeAll { now - it.second >= ANSWER_MS }
         val late = requests.any { it.first == page }
-        // A request without an effect ends with the page on Spotishit's settings.
+        // A request without an effect ends with the page on Musify's settings.
         val again = askedFor == page to local || partlyAnswered(page, local)
         // The page answers one setting after the other, and may still answer the request before.
         val answering = asked is Step.ToPage && askedFor?.second == local && now - askedAt < ANSWER_MS
@@ -265,7 +265,7 @@ class OptionSync {
             tries = 0
         }
         val before = agreed
-        // Spotishit may still show what it had before the last request.
+        // Musify may still show what it had before the last request.
         val taking = asked is Step.ToLocal && askedFor?.second == local && now - askedAt < ANSWER_MS
         val unchanged = local == before || taking
         val step = if (before != null && !again && !late && page != before && unchanged) Step.ToLocal(page) else Step.ToPage(local)
@@ -285,7 +285,7 @@ class OptionSync {
     fun <T> needs(page: PageOptions, wanted: PageOptions, setting: (PageOptions) -> T): Boolean =
         setting(page) != setting(wanted) || requests.any { setting(it.first) != setting(wanted) }
 
-    /** Whether the page was asked a moment ago for settings that Spotishit, on [local] now, no longer has. */
+    /** Whether the page was asked a moment ago for settings that Musify, on [local] now, no longer has. */
     private fun isComing(local: PageOptions, now: Long): Boolean =
         (asked as? Step.ToPage)?.let { it.options != local } == true && now - askedAt < ANSWER_MS
 

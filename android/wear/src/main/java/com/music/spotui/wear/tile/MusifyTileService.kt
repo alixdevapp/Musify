@@ -30,17 +30,17 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.music.spotui.wear.NowState
 import com.music.spotui.wear.PhoneLink
 import com.music.spotui.wear.R
-import com.music.spotui.wear.SpotishitTile
+import com.music.spotui.wear.MusifyTile
 import com.music.spotui.wear.WearActivity
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
 /**
- * The Spotishit tile: the song playing on the phone and a button that starts song recognition.
+ * The Musify tile: the song playing on the phone and a button that starts song recognition.
  * Tapping the song opens the watch app.
  */
-class SpotishitTileService : TileService() {
+class MusifyTileService : TileService() {
 
     private val scope = MainScope()
 
@@ -52,8 +52,8 @@ class SpotishitTileService : TileService() {
     override fun onTileRequest(requestParams: RequestBuilders.TileRequest): ListenableFuture<TileBuilders.Tile> {
         val answer = ResolvableFuture.create<TileBuilders.Tile>()
         scope.launch {
-            val now = PhoneLink.firstState(this@SpotishitTileService)
-            SpotishitTile.shows(now)
+            val now = PhoneLink.firstState(this@MusifyTileService)
+            MusifyTile.shows(now)
             answer.set(tile(requestParams.deviceConfiguration, now))
         }
         return answer
@@ -98,7 +98,7 @@ class SpotishitTileService : TileService() {
             .build()
         return PrimaryLayout.Builder(device)
             .setPrimaryLabelTextContent(
-                Text.Builder(this, if (playing) "Musicfy · ${getString(R.string.playing).lowercase()}" else "Musicfy")
+                Text.Builder(this, if (playing) "Musify · ${getString(R.string.playing).lowercase()}" else "Musify")
                     .setTypography(Typography.TYPOGRAPHY_CAPTION1)
                     .setColor(argb(ACCENT))
                     .build(),

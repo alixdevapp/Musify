@@ -34,12 +34,12 @@ data class TileLook(
 )
 
 /**
- * The Spotishit Quick Settings tile: how it looks for a playback state, and the Settings row that
+ * The Musify Quick Settings tile: how it looks for a playback state, and the Settings row that
  * offers to add it.
  */
 object PlaybackTile {
-    private const val TAG = "SpotishitTile"
-    private const val PREFS = "spotishit_qs_tile"
+    private const val TAG = "MusifyTile"
+    private const val PREFS = "musify_qs_tile"
     private const val KEY_ADDED = "added"
 
     /**
@@ -59,7 +59,7 @@ object PlaybackTile {
         val by = artist.trim()
         if (name.isEmpty()) {
             return TileLook(
-                label = "Musicfy",
+                label = "Musify",
                 subtitle = t("Tap to play"),
                 active = false,
                 playIcon = true,
@@ -118,7 +118,7 @@ object PlaybackTile {
         try {
             manager.requestAddTileService(
                 ComponentName(context, PlaybackTileService::class.java),
-                "Musicfy",
+                "Musify",
                 Icon.createWithResource(context, R.drawable.wgt_ic_play),
                 ContextCompat.getMainExecutor(context),
             ) { result ->

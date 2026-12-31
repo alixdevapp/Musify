@@ -19,7 +19,7 @@ import com.music.spotui.data.entity.SongsModel
  * stay on the phone. A song that the listener removed from the phone stays away until they download
  * it again.
  */
-object KeptDownloads : KeptLists("spotishit_kept_downloads", { KeptDownloadSync.schedule(it) }) {
+object KeptDownloads : KeptLists("musify_kept_downloads", { KeptDownloadSync.schedule(it) }) {
 
     const val PLAYLIST = "playlist"
     const val LIKED = "liked"
@@ -29,7 +29,7 @@ object KeptDownloads : KeptLists("spotishit_kept_downloads", { KeptDownloadSync.
 
     private const val KEY_ON = "on"
     private const val KEY_WIFI_ONLY = "wifi_only"
-    private const val REMOVED_FILE = "spotishit_removed_downloads"
+    private const val REMOVED_FILE = "musify_removed_downloads"
 
     /** Whether new songs in kept lists download on their own. On by default. */
     @JvmStatic

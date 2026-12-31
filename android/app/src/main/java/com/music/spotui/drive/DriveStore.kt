@@ -20,7 +20,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * What the app knows about its connection with Google Drive and what the listener chose for it
- * (`spotishit_drive`). It holds no access token: Google Play services keep the access.
+ * (`musify_drive`). It holds no access token: Google Play services keep the access.
  */
 object DriveStore {
 
@@ -66,7 +66,7 @@ object DriveStore {
     const val GB = 1L shl 30
     const val USUAL_ROOM = 12 * GB
 
-    private const val PREFS = "spotishit_drive"
+    private const val PREFS = "musify_drive"
     private const val DEVICE = "device"
     private const val PHONE = "device_of"
     private const val INTRO = "intro_shown"

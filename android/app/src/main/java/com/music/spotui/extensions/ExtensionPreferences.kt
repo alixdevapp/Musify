@@ -15,7 +15,7 @@ import android.content.Context
 /** What the listener chose for extensions, and what the store remembers from one start to the next. */
 internal class ExtensionPreferences(context: Context) {
 
-    private val prefs = context.getSharedPreferences("spotishit_extensions", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("musify_extensions", Context.MODE_PRIVATE)
 
     /** Whether installed extensions are updated on their own; on unless the listener turned it off. */
     var autoUpdate: Boolean

@@ -94,7 +94,7 @@ public class RepairRulesTest {
 
     @Test
     public void sameContainerComparesExtensionsIgnoringCase() {
-        assertTrue(RepairRules.sameContainer("a [1].m4a", "spotishit-tags-42.M4A"));
+        assertTrue(RepairRules.sameContainer("a [1].m4a", "musify-tags-42.M4A"));
         assertFalse(RepairRules.sameContainer("a [1].m4a", "a [1].flac"));
         assertFalse(RepairRules.sameContainer("a [1].aac", "a [1].m4a"));
         assertFalse(RepairRules.sameContainer("no extension", "x.m4a"));

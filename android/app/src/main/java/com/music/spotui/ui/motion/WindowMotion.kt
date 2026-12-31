@@ -18,7 +18,7 @@ import com.music.spotui.MainActivity
 import com.music.spotui.R
 
 /**
- * Opens and closes Spotishit's own windows (dialogs, sheets made of views and the pages with an
+ * Opens and closes Musify's own windows (dialogs, sheets made of views and the pages with an
  * activity of their own) at half the length Android gives them, as [QuickMotion] does for
  * everything inside a window.
  *
@@ -47,7 +47,7 @@ object WindowMotion {
     fun zoom(context: Context): Int =
         if (shortens(context)) R.style.QuickZoomMotion else android.R.style.Animation_Dialog
 
-    /** Whether the phone plays the animations of [setting] longer than Spotishit's own. */
+    /** Whether the phone plays the animations of [setting] longer than Musify's own. */
     private fun shortens(context: Context, setting: String = Settings.Global.WINDOW_ANIMATION_SCALE): Boolean {
         val scale = runCatching { Settings.Global.getFloat(context.contentResolver, setting, 1f) }.getOrDefault(1f)
         return QuickMotionRules.scaleFor(scale) < scale

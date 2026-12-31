@@ -36,35 +36,35 @@ import java.util.ArrayDeque
 import java.util.Locale
 
 /**
- * "Count plays on Spotify": while Spotishit plays a Spotify track from any of its sources, the
+ * "Count plays on Spotify": while Musify plays a Spotify track from any of its sources, the
  * Spotify Web Player in a hidden page ([PlayCountPage]) plays the same track at the same position,
  * at an inaudible volume and its lowest streaming quality. Spotify then records the listen as an
  * ordinary Web Player play on the user's account (history, recommendations, artist plays). Nothing
  * is reported besides the page's own playback.
  *
- * Spotify Connect stays consistent with Spotishit's own Connect device
+ * Spotify Connect stays consistent with Musify's own Connect device
  * ([com.music.spotui.connect.ConnectSessionCoordinator]):
  *
  * - The page's device counts as this phone's own, so the page becoming the active player is never
- *   taken for another device taking over, and it is not offered as an output in Spotishit.
- * - While the page holds the song ([holds]), Spotishit's own device stays registered but does not
+ *   taken for another device taking over, and it is not offered as an output in Musify.
+ * - While the page holds the song ([holds]), Musify's own device stays registered but does not
  *   claim to be active, so the two devices never take the active slot from each other.
- * - Player commands that other Spotify apps send to the page are run on Spotishit's player through
- *   the same handler as commands sent to Spotishit's own device; the page's state is used only to
+ * - Player commands that other Spotify apps send to the page are run on Musify's player through
+ *   the same handler as commands sent to Musify's own device; the page's state is used only to
  *   see that a start landed, to keep the position in step and to stop the page when it plays on
  *   by itself.
- * - When the page cannot play a track, Spotishit's own device takes over again as before.
+ * - When the page cannot play a track, Musify's own device takes over again as before.
  *
  * [SongMirror] decides what the page does. This object is what it knows of the phone: the setting,
- * the account and the connection, the page itself, Spotishit's player and Spotify Connect.
+ * the account and the connection, the page itself, Musify's player and Spotify Connect.
  * Everything runs on the main thread except the start command, which is a network call.
  */
 object PlayCountMirror {
-    private const val TAG = "SpotishitPlayCount"
+    private const val TAG = "MusifyPlayCount"
     private const val MAX_LOG = 80
 
     private val main = Handler(Looper.getMainLooper())
-    private val worker = Workers.single("SpotishitPlayCount")
+    private val worker = Workers.single("MusifyPlayCount")
     private val logRing = ArrayDeque<String>()
 
     private var app: Context? = null
@@ -128,7 +128,7 @@ object PlayCountMirror {
     @JvmStatic
     fun logsSnapshot(): List<String> = synchronized(logRing) { logRing.toList() }
 
-    /** Spotishit's player changed or ticked (main thread, about once a second while playing). */
+    /** Musify's player changed or ticked (main thread, about once a second while playing). */
     @JvmStatic
     fun onLocal(snapshot: ConnectSnapshot) {
         val context = app ?: return
@@ -136,7 +136,7 @@ object PlayCountMirror {
             // Counting is off. The page was released and closed when the setting changed (see
             // settingChanged), so none of its checks run here: the WebView feature check loads the
             // WebView provider and the network checks call into the system. Spotify Catchup keeps
-            // no listen while counting is off and is told only whether Spotishit plays.
+            // no listen while counting is off and is told only whether Musify plays.
             mirror.onLocalUncounted()
             SpotifyCatchup.onLocalUncounted(snapshot.state == ConnectPlaybackState.PLAYING)
             return
@@ -160,7 +160,7 @@ object PlayCountMirror {
         mirror.onLocal(snapshot, trackId, reason)
     }
 
-    /** Spotishit left the screen (see [SongMirror.appHidden]). Any thread. */
+    /** Musify left the screen (see [SongMirror.appHidden]). Any thread. */
     @JvmStatic
     fun appHidden() {
         ConnectManager.onAppHidden()
@@ -174,13 +174,13 @@ object PlayCountMirror {
     internal val lender: SongMirror get() = mirror
 
     /**
-     * The speed Spotishit's player plays at, read from the player itself. The speed kept for
+     * The speed Musify's player plays at, read from the player itself. The speed kept for
      * Spotify Connect follows one watched player and can lag behind a speed set for the song.
      */
     internal fun localSpeed(): Float =
         runCatching { SongPlayer.getPlaybackSpeed() }.getOrNull()?.takeIf { it > 0f } ?: ConnectManager.playbackSpeed
 
-    /** What the mirror asks of the phone, of Spotishit's player and of Spotify Connect. */
+    /** What the mirror asks of the phone, of Musify's player and of Spotify Connect. */
     private object Phone : MirrorHost {
         private val context: Context get() = checkNotNull(app)
 
@@ -293,7 +293,7 @@ object PlayCountMirror {
     }
 
     private fun dataSaver(context: Context): Boolean = runCatching {
-        // Android's Data Saver, or Spotishit's Data saver on a metered connection. A song left
+        // Android's Data Saver, or Musify's Data saver on a metered connection. A song left
         // uncounted for this reason is sent later by Spotify Catchup, on Wi-Fi. The metered state
         // is kept between network changes, so on an unmetered network this asks the system nothing.
         if (!com.music.spotui.net.MeteredNetwork.isMetered(context)) return@runCatching false

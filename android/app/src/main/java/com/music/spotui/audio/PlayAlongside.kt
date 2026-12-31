@@ -19,9 +19,9 @@ import com.music.spotui.MyApplication
  * The "Play alongside other audio" setting (Settings > Playback, off by default).
  *
  * Android coordinates apps that play sound through audio focus: an app that holds focus is told to
- * pause or lower its volume when another app starts playing. With this setting on, Spotishit's
+ * pause or lower its volume when another app starts playing. With this setting on, Musify's
  * players do not request audio focus, so they keep playing at full volume next to other apps, and
- * other apps are not asked to pause for Spotishit. Pausing when headphones are unplugged is a
+ * other apps are not asked to pause for Musify. Pausing when headphones are unplugged is a
  * separate Android signal and is not affected.
  *
  * Every place that hands focus handling to a player asks [focus] instead of passing `true`
@@ -38,7 +38,7 @@ object PlayAlongside {
     private val listeners = java.util.concurrent.CopyOnWriteArrayList<Runnable>()
     private var prefListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
 
-    /** True when Spotishit should play without requesting audio focus. */
+    /** True when Musify should play without requesting audio focus. */
     @JvmStatic
     fun enabled(): Boolean {
         cached?.let { return it }
@@ -46,7 +46,7 @@ object PlayAlongside {
         return enabled(context)
     }
 
-    /** True when Spotishit should play without requesting audio focus. */
+    /** True when Musify should play without requesting audio focus. */
     @JvmStatic
     fun enabled(context: Context): Boolean {
         cached?.let { return it }

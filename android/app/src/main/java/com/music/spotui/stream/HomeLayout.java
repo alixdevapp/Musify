@@ -36,7 +36,7 @@ public final class HomeLayout {
 
     private HomeLayout() { }
 
-    static SharedPreferences prefs(Context c) { return c.getSharedPreferences("spotishit_home_layout", 0); }
+    static SharedPreferences prefs(Context c) { return c.getSharedPreferences("musify_home_layout", 0); }
 
     static String greetingForHour(int hour) {
         if (hour >= 5 && hour < 12) return "Good morning";

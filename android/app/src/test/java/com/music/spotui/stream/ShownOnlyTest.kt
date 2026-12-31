@@ -51,7 +51,7 @@ class ShownOnlyTest {
     @After
     fun clear() {
         TestLanguage.reset(activity)
-        activity.getSharedPreferences("spotishit_kept_downloads", 0).edit().clear().commit()
+        activity.getSharedPreferences("musify_kept_downloads", 0).edit().clear().commit()
     }
 
     @Test

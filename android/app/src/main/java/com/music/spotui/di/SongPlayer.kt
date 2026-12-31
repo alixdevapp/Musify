@@ -1055,7 +1055,7 @@ object SongPlayer {
     }
 
     /**
-     * Streams a downloaded track directly from the paired Spotishit Mobile device over local Wi-Fi
+     * Streams a downloaded track directly from the paired Musify Mobile device over local Wi-Fi
      * using [com.music.spotui.tvsync.PhoneLanDataSource] with HTTP byte-range seeking and optional
      * disk caching on the TV.
      */
@@ -2273,7 +2273,7 @@ object SongPlayer {
                 if (path != null && tryPlayDirectSavedCache(appContext, query, song, requestToken, path)) return@route
             }
 
-            // On Spotishit TV the paired phone resolves the track with its own sources and streams
+            // On Musify TV the paired phone resolves the track with its own sources and streams
             // it over Wi-Fi, so the TV does not query its extensions. A stream of this song that the
             // TV already holds in its playback cache is used first; when the phone has no source
             // for it or cannot be reached, the TV's own chain below runs as before.
@@ -2454,7 +2454,7 @@ object SongPlayer {
         song: SongsModel?,
         requestToken: Long,
     ): Boolean {
-        // On Spotishit TV, if the track is downloaded on the paired Spotishit Mobile phone
+        // On Musify TV, if the track is downloaded on the paired Musify Mobile phone
         // on the local Wi-Fi network, stream it straight from the phone before hitting remote
         // providers. Falls through seamlessly if the phone is unreachable.
         if (com.music.spotui.tvsync.TvMode.isTv(appContext)) {
@@ -3259,7 +3259,7 @@ object SongPlayer {
         markPlayerLocality(p, isLocal = false)
         SoundFx.prepareTrack(appContext, p, song)
         val http = DefaultHttpDataSource.Factory()
-            .setUserAgent("Musicfy")
+            .setUserAgent("Musify")
             .setAllowCrossProtocolRedirects(false)
         p.setMediaSource(DefaultMediaSourceFactory(DefaultDataSource.Factory(appContext, http)).createMediaSource(item))
         watchRadioTitles(p, query, token, station)
@@ -4687,11 +4687,11 @@ object SongPlayer {
         offload.created(built, directScoped)
         built.addAudioOffloadListener(object : ExoPlayer.AudioOffloadListener {
             override fun onOffloadedPlayback(isOffloadedPlayback: Boolean) {
-                Log.i("SpotishitAudio", "audio offload active=$isOffloadedPlayback player=${System.identityHashCode(built)}")
+                Log.i("MusifyAudio", "audio offload active=$isOffloadedPlayback player=${System.identityHashCode(built)}")
             }
 
             override fun onSleepingForOffloadChanged(isSleepingForOffload: Boolean) {
-                Log.d("SpotishitAudio", "audio offload sleeping=$isSleepingForOffload player=${System.identityHashCode(built)}")
+                Log.d("MusifyAudio", "audio offload sleeping=$isSleepingForOffload player=${System.identityHashCode(built)}")
             }
         })
         SoundFx.attach(built)

@@ -25,13 +25,13 @@ import org.json.JSONObject
  * force-stop, when the service is not running.
  */
 internal object WidgetState {
-    private const val PREFS = "spotishit_widget"
+    private const val PREFS = "musify_widget"
 
     /**
      * Preferences holding the open times that the removed desktop library recorded. Nothing
      * writes them any more; items without one count as never opened.
      */
-    private const val LIBRARY_PREFS = "spotishit_desk"
+    private const val LIBRARY_PREFS = "musify_desk"
 
     /** Current track title. */
     const val KEY_TITLE = "title"
@@ -213,7 +213,7 @@ internal object WidgetState {
         val prefs = prefs(context)
         if (prefs.getString(KEY_SHORTCUTS, "") == json && prefs.getString(KEY_SHORTCUTS_ACCOUNT, "") == accountKey) return
         prefs.edit().putString(KEY_SHORTCUTS, json).putString(KEY_SHORTCUTS_ACCOUNT, accountKey).apply()
-        SpotishitWidgets.feedChanged(context)
+        MusifyWidgets.feedChanged(context)
     }
 
     /** Writes [items] as a JSON array. */

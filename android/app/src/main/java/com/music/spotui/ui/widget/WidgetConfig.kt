@@ -23,7 +23,7 @@ import kotlin.math.roundToInt
  */
 data class WidgetStyle(
     /** The Look this style started from: one of the LOOK_ constants, or [WidgetConfig.LOOK_CUSTOM]. */
-    val look: Int = WidgetConfig.LOOK_SPOTISHIT,
+    val look: Int = WidgetConfig.LOOK_MUSIFY,
     /** Background colours: one of the THEME_ constants in [WidgetConfig]. */
     val theme: Int = WidgetConfig.THEME_ALBUM,
     /** Background opacity in percent, 0 to 100. */
@@ -92,7 +92,7 @@ object WidgetConfig {
     const val ART_VINYL = 3
 
     const val LOOK_CUSTOM = -1
-    const val LOOK_SPOTISHIT = 0
+    const val LOOK_MUSIFY = 0
     const val LOOK_GLASS = 1
     const val LOOK_VINYL = 2
     const val LOOK_POSTER = 3
@@ -101,11 +101,11 @@ object WidgetConfig {
     const val LOOK_YOU = 6
     const val LOOK_PAPER = 7
 
-    /** Spotishit red, the colour of the DJ. */
+    /** Musify red, the colour of the DJ. */
     const val RED = 0xffff3b4a.toInt()
 
     /**
-     * Accent choices in the studio, after "From the cover" (0): Spotishit red, green, sky,
+     * Accent choices in the studio, after "From the cover" (0): Musify red, green, sky,
      * violet, pink, amber and white.
      */
     val ACCENTS = intArrayOf(
@@ -130,8 +130,8 @@ object WidgetConfig {
      * buttons and content the user chose.
      */
     val LOOKS: List<Look> = listOf(
-        Look(LOOK_SPOTISHIT, "Musicfy", "The cover's colours, like Now Playing") {
-            it.copy(look = LOOK_SPOTISHIT, theme = THEME_ALBUM, opacity = 96, corners = CORNERS_AUTO, art = ART_ROUNDED, glow = false, accent = 0)
+        Look(LOOK_MUSIFY, "Musify", "The cover's colours, like Now Playing") {
+            it.copy(look = LOOK_MUSIFY, theme = THEME_ALBUM, opacity = 96, corners = CORNERS_AUTO, art = ART_ROUNDED, glow = false, accent = 0)
         },
         Look(LOOK_GLASS, "Glass", "See-through, your wallpaper shows") {
             it.copy(look = LOOK_GLASS, theme = THEME_CLEAR, opacity = 70, corners = CORNERS_LARGE, art = ART_ROUNDED, glow = true, accent = 0)
@@ -142,7 +142,7 @@ object WidgetConfig {
         Look(LOOK_POSTER, "Poster", "The blurred cover behind everything") {
             it.copy(look = LOOK_POSTER, theme = THEME_ARTWORK, opacity = 60, corners = CORNERS_AUTO, art = ART_ROUNDED, glow = true, accent = 0)
         },
-        Look(LOOK_MIDNIGHT, "Midnight", "True black with Musicfy red") {
+        Look(LOOK_MIDNIGHT, "Midnight", "True black with Musify red") {
             it.copy(look = LOOK_MIDNIGHT, theme = THEME_BLACK, opacity = 100, corners = CORNERS_AUTO, art = ART_ROUNDED, glow = false, accent = RED)
         },
         Look(LOOK_NEON, "Neon", "Black, a round cover and a bright glow") {
@@ -188,11 +188,11 @@ object WidgetConfig {
     /** Live progress: update only when playback changes. */
     const val LIVE_OFF = 2
 
-    private const val PREFS = "spotishit_widget_style"
+    private const val PREFS = "musify_widget_style"
     private const val KEY_LIVE = "live"
 
     /** Theme names in the order of their constants, for the settings chips. */
-    val THEME_NAMES = listOf("Album colours", "Artwork", "Musicfy theme", "Wallpaper colours", "Dark", "Black", "Light", "See-through")
+    val THEME_NAMES = listOf("Album colours", "Artwork", "Musify theme", "Wallpaper colours", "Dark", "Black", "Light", "See-through")
 
     /** Corner names in the order of their constants. */
     val CORNER_NAMES = listOf("Automatic", "Square", "Small", "Medium", "Large")

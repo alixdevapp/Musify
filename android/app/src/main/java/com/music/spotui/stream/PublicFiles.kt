@@ -47,7 +47,7 @@ import java.util.concurrent.TimeUnit
  */
 object PublicFiles {
 
-    private const val PREFS = "spotishit_music_folder"
+    private const val PREFS = "musify_music_folder"
     private const val ASKED = "asked_write_access"
     private const val ANSWER_SECONDS = 120L
     private const val SCAN_SECONDS = 15L
@@ -110,7 +110,7 @@ object PublicFiles {
         val answer = CompletableFuture<Boolean>()
         question = answer
         main.post {
-            val key = "spotishit-public-files-" + SystemClock.elapsedRealtimeNanos()
+            val key = "musify-public-files-" + SystemClock.elapsedRealtimeNanos()
             var launcher: ActivityResultLauncher<String>? = null
             var destroyed: LifecycleEventObserver? = null
             fun finish(ok: Boolean) {
@@ -135,7 +135,7 @@ object PublicFiles {
     }
 
     /**
-     * Writes a new file [name] into [folder], a path such as "Music/Spotishit", and returns its row
+     * Writes a new file [name] into [folder], a path such as "Music/Musify", and returns its row
      * in the media library. A file that is already there is kept and the new one gets a number, as
      * the library does it on newer versions. The file has a hidden name until it is complete.
      * For [direct] only.
@@ -147,7 +147,7 @@ object PublicFiles {
         @Suppress("DEPRECATION")
         val directory = File(Environment.getExternalStorageDirectory(), folder)
         if (!directory.isDirectory && !directory.mkdirs()) throw IOException("Public folder is unavailable")
-        val unfinished = File.createTempFile(".spotishit-", ".part", directory)
+        val unfinished = File.createTempFile(".musify-", ".part", directory)
         try {
             unfinished.outputStream().use { output ->
                 write.write(output)

@@ -35,7 +35,7 @@ import androidx.webkit.WebViewFeature
 import com.music.spotui.lyrics.ResourceWeb
 import com.music.spotui.orpheon.applyAuthBrowserIdentity
 import com.music.spotui.plugin.api.sandbox.ExtensionStorage
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.Lang
 import com.music.spotui.update.AppNotice
 import kotlinx.coroutines.CoroutineScope
@@ -277,7 +277,7 @@ class ExtensionSignInActivity : Activity() {
             runCatching { cm.getCookie(signInUrl) }.getOrNull()?.takeIf { it.isNotBlank() },
         ).firstOrNull().orEmpty()
 
-        val host = SpotishitPlugins.host
+        val host = MusifyPlugins.host
         if (host != null) {
             val broker = host.bundleRepository.storageBrokerFor(extensionId)
             if (cookies.isNotBlank()) broker.putString(ExtensionStorage.KEY_AUTH_COOKIES, cookies)
@@ -456,7 +456,7 @@ class ExtensionSignInActivity : Activity() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check); else check();
 })();
 """
-        private const val TAG = "SpotishitSignIn"
+        private const val TAG = "MusifySignIn"
 
         /**
          * Forwards the result of a Turnstile widget on the sign-in page to the grant bridge.
@@ -493,7 +493,7 @@ class ExtensionSignInActivity : Activity() {
     } catch (e) {}
   }
   function hook(ts) {
-    if (challenge || !ts || typeof ts.render !== 'function' || ts.render.__spotishit) return;
+    if (challenge || !ts || typeof ts.render !== 'function' || ts.render.__musify) return;
     var original = ts.render;
     ts.render = function (el, opts) {
       var o = Object.assign({}, opts || {});
@@ -504,7 +504,7 @@ class ExtensionSignInActivity : Activity() {
       };
       return original.call(this, el, o);
     };
-    ts.render.__spotishit = true;
+    ts.render.__musify = true;
     ts.render.__orig = original;
   }
   function looksLikeChallenge() {
@@ -527,7 +527,7 @@ class ExtensionSignInActivity : Activity() {
   }
   function disableHooks() {
     try {
-      if (window.turnstile && window.turnstile.render && window.turnstile.render.__spotishit) {
+      if (window.turnstile && window.turnstile.render && window.turnstile.render.__musify) {
         window.turnstile.render = window.turnstile.render.__orig;
       }
     } catch (e) {}

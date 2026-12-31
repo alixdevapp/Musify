@@ -352,7 +352,7 @@ abstract class ExtensionSlotService : Service() {
         internal const val HOLDS_APP_CODE = IBinder.LAST_CALL_TRANSACTION - 2
 
         /** Storage file (relative to the extension's brokered files) holding the last crash trace. */
-        const val CRASH_FILE = "spotishit-diag/last-crash.txt"
+        const val CRASH_FILE = "musify-diag/last-crash.txt"
         private const val MAX_TRACE_CHARS = 12_000
         private const val API_PACKAGE_PREFIX = "com.music.spotui.plugin.api."
         private const val NEWPIPE_ADAPTER_CLASS =

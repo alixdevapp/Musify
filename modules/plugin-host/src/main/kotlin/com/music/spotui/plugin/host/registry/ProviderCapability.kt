@@ -13,7 +13,7 @@ package com.music.spotui.plugin.host.registry
 import com.music.spotui.plugin.api.PluginContract
 
 /**
- * High-level capability buckets for which Spotishit maintains ordered provider chains.
+ * High-level capability buckets for which Musify maintains ordered provider chains.
  */
 enum class ProviderCapability(val contractFlag: Int) {
     MATCH(PluginContract.Capability.CAP_MEDIA_MATCH),

@@ -71,7 +71,7 @@ object PredictiveCache {
 
     @Volatile
     private var appContext: Context? = null
-    private val timer = Workers.timer("spotishit-predictive-timer")
+    private val timer = Workers.timer("musify-predictive-timer")
 
     private val waiting: PrefetchQueue = PrefetchQueue(
         context = { appContext },

@@ -186,7 +186,7 @@ internal class RestorePoint {
     }
 
     companion object {
-        const val QUERY_KEY = "spotishit_last_query"
-        const val POSITION_KEY = "spotishit_last_pos"
+        const val QUERY_KEY = "musify_last_query"
+        const val POSITION_KEY = "musify_last_pos"
     }
 }

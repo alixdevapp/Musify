@@ -529,7 +529,7 @@ private fun migrateInlineQueue(context: Context, raw: String, record: PlaybackSe
             }
         }
         migrating.set(false)
-    }, "spotishit-session-move").apply { isDaemon = true }.start()
+    }, "musify-session-move").apply { isDaemon = true }.start()
 }
 
 private fun log(message: String) {

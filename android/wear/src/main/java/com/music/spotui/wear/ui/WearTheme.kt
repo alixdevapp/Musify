@@ -20,7 +20,7 @@ import androidx.wear.compose.material3.MaterialTheme
 import com.music.spotui.wear.R
 
 /**
- * Spotishit's colours on the watch: true black, the Midnight Iris palette that new phone installs
+ * Musify's colours on the watch: true black, the Midnight Iris palette that new phone installs
  * start with, and the Montserrat type the phone app uses.
  */
 object WearColors {

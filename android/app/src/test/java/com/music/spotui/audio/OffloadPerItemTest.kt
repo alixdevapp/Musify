@@ -53,7 +53,7 @@ class OffloadPerItemTest {
     } as ExoPlayer
 
     private val direct = MediaItem.Builder().setUri("https://example.org/a.mp4")
-        .setCustomCacheKey("spotishit-protected:0123").build()
+        .setCustomCacheKey("musify-protected:0123").build()
     private val saved = MediaItem.fromUri("file:///data/copy.m4a")
 
     private fun offloadFor(next: MediaItem): Int {

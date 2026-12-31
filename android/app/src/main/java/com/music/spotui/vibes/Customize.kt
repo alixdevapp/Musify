@@ -34,7 +34,7 @@ import java.io.ObjectOutputStream
 import java.lang.ref.WeakReference
 
 /**
- * The Customize editor, the one place for how Spotishit looks. The running app moves into a
+ * The Customize editor, the one place for how Musify looks. The running app moves into a
  * smaller frame at the top of the screen and a panel of choices opens under it; tapping a part of
  * the app (the glow, the tab bar, the Now Playing bar, the cover and so on) opens that part's
  * choices. Every choice is applied to the app at once. Undo steps back, Cancel puts back the look

@@ -154,7 +154,7 @@ def main() -> int:
     parser.add_argument(
         "--release",
         action="store_true",
-        help="Sign with tools/signing/spotishit-update.keystore instead of the debug keystore",
+        help="Sign with tools/signing/musify-update.keystore instead of the debug keystore",
     )
     parser.add_argument(
         "--profile",
@@ -192,7 +192,7 @@ def main() -> int:
     if args.keystore is not None:
         keystore = args.keystore.resolve()
     elif args.release:
-        keystore = (repo_root / "tools/signing/spotishit-update.keystore").resolve()
+        keystore = (repo_root / "tools/signing/musify-update.keystore").resolve()
     else:
         keystore = (Path.home() / ".android/debug.keystore").resolve()
 
@@ -205,7 +205,7 @@ def main() -> int:
     apksigner = [str(args.java), "-jar", str(args.build_tools / "lib/apksigner.jar")]
 
     output_apk.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="spotishit-inject-", dir=output_apk.parent) as tmp_dir:
+    with tempfile.TemporaryDirectory(prefix="musify-inject-", dir=output_apk.parent) as tmp_dir:
         tmp = Path(tmp_dir)
         repacked = tmp / "repacked.apk"
         aligned = tmp / "aligned.apk"
@@ -241,7 +241,7 @@ def main() -> int:
             certs = run_checked([*apksigner, "verify", "--print-certs", str(signed)])
             signers = re.findall(r"^Signer #\d+ certificate SHA-256 digest: ([0-9a-f]+)$", certs, re.MULTILINE)
             if signers != [UPDATE_SIGNER]:
-                raise SystemExit("APK signing certificate does not match the Spotishit update key")
+                raise SystemExit("APK signing certificate does not match the Musify update key")
         signed.replace(output_apk)
         output_apk.with_suffix(".apk.idsig").unlink(missing_ok=True)
 

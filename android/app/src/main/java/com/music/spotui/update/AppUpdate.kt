@@ -42,7 +42,7 @@ data class AppRelease(val version: String, val link: String, val sum: String)
  * are made on the main thread.
  */
 object AppUpdate {
-    private const val TAG = "SpotishitUpdate"
+    private const val TAG = "MusifyUpdate"
 
     enum class Phase { IDLE, LOADING, READY, INSTALLING }
 
@@ -301,7 +301,7 @@ object AppUpdate {
 
     private fun folder(context: Context) = File(context.cacheDir, "update")
 
-    private fun file(context: Context, release: AppRelease) = File(folder(context), "spotishit-${release.version}.apk")
+    private fun file(context: Context, release: AppRelease) = File(folder(context), "musify-${release.version}.apk")
 
     private const val PIECE = 64 * 1024
 

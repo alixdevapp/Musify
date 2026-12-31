@@ -275,7 +275,7 @@ internal class AudioOpening(private val sound: YTPlayerUtils.OpeningSound) : Clo
     }
 
     companion object {
-        private const val TAG = "SpotishitVideo"
+        private const val TAG = "MusifyVideo"
 
         /** Length of the opening that is measured first. */
         const val OPENING_MS = 45_000L

@@ -136,7 +136,7 @@ fun isCrossfadeDjMode(c: Context): Boolean = prefs(c).getBoolean(KEY_CROSSFADE_D
 
 /**
  * The quality to use on the active network: the cellular setting on a metered connection
- * (mobile data or a metered hotspot), the Wi-Fi setting otherwise. With Spotishit's Data saver
+ * (mobile data or a metered hotspot), the Wi-Fi setting otherwise. With Musify's Data saver
  * on, a metered connection uses the sources' smallest version whatever the cellular setting says.
  */
 fun currentStreamingQuality(c: Context): StreamQuality {

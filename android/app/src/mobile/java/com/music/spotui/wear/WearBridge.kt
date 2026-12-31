@@ -79,9 +79,9 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * The phone side of Spotishit for Wear OS.
+ * The phone side of Musify for Wear OS.
  *
- * While a watch with the Spotishit watch app is reachable, the phone publishes the playing song,
+ * While a watch with the Musify watch app is reachable, the phone publishes the playing song,
  * the player state, the next songs of the queue and a small cover as one Data Layer item
  * ([WearProtocol.NOW_PATH]); it checks for changes once a second and publishes only when something
  * changed. While the song is paused and the display is off it does not look, but waits to be told
@@ -96,7 +96,7 @@ import org.json.JSONObject
  */
 @OptIn(UnstableApi::class)
 object WearBridge {
-    private const val TAG = "SpotishitWear"
+    private const val TAG = "MusifyWear"
     private const val QUEUE_ROWS = 30
     private const val COVER_PX = 320
     /** A position that is further off than this is corrected at once. */
@@ -112,14 +112,14 @@ object WearBridge {
 
     // The playback session's custom commands for like, shuffle and repeat (the values of
     // SessionButtons.ACTION_LIKE, ACTION_SHUFFLE and ACTION_REPEAT), as the media notification sends them.
-    private const val ACTION_LIKE = "app.musicfy.player.LIKE"
-    private const val ACTION_SHUFFLE = "app.musicfy.player.SHUFFLE"
-    private const val ACTION_REPEAT = "app.musicfy.player.REPEAT"
+    private const val ACTION_LIKE = "app.musify.player.LIKE"
+    private const val ACTION_SHUFFLE = "app.musify.player.SHUFFLE"
+    private const val ACTION_REPEAT = "app.musify.player.REPEAT"
 
     private lateinit var app: Application
     private val main = Handler(Looper.getMainLooper())
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private val io = Executors.newCachedThreadPool { r -> Thread(r, "Spotishit-wear").apply { isDaemon = true } }
+    private val io = Executors.newCachedThreadPool { r -> Thread(r, "Musify-wear").apply { isDaemon = true } }
 
     @Volatile private var started = false
     private var watchNearby = false

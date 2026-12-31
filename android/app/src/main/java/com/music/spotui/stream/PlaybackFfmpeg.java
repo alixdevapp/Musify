@@ -46,7 +46,7 @@ public final class PlaybackFfmpeg {
                 renderers.add(insertAt, new FfmpegAudioRenderer(handler, listener, sink));
             }
         } catch (Throwable error) {
-            Log.w("SpotishitAudio", "FFmpeg renderer unavailable; retaining platform decoder", error);
+            Log.w("MusifyAudio", "FFmpeg renderer unavailable; retaining platform decoder", error);
         }
     }
 }

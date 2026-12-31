@@ -26,7 +26,7 @@ import javax.crypto.spec.GCMParameterSpec
  */
 internal object AccountVault {
     private const val KEYSTORE = "AndroidKeyStore"
-    private const val ALIAS = "spotishit_account_pool_v1"
+    private const val ALIAS = "musify_account_pool_v1"
     private const val TRANSFORMATION = "AES/GCM/NoPadding"
     private const val TAG_BITS = 128
 

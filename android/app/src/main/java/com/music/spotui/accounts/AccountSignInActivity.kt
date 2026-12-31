@@ -91,7 +91,7 @@ import kotlinx.coroutines.delay
  * Signs in to one more Spotify account for [SpotifyAccountPool].
  *
  * It shares the main login's email and password, one-time email code, and sign-up screens, and runs in the
- * `:spotishit_accounts` process, whose web view storage is separate from the main library session
+ * `:musify_accounts` process, whose web view storage is separate from the main library session
  * and from the playback account. Every sign-in starts from an empty cookie store; once Spotify sets
  * its session cookie the value is passed to [AccountPoolProvider] with the ticket the main process
  * issued, and the cookie store is emptied again.
@@ -158,7 +158,7 @@ class AccountSignInActivity : ComponentActivity() {
                 )
             }.getOrNull()
             main.post {
-                // The session now lives in Spotishit's encrypted store, or was refused; either way
+                // The session now lives in Musify's encrypted store, or was refused; either way
                 // the browser copy is removed so the next attempt starts signed out.
                 clearSession {
                     if (finished) return@clearSession
@@ -339,7 +339,7 @@ class AccountSignInActivity : ComponentActivity() {
 
     companion object {
         /** Suffix of the process this activity runs in. */
-        const val PROCESS_SUFFIX = ":spotishit_accounts"
+        const val PROCESS_SUFFIX = ":musify_accounts"
         private const val EXTRA_TICKET = "ticket"
         private const val EXTRA_NUMBER = "number"
 

@@ -48,7 +48,7 @@ import org.json.JSONObject
  * says nothing about the video.
  */
 internal object YouTubeHeat {
-    private const val TAG = "SpotishitBestPart"
+    private const val TAG = "MusifyBestPart"
     private const val ORIGIN = "https://www.youtube.com"
     private const val FILE_NAME = "best-part-heat.json"
     private const val MAX_KEPT = 500

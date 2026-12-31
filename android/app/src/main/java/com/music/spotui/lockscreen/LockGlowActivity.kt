@@ -86,7 +86,7 @@ class LockGlowActivity : ComponentActivity() {
             return
         }
         if (LockGlow.canReadWallpaper() && LockGlow.lockPicture(this) != null && thenTurnOn) {
-            // Spotishit is already the wallpaper; the earlier pictures are kept.
+            // Musify is already the wallpaper; the earlier pictures are kept.
             turnOn()
             return
         }
@@ -99,7 +99,7 @@ class LockGlowActivity : ComponentActivity() {
             .setTitle(Lang.t("Remember your background"))
             .setMessage(
                 Lang.format(
-                    "Musicfy puts your own lock screen picture back whenever music stops. {}",
+                    "Musify puts your own lock screen picture back whenever music stops. {}",
                     if (canAsk) {
                         Lang.t("Android only lets apps read the current wallpaper with \"All files access\". You can allow it, or pick the picture yourself.")
                     } else {
@@ -150,7 +150,7 @@ class LockGlowActivity : ComponentActivity() {
         LockGlow.rememberPicture(this, picture)
     }.getOrDefault(false)
 
-    /** Turns the feature on and opens the wallpaper screen unless Spotishit is already shown. */
+    /** Turns the feature on and opens the wallpaper screen unless Musify is already shown. */
     private fun turnOn() {
         LockGlow.setEnabled(this, true)
         if (LockGlow.activeOnLockScreen(this)) finishSetup() else openChooser()
@@ -161,7 +161,7 @@ class LockGlowActivity : ComponentActivity() {
             chooser.launch(LockGlow.chooserIntent(this))
         } catch (_: ActivityNotFoundException) {
             runCatching { chooser.launch(Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER)) }
-                .onSuccess { toast("Choose \"Musicfy lock screen\"") }
+                .onSuccess { toast("Choose \"Musify lock screen\"") }
                 .onFailure {
                     toast("Not available on this phone")
                     finishSetup()

@@ -45,7 +45,7 @@ import java.io.File
  * knows a song for [ASK_AGAIN_MS].
  */
 internal object RemovedSongs {
-    private const val TAG = "SpotishitAdditions"
+    private const val TAG = "MusifyAdditions"
     private const val FILE = "removed-songs.json"
     private const val ASK_AGAIN_MS = 30L * 24 * 3600 * 1000
 

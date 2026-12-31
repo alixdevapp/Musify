@@ -137,12 +137,12 @@ public final class Tune {
     }
 
     static SharedPreferences prefs(Context c) {
-        return c.getSharedPreferences("spotishit_tune", 0);
+        return c.getSharedPreferences("musify_tune", 0);
     }
 
     /** When each song played last. */
     static SharedPreferences history(Context c) {
-        return c.getSharedPreferences("spotishit_tune_history", 0);
+        return c.getSharedPreferences("musify_tune_history", 0);
     }
 
     /** Saves [value] under [name], or removes what is saved there when it is null. */

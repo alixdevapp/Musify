@@ -33,7 +33,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 /**
  * Mobile-side companion server and TV sync client.
  *
- * When Spotishit Mobile has paired with at least one Spotishit TV, this lightweight LAN server:
+ * When Musify Mobile has paired with at least one Musify TV, this lightweight LAN server:
  * - Serves AES-256-GCM encrypted sync snapshots (`GET /v1/sync`) and Orpheon extension archives
  *   (`GET /v1/orpheon/<id>.zip`).
  * - Serves the phone's downloaded track catalog (`GET /v1/downloads/index`) and streams local
@@ -44,7 +44,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  *   Wi-Fi IP address changes.
  *
  * Also implements pairing (`pairByQr`, `pairByCode`) and live push sync (`pushSyncToTv`) from
- * Spotishit Mobile to Spotishit TV.
+ * Musify Mobile to Musify TV.
  */
 object PhoneCompanionServer {
 
@@ -53,7 +53,7 @@ object PhoneCompanionServer {
 
     private val running = AtomicBoolean(false)
     private val workerPool = Executors.newCachedThreadPool { r ->
-        Thread(r, "SpotishitPhoneLanWorker").apply { isDaemon = true }
+        Thread(r, "MusifyPhoneLanWorker").apply { isDaemon = true }
     }
 
     @Volatile
@@ -94,7 +94,7 @@ object PhoneCompanionServer {
                 }
                 workerPool.execute { handleClient(client) }
             }
-        }, "SpotishitPhoneLanAccept").apply { isDaemon = true }.start()
+        }, "MusifyPhoneLanAccept").apply { isDaemon = true }.start()
 
         startWhoisResponder()
         Log.i(TAG, "Phone companion server listening on port $boundPort")
@@ -121,7 +121,7 @@ object PhoneCompanionServer {
         discoverySocket = null
     }
 
-    /** Pairs this phone with a TV using a scanned `spotishit://tv-pair?...` QR payload. */
+    /** Pairs this phone with a TV using a scanned `musify://tv-pair?...` QR payload. */
     suspend fun pairByQr(context: Context, qr: TvPairingUri): Result<PairedTv> = withContext(Dispatchers.IO) {
         val secretBytes = runCatching { TvSyncCrypto.decodeBase64Url(qr.secretBase64) }.getOrNull()
             ?: return@withContext Result.failure(ShownError(Lang.t("That code didn't work")))
@@ -175,7 +175,7 @@ object PhoneCompanionServer {
             }
             DiscoveredTv(
                 tvDeviceId = obj.optString("tvId"),
-                tvName = obj.optString("tvName", "Musicfy TV"),
+                tvName = obj.optString("tvName", "Musify TV"),
                 host = manualHost.trim(),
                 port = manualPort,
                 codeHash = obj.optString("codeHash"),
@@ -191,7 +191,7 @@ object PhoneCompanionServer {
             } ?: return@withContext Result.failure(
                 ShownError(
                     if (found.isEmpty()) {
-                        Lang.t("No Musicfy TV found on this Wi-Fi network. Scan the QR code or enter the TV's IP.")
+                        Lang.t("No Musify TV found on this Wi-Fi network. Scan the QR code or enter the TV's IP.")
                     } else {
                         Lang.t("That 6-digit code didn't match any TV on Wi-Fi. Check the code and try again.")
                     },
@@ -292,7 +292,7 @@ object PhoneCompanionServer {
                 pathAndQuery = "/v1/pair/commit",
                 headers = mapOf(
                     "Content-Type" to "application/octet-stream",
-                    "X-Spotishit-Pair-Mode" to pairMode,
+                    "X-Musify-Pair-Mode" to pairMode,
                 ),
                 body = encrypted,
                 connectTimeoutMs = 3_500,
@@ -355,7 +355,7 @@ object PhoneCompanionServer {
                     if (!running.get()) break
                 }
             }
-        }, "SpotishitPhoneUdpResponder").apply { isDaemon = true }.start()
+        }, "MusifyPhoneUdpResponder").apply { isDaemon = true }.start()
     }
 
     private fun handleClient(client: Socket) {

@@ -124,7 +124,7 @@ fun PlaylistScreen(navController: NavController, playlistId: String, playlistNam
     LaunchedEffect(playlistId, read.isNotEmpty()) {
         if (read.isNotEmpty()) {
             val elapsed = (SystemClock.elapsedRealtime() - openedAt).coerceAtLeast(0L)
-            Log.i("SpotishitCache", "PlaylistScreen($playlistId) rows visible: count=${read.size} openToRowsMs=$elapsed")
+            Log.i("MusifyCache", "PlaylistScreen($playlistId) rows visible: count=${read.size} openToRowsMs=$elapsed")
         }
     }
     // The sort choice belongs to this playlist. The rows, the queue and playback all use
@@ -485,13 +485,13 @@ private object LogoPicture {
 private const val LOGO_ZOOM = 1.12f
 
 /**
- * The circular Spotishit mark. [contentDescription] is read by accessibility services.
+ * The circular Musify mark. [contentDescription] is read by accessibility services.
  */
 @Composable
 internal fun SpotuiCircularLogo(
     size: Dp,
     modifier: Modifier = Modifier,
-    contentDescription: String = "Musicfy",
+    contentDescription: String = "Musify",
 ) {
     val resources = LocalContext.current.resources
     val pixels = with(LocalDensity.current) { (size * LOGO_ZOOM).roundToPx() }

@@ -28,7 +28,7 @@ import java.nio.charset.StandardCharsets
 import java.util.concurrent.Executors
 
 /**
- * Unit tests for Spotishit TV pairing cryptography, LAN HTTP range streaming, download catalog
+ * Unit tests for Musify TV pairing cryptography, LAN HTTP range streaming, download catalog
  * key normalization, and sync snapshot serialization.
  */
 class TvSyncCryptoAndProtocolTest {
@@ -46,7 +46,7 @@ class TvSyncCryptoAndProtocolTest {
     fun aesGcmRoundTripAndTamperRejection() {
         val secret = TvSyncCrypto.randomBytes(24)
         val key = TvSyncCrypto.deriveKeyFromSecret(secret, "pair-commit")
-        val plain = "spotishit-tv-sync-secret-payload".toByteArray(StandardCharsets.UTF_8)
+        val plain = "musify-tv-sync-secret-payload".toByteArray(StandardCharsets.UTF_8)
 
         val encrypted = TvSyncCrypto.encryptAesGcm(key, plain)
         assertTrue(encrypted.size > plain.size + 16)
@@ -101,7 +101,7 @@ class TvSyncCryptoAndProtocolTest {
 
     @Test
     fun loopbackLanHttpServesPartialContentRanges() {
-        val tmp = File.createTempFile("spotishit-tv-range-", ".flac")
+        val tmp = File.createTempFile("musify-tv-range-", ".flac")
         try {
             val content = ByteArray(10_000) { i -> (i % 251).toByte() }
             tmp.writeBytes(content)
@@ -131,7 +131,7 @@ class TvSyncCryptoAndProtocolTest {
             val head = TvLanHttp.execute("127.0.0.1", port, "HEAD", "/v1/downloads/file?spotifyId=test")
             assertEquals(200, head.statusCode)
             assertEquals("10000", head.header("content-length"))
-            assertEquals("FLAC · From Phone", head.header("x-spotishit-quality"))
+            assertEquals("FLAC · From Phone", head.header("x-musify-quality"))
 
             val partial = TvLanHttp.execute(
                 host = "127.0.0.1",

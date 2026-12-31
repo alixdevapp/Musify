@@ -252,7 +252,7 @@ class PreviewViewModel @Inject constructor(
     /** True when the songs are those of a tag, which arrive with the service's answers. */
     val tagFeed: Boolean get() = source?.kind == SpotifyWatchFeed.TAG
 
-    private val hintStore = context.getSharedPreferences("spotishit_previews", Context.MODE_PRIVATE)
+    private val hintStore = context.getSharedPreferences("musify_previews", Context.MODE_PRIVATE)
 
     /** Opens the feed once: resumes the saved queue at once and starts fetching lanes. */
     fun start() {
@@ -1248,7 +1248,7 @@ class PreviewViewModel @Inject constructor(
     )
 
     companion object {
-        private const val TAG = "SpotishitReel"
+        private const val TAG = "MusifyReel"
 
         /** Separates a reason's template from the name it mentions, so the template can be translated. */
         const val REASON_SEP = '\u001F'

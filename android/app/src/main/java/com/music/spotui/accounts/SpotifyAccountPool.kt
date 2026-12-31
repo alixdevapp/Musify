@@ -56,8 +56,8 @@ import org.json.JSONObject
  * the primary account is left out ([syncDirect]).
  */
 object SpotifyAccountPool {
-    private const val TAG = "SpotishitAccounts"
-    private const val PREFS = "spotishit_account_pool"
+    private const val TAG = "MusifyAccounts"
+    private const val PREFS = "musify_account_pool"
     private const val KEY_ACCOUNTS = "accounts"
     private const val KEY_EXCLUDE_MAIN = "exclude_main"
     private const val KEY_SPREAD = "spread_prefetch"
@@ -273,7 +273,7 @@ object SpotifyAccountPool {
         prefs(context).edit().putBoolean(KEY_EXCLUDE_MAIN, value).apply()
         assigned.clear()
         publish()
-        com.music.spotui.plugins.SpotishitPlugins.accountsChanged()
+        com.music.spotui.plugins.MusifyPlugins.accountsChanged()
         syncDirectAsync(context)
     }
 
@@ -408,7 +408,7 @@ object SpotifyAccountPool {
         tickets.remove(ticket)
         save(context)
         publish()
-        com.music.spotui.plugins.SpotishitPlugins.accountsChanged()
+        com.music.spotui.plugins.MusifyPlugins.accountsChanged()
         syncDirectAsync(context)
         Log.i(TAG, "Added a Spotify account; $count added in total")
         return SignInOutcome(message = null, name = entry.label, count = count)

@@ -250,12 +250,12 @@ class LosslessCheckTest {
     }
 
     /**
-     * Calibration against real encoder output: set SPOTISHIT_LOSSLESS_FIXTURES to a folder of FLAC
+     * Calibration against real encoder output: set MUSIFY_LOSSLESS_FIXTURES to a folder of FLAC
      * files (for example ones decoded from MP3 and stored as FLAC) to print each file's result.
      */
     @Test
     fun printsResultsForACalibrationFolder() {
-        val folder = System.getenv("SPOTISHIT_LOSSLESS_FIXTURES")?.let(::File)
+        val folder = System.getenv("MUSIFY_LOSSLESS_FIXTURES")?.let(::File)
         assumeTrue(folder != null && folder.isDirectory)
         for (file in folder!!.listFiles().orEmpty().filter { it.name.endsWith(".flac") }.sortedBy { it.name }) {
             val bytes = file.readBytes()

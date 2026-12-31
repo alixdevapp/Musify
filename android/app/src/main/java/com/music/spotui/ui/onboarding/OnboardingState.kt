@@ -16,14 +16,14 @@ import com.music.spotui.modes.AppModes
 import com.music.spotui.stream.WhatsNew
 
 /**
- * Progress of the first-start experience (`spotishit_onboarding`).
+ * Progress of the first-start experience (`musify_onboarding`).
  *
  * A new install walks through the welcome steps, the optional sign-in and the setup screen that
  * installs the default extensions. Installs that already chose their listening modes before this
  * flow existed are recorded as finished on the first read, so updating never shows it again.
  */
 object OnboardingState {
-    private const val PREFS = "spotishit_onboarding"
+    private const val PREFS = "musify_onboarding"
     private const val KEY_STATE = "state"
     private const val KEY_STEP = "step"
     private const val KEY_NOTIFICATIONS_ASKED = "notifications_asked"

@@ -361,7 +361,7 @@ private fun DownloadTip(suggestions: List<DownloadSuggestion>, onOpened: () -> U
 }
 
 /**
- * The one-time suggestion shown on Home when Spotishit finds itself on mobile data (or Android's
+ * The one-time suggestion shown on Home when Musify finds itself on mobile data (or Android's
  * Data Saver is on): what Data saver does, in a few lines, and the playlists worth downloading.
  * [onAnswer] gets true when the listener switches Data saver on.
  */

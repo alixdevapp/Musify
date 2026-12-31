@@ -15,7 +15,7 @@ import com.music.spotui.plugin.api.PluginContract
 import com.music.spotui.plugin.host.bundle.ExtensionSetup
 
 /**
- * Static descriptor for an installed Spotishit plugin discovered via `PackageManager`
+ * Static descriptor for an installed Musify plugin discovered via `PackageManager`
  * before any service binding occurs.
  */
 data class DiscoveredPlugin(

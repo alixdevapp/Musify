@@ -88,8 +88,8 @@ class LikeQueueTest {
 
     @Before
     fun setUp() {
-        context.getSharedPreferences("spotishit_like_queue", Context.MODE_PRIVATE).edit().clear().commit()
-        context.getSharedPreferences("spotishit_offline_likes", Context.MODE_PRIVATE).edit().clear().commit()
+        context.getSharedPreferences("musify_like_queue", Context.MODE_PRIVATE).edit().clear().commit()
+        context.getSharedPreferences("musify_offline_likes", Context.MODE_PRIVATE).edit().clear().commit()
         LikeQueue.workerEnabled = false
         LikeQueue.forgetForTest()
         SpotifySync.forgetPendingForTest()
@@ -448,7 +448,7 @@ class LikeQueueTest {
     fun earlierQueueIsMovedOnceUnderTheSessionKeys() {
         val hash = "a".repeat(64)
         val other = "b".repeat(64)
-        val old = context.getSharedPreferences("spotishit_offline_likes", Context.MODE_PRIVATE)
+        val old = context.getSharedPreferences("musify_offline_likes", Context.MODE_PRIVATE)
         val rows = JSONArray()
             .put(JSONObject().put("song", "1").put("track", "t1").put("liked", true).put("owner", hash))
             .put(JSONObject().put("song", "2").put("track", "t2").put("liked", false).put("owner", "u:listener"))
@@ -477,7 +477,7 @@ class LikeQueueTest {
     @Test
     fun movedChangeNeverComesBackWhenTheOldFileCannotBeCleared() = runBlocking {
         val ownerA = signIn("cookie-a")
-        val old = context.getSharedPreferences("spotishit_offline_likes", Context.MODE_PRIVATE)
+        val old = context.getSharedPreferences("musify_offline_likes", Context.MODE_PRIVATE)
         old.edit().putString(
             "queue",
             JSONArray().put(JSONObject().put("song", "7").put("track", "t1").put("liked", true).put("owner", ownerA)).toString(),
@@ -517,7 +517,7 @@ class LikeQueueTest {
     @Test
     fun failedImportSendsNothingAndKeepsTheFirstOwnerAndNewerTaps() = runBlocking {
         val ownerA = signIn("cookie-a")
-        val old = context.getSharedPreferences("spotishit_offline_likes", Context.MODE_PRIVATE)
+        val old = context.getSharedPreferences("musify_offline_likes", Context.MODE_PRIVATE)
         old.edit().putString(
             "queue",
             JSONArray()

@@ -103,7 +103,7 @@ class ThemeFilePageTest {
         }
         ThemeFiles.open(context, editor)
         waitForEnd(answered(file))
-        assertEquals("Not a Musicfy theme", editor.notice)
+        assertEquals("Not a Musify theme", editor.notice)
         assertNotSame(Looper.getMainLooper().thread, reader)
     }
 

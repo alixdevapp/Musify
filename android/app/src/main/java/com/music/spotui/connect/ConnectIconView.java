@@ -52,8 +52,8 @@ final class ConnectIconView extends View {
      */
     private void sync() {
         ConnectState.Output output = ConnectState.output();
-        // An output chosen in Spotishit (a paired TV or a Connect device) is shown before the
-        // account's Connect status, which still names this phone while a Spotishit TV plays.
+        // An output chosen in Musify (a paired TV or a Connect device) is shown before the
+        // account's Connect status, which still names this phone while a Musify TV plays.
         Integer remoteGlyph = output.kind == ConnectState.REMOTE ? null : ConnectManager.miniPlayerOutput();
         int nextGlyph;
         int nextColor;

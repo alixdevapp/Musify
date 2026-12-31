@@ -19,7 +19,7 @@ import com.music.spotui.connect.protocol.TrackUri
 import kotlin.random.Random
 
 /**
- * A phone with Spotishit, its count page and Spotify Catchup, and Spotify on the other side, all in
+ * A phone with Musify, its count page and Spotify Catchup, and Spotify on the other side, all in
  * virtual time. [SongMirror], [CatchupRecorder] and [CatchupSender] are the app's own; the rest
  * stands in for Android, for Spotify Connect and for the listener.
  */
@@ -299,7 +299,7 @@ internal class SimPhone(val seed: Long, weather: SimWeather, private val traced:
             if (other && elsewhere) {
                 time.after(random.between(500, 2_500)) {
                     if (spotify.active == SimSpotify.Device.OTHER && player.playing && alive) {
-                        note("Musicfy yields to the other device")
+                        note("Musify yields to the other device")
                         player.pause()
                     }
                 }
@@ -324,7 +324,7 @@ internal class SimPhone(val seed: Long, weather: SimWeather, private val traced:
     private var expected: Expected? = null
     private var askedAt = -100_000L
 
-    /** The listener used Spotishit itself: a request of the other app that is still open is not judged. */
+    /** The listener used Musify itself: a request of the other app that is still open is not judged. */
     fun usedHere() {
         expected = null
     }
@@ -349,7 +349,7 @@ internal class SimPhone(val seed: Long, weather: SimWeather, private val traced:
         }.takeIf { wasPlaying || button == "resume" }
     }
 
-    /** The other app picked [song]: Spotishit plays it within a few seconds. */
+    /** The other app picked [song]: Musify plays it within a few seconds. */
     fun expectSong(song: SimSong) {
         expected = Expected("pick", time.now) { player.song === song }
     }
@@ -360,7 +360,7 @@ internal class SimPhone(val seed: Long, weather: SimWeather, private val traced:
             expected = null
         } else if (time.now - open.since > 6_000L) {
             expected = null
-            if (spotify.online) fault("BUTTON", "${open.button} in the other app did nothing in Musicfy")
+            if (spotify.online) fault("BUTTON", "${open.button} in the other app did nothing in Musify")
         }
     }
 
@@ -373,7 +373,7 @@ internal class SimPhone(val seed: Long, weather: SimWeather, private val traced:
     private var wrongSince = 0L
     private var wrongTold = false
 
-    /** Compares what other Spotify apps show with what Spotishit plays; a difference counts once it lasted. */
+    /** Compares what other Spotify apps show with what Musify plays; a difference counts once it lasted. */
     private fun checkOtherApps() {
         val wrong = when {
             !player.playing || !spotify.online || !seesConnection || player.song?.counts != true || spotify.onAd -> null

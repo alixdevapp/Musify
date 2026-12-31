@@ -143,7 +143,7 @@ fun bumpRecognitionRevision() {
 }
 
 /**
- * Whether the offline library or any recognized Spotishit music folder holds [song]. A local file
+ * Whether the offline library or any recognized Musify music folder holds [song]. A local file
  * of a playlist counts as saved when the phone has a copy of it.
  */
 fun isDownloaded(context: Context, song: SongsModel?): Boolean {
@@ -155,7 +155,7 @@ fun isDownloaded(context: Context, song: SongsModel?): Boolean {
     return com.music.spotui.stream.DownloadRecognition.findMatchWithIsrc(context, song, null, allowSync) != null
 }
 
-/** Whether the offline library or any recognized Spotishit music folder holds [songId]. */
+/** Whether the offline library or any recognized Musify music folder holds [songId]. */
 fun isDownloaded(context: Context, songId: String): Boolean =
     PlaybackOfflineLibrary.downloaded(context, songId, true) ||
         com.music.spotui.stream.DownloadRecognition.findMatchForId(context, songId) != null

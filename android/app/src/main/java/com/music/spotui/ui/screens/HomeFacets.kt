@@ -155,7 +155,7 @@ sealed class FacetItem {
  * rows differ.
  */
 object HomeFacets {
-    private const val TAG = "SpotishitHomeFacets"
+    private const val TAG = "MusifyHomeFacets"
     private const val FRESH_MS = 5 * 60 * 1000L
 
     /** Name of the stored chips in the account's offline catalog. */

@@ -64,7 +64,7 @@ data class BundleManifest(
     val uiStyle: BundleUiStyle? = null,
     val declarativeBlocks: BundleBlocksSpec? = null,
     /**
-     * API 1.6: the extension may reach servers that the listener adds in Spotishit (for example a
+     * API 1.6: the extension may reach servers that the listener adds in Musify (for example a
      * home music server), in addition to [sites]. Each added server is kept by [ListenerSites].
      */
     val listenerSites: Boolean = false,
@@ -74,7 +74,7 @@ data class BundleManifest(
      */
     val lossless: Boolean? = null,
     /**
-     * What the listener has to do outside Spotishit before the extension serves audio, such as
+     * What the listener has to do outside Musify before the extension serves audio, such as
      * creating an account or requesting an API key (manifest `setup`); null when nothing is needed.
      */
     val setup: ExtensionSetup? = null,

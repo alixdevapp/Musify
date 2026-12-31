@@ -20,7 +20,7 @@ import com.music.spotui.net.ActiveNetwork;
 import com.music.spotui.stream.LyricsProviders;
 import com.music.spotui.stream.LyricsSwitches;
 import com.music.spotui.stream.PluginLyricsBridge;
-import com.music.spotui.ui.widget.SpotishitWidgets;
+import com.music.spotui.ui.widget.MusifyWidgets;
 import java.util.List;
 import org.json.JSONObject;
 
@@ -131,7 +131,7 @@ class LyricsSources {
                         ? PlayingTrack.displayedReady(title, artist)
                         : spotifyId.equals(PlayingTrack.currentId());
                 if (!current) return;
-                SpotishitWidgets.INSTANCE.lyricsStored(context);
+                MusifyWidgets.INSTANCE.lyricsStored(context);
                 LockGlowPublisher.INSTANCE.lyricsStored();
             } catch (Throwable error) {
                 SpicyData.warn("Lyrics surfaces not told", error);

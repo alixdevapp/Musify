@@ -15,10 +15,10 @@ import android.content.SharedPreferences
 import android.os.StatFs
 
 /**
- * User settings for the storage limit and the playback cache. Stored in the `spotishit_cache`
+ * User settings for the storage limit and the playback cache. Stored in the `musify_cache`
  * preferences.
  *
- * The storage limit covers everything Spotishit keeps on the phone, the total Android shows as
+ * The storage limit covers everything Musify keeps on the phone, the total Android shows as
  * "User data" plus "Cache" on the app's storage page. [StorageBudget] measures it and holds the
  * image and web caches to their shares; the cached songs receive what is left
  * ([songBudgetBytes]), so the total stays within the limit.
@@ -34,7 +34,7 @@ import android.os.StatFs
  */
 object CacheSettings {
 
-    private const val PREFS = "spotishit_cache"
+    private const val PREFS = "musify_cache"
     private const val KEY_LIMIT = "limit_bytes"
     private const val KEY_AUTO = "auto_limit_bytes"
     private const val KEY_SMART = "smart_prefetch"

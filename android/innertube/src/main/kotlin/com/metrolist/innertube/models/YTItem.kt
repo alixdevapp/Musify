@@ -49,7 +49,7 @@ data class SongItem(
     val historyRemoveToken: String? = null,
     val isEpisode: Boolean = false,
     val uploadEntityId: String? = null,
-    /** Spotishit: how often a video was watched, or null when the row does not say. */
+    /** Musify: how often a video was watched, or null when the row does not say. */
     val views: Long? = null,
 ) : YTItem() {
     val isVideoSong: Boolean

@@ -29,7 +29,7 @@ import android.util.Log
  * process stays, because the system shows it as the wallpaper whether or not the app runs.
  */
 object AppExit {
-    private const val TAG = "SpotishitExit"
+    private const val TAG = "MusifyExit"
     private const val SETTLE_MS = 400L
     private const val WALLPAPER_PROCESS = ":lockglow"
 

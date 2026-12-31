@@ -118,7 +118,7 @@ class OldVersionDataTest {
     @Test
     fun waitingLikesAreRead() {
         val whole = """[{"account":"owner","track":"3n3Ppam7vgaVa1iaRUc9Lp","song":"11","liked":true,"waits":2,"next":5,"made":7,"before":false},{"account":"owner","track":"4uLU6hMCjMI75M1A2tKUQC","song":"12","liked":false,"waits":0,"next":0,"made":8}]"""
-        prefs("spotishit_like_queue").edit().putString("entries", whole).commit()
+        prefs("musify_like_queue").edit().putString("entries", whole).commit()
         val (first, second) = LikeQueue.entries(context)
         assertEquals("3n3Ppam7vgaVa1iaRUc9Lp", first.trackId)
         assertTrue(first.liked)
@@ -129,14 +129,14 @@ class OldVersionDataTest {
 
         for (text in broken(whole) + "[5,null,{}]") {
             LikeQueue.forgetForTest()
-            prefs("spotishit_like_queue").edit().putString("entries", text).commit()
+            prefs("musify_like_queue").edit().putString("entries", text).commit()
             assertTrue(text, LikeQueue.entries(context).isEmpty())
         }
     }
 
     @Test
     fun thePlacesInEpisodesAreRead() {
-        val stored = prefs("spotishit_podcast_progress")
+        val stored = prefs("musify_podcast_progress")
         stored.edit().putString("half", "600000,1200000,0,1700000000000").putString("heard", "1200000,1200000,1,1700000000000")
             .putString("cut", "600000,12").putString("empty", "").putString("words", "a,b,c,d").commit()
         val half = PodcastProgress.entry(context, "half")!!

@@ -403,7 +403,7 @@ internal class KaraokeStems(
     }
 
     companion object {
-        const val TAG = "SpotishitKaraoke"
+        const val TAG = "MusifyKaraoke"
         /** Separated segments kept ahead of the play position (about 29 s). */
         const val AHEAD = 5
         const val BEHIND = 1

@@ -11,7 +11,7 @@
 -->
 <!-- Background of the "mono" launcher icon: a dark field with a soft glow in the ball's colour
      behind the centre, so the ball sits inside the launcher mask like other app icons.
-     tools/icons/make_launcher_icons.py reproduces these colours for the bitmap icons. -->
+     tools/brand/make_icons.py reproduces these colours for the bitmap icons. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"

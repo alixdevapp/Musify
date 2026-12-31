@@ -138,7 +138,7 @@ internal object VideoClockRules {
  */
 @OptIn(UnstableApi::class)
 object MusicVideoEngine {
-    private const val TAG = "SpotishitVideo"
+    private const val TAG = "MusifyVideo"
 
     /** Priorities of the surfaces that can show the picture. */
     const val PRIORITY_MINI = 1
@@ -148,7 +148,7 @@ object MusicVideoEngine {
     private const val SYNC_MS = 250L
     private const val JUMP_SYNC_MS = 60L
     private const val RELEASE_GRACE_MS = 4_000L
-    private const val PREFS = "spotishit_music_video"
+    private const val PREFS = "musify_music_video"
     private const val KEY_QUALITY = "quality"
 
     private class Claim(val owner: Any, val view: View, val priority: Int)

@@ -36,7 +36,7 @@ import kotlin.coroutines.resume
  * Songs' best parts ([BestPart]) for the Replay year story, and the audio each clip
  * plays from.
  *
- * BitChord combines YouTube's replay curve with synced lyrics. Spotishit tracks come from
+ * BitChord combines YouTube's replay curve with synced lyrics. Musify tracks come from
  * the Spotify catalog, so only the lyrics half applies: the chorus is found from the
  * synced lyrics the lyrics screen already loads ([SpicyData]), and a track without
  * synced lyrics starts at [BestPart.fallbackMs].
@@ -106,7 +106,7 @@ object BestParts {
             }
         }
 
-    /** Converts Spotishit lyrics data to timed lines, or null when it has no line timing. */
+    /** Converts Musify lyrics data to timed lines, or null when it has no line timing. */
     internal fun linesOf(data: JSONObject?): List<LyricLine>? {
         val mode = data?.optString("mode").orEmpty()
         if (mode != "Line" && mode != "Syllable") return null

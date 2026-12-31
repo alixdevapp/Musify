@@ -58,7 +58,7 @@ class InMemoryDangerousSwitchStorage(initialEnabled: Boolean = true) : Dangerous
 /** Private [SharedPreferences]-backed [DangerousSwitchStorage]. */
 class SharedPreferencesDangerousSwitchStorage(
     context: Context,
-    prefsName: String = "spotishit_dangerous_switch",
+    prefsName: String = "musify_dangerous_switch",
 ) : DangerousSwitchStorage {
     private val prefs: SharedPreferences =
         context.applicationContext.getSharedPreferences(prefsName, Context.MODE_PRIVATE)
@@ -75,7 +75,7 @@ class SharedPreferencesDangerousSwitchStorage(
 }
 
 /**
- * Loads explicitly consented Dangerous Mode plugins into the Spotishit process using a
+ * Loads explicitly consented Dangerous Mode plugins into the Musify process using a
  * dedicated [ClassLoader], attaches [SpotishitDangerousHost], and manages the off switch
  * that takes effect on the next process start.
  */
@@ -128,7 +128,7 @@ class DangerousModeLoader(
 
     /**
      * Disables Dangerous Mode for [packageName] in [trustStore]. If the plugin is currently
-     * loaded in-process, marks [restartRequired] so the user can restart Spotishit to finish
+     * loaded in-process, marks [restartRequired] so the user can restart Musify to finish
      * unloading its code cleanly on the next process start.
      */
     fun disableForPlugin(packageName: String) {

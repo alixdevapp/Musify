@@ -26,9 +26,9 @@ import android.widget.TextView;
  * activity alias of the main screen; picking one enables its alias and disables the others.
  */
 public final class AppIcons {
-    private static final String PREFS = "spotishit_app_icon";
+    private static final String PREFS = "musify_app_icon";
     static final String[] IDS = {"Default", "Midnight", "Light", "Violet", "Ocean", "Gold", "Mono"};
-    static final String[] NAMES = {"Musicfy", "Midnight", "Daylight", "Violet", "Ocean", "Gold", "Silver"};
+    static final String[] NAMES = {"Musify", "Midnight", "Daylight", "Violet", "Ocean", "Gold", "Silver"};
     private static final String ALIAS = "com.music.spotui.icon.";
 
     private AppIcons() { }

@@ -5,4 +5,4 @@
      FFmpegKit. A new lookup by name needs an entry here. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
     tools:shrinkMode="strict"
-    tools:keep="@drawable/spotishit_tab_*,@drawable/spotishit_np_*,@mipmap/ic_launcher*,@drawable/ic_launcher_*,@drawable/iconpack_spotishit_*,@xml/appfilter,@xml/drawable,@array/android_wear_capabilities,@raw/license*,@raw/source" />
+    tools:keep="@drawable/musify_tab_*,@drawable/musify_np_*,@mipmap/ic_launcher*,@drawable/ic_launcher_*,@drawable/iconpack_musify_*,@xml/appfilter,@xml/drawable,@array/android_wear_capabilities,@raw/license*,@raw/source" />

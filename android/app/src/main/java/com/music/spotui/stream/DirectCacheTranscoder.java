@@ -35,14 +35,14 @@ import java.util.concurrent.ExecutorService;
  * budget. If encoding fails on a device, the original WAV file remains intact and registered.
  */
 final class DirectCacheTranscoder {
-    private static final String TAG = "SpotishitDirect";
+    private static final String TAG = "MusifyDirect";
     private static final String DOWNLOAD_CACHE = "com.music.spotui.data.preferences.DownloadCacheKt";
     private static final int AAC_BITRATE = 192_000;
     private static final long MIN_M4A_BYTES = 32L * 1024L;
     private static final long CODEC_TIMEOUT_US = 10_000L;
     private static final long CLOSED_CHECK_MS = 30_000L;
 
-    private static final ExecutorService WORKER = Workers.single("spotishit-direct-encode", Thread.MIN_PRIORITY + 1);
+    private static final ExecutorService WORKER = Workers.single("musify-direct-encode", Thread.MIN_PRIORITY + 1);
 
     private DirectCacheTranscoder() {
     }

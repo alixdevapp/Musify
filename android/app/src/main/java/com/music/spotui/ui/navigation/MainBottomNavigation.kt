@@ -190,7 +190,7 @@ fun MainBottomNavigation(
                 .navigationBarsPadding(),
         ) {
             // While Spotify Catchup sends a play, its bar takes the mini player's place. Catchup
-            // runs only while Spotishit plays nothing, so no song controls are hidden that matter.
+            // runs only while Musify plays nothing, so no song controls are hidden that matter.
             val catchup by com.music.spotui.playcount.SpotifyCatchup.state.collectAsState()
             val onCatchupPage = route == Routes.Catchup.route
             val catchupShown = catchup.active && !onCatchupPage

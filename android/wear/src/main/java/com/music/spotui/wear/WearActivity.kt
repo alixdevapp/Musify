@@ -30,7 +30,7 @@ import com.music.spotui.wear.ui.RecognizeScreen
 import com.music.spotui.wear.ui.WearTheme
 
 /**
- * Spotishit on the watch: Now Playing, the queue, the phone's library, the output choice and song
+ * Musify on the watch: Now Playing, the queue, the phone's library, the output choice and song
  * recognition. A swipe from the left goes back, as everywhere on Wear OS.
  */
 class WearActivity : ComponentActivity() {

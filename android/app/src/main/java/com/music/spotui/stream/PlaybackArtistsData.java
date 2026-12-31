@@ -187,7 +187,7 @@ final class PlaybackArtistsData {
             return parseMetadata(track);
         } catch (Throwable error) {
             Log.w(
-                    "SpotishitArtists",
+                    "MusifyArtists",
                     "artist lookup failed track="
                             + trackId
                             + " gql="

@@ -166,7 +166,7 @@ class RecommendedSongs internal constructor(
     }
 
     companion object {
-        private const val TAG = "SpotishitSuggest"
+        private const val TAG = "MusifySuggest"
 
         /** How long an added song shows its check before the next one takes its place. */
         private const val MARKED_MS = 700L

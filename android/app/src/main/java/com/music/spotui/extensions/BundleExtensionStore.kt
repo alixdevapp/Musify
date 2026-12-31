@@ -26,7 +26,7 @@ import com.music.spotui.plugin.host.bundle.VerifiedCatalog
 import com.music.spotui.plugin.host.discovery.ApiCompatibilityChecker
 import com.music.spotui.plugin.host.discovery.DiscoveredPlugin
 import com.music.spotui.plugin.host.trust.PluginApprovalState
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.LyricsSwitches
 import com.music.spotui.ui.HiddenUiRelease
 import com.music.spotui.update.AppNotice
@@ -66,7 +66,7 @@ import kotlinx.coroutines.withContext
  */
 class BundleExtensionStore(
     context: Context,
-    private val hostProvider: () -> PluginHost? = { SpotishitPlugins.host },
+    private val hostProvider: () -> PluginHost? = { MusifyPlugins.host },
     trustedKeysProvider: () -> Set<String> = { TrustedExtensionKeys.OFFICIAL_KEYS },
     trustedCatalogKeysProvider: () -> Set<String> = { TrustedExtensionKeys.CATALOG_KEYS },
     private val clockMs: () -> Long = System::currentTimeMillis,

@@ -95,7 +95,7 @@ object AppFonts {
     const val SMALLEST = 0.85f
     const val LARGEST = 1.3f
 
-    private const val PREFS = "spotishit_fonts"
+    private const val PREFS = "musify_fonts"
     private const val KEY_TEXT = "text"
     private const val KEY_TITLES = "titles"
     private const val KEY_SIZE = "size"

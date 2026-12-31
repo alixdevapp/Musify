@@ -9,9 +9,9 @@
   the project root. Spotishit is not affiliated with, endorsed by, or
   sponsored by any music streaming service.
 -->
-<!-- Tells the Spotishit watch app that this phone runs Spotishit (see WearProtocol.PHONE_CAPABILITY). -->
+<!-- Tells the Musify watch app that this phone runs Musify (see WearProtocol.PHONE_CAPABILITY). -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@array/android_wear_capabilities">
     <string-array name="android_wear_capabilities" translatable="false">
-        <item>spotishit_phone</item>
+        <item>musify_phone</item>
     </string-array>
 </resources>

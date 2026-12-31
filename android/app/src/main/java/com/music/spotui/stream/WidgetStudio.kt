@@ -49,7 +49,7 @@ import com.music.spotui.dj.DjWidgetBridge
 import com.music.spotui.threads.Workers
 import com.music.spotui.ui.components.haptic
 import com.music.spotui.ui.widget.ColorSources
-import com.music.spotui.ui.widget.SpotishitWidgets
+import com.music.spotui.ui.widget.MusifyWidgets
 import com.music.spotui.ui.widget.WidgetConfig
 import com.music.spotui.ui.widget.WidgetCovers
 import com.music.spotui.ui.widget.WidgetKind
@@ -72,7 +72,7 @@ import kotlin.math.min
 internal object WidgetStudio {
     private const val TAG = "WidgetStudio"
 
-    private val renderer = Workers.single("spotishit-widget-studio")
+    private val renderer = Workers.single("musify-widget-studio")
     private val main = Handler(Looper.getMainLooper())
 
     private const val INK = 0xfff5f5f7.toInt()
@@ -81,7 +81,7 @@ internal object WidgetStudio {
 
     /** Builds the studio for widget [widgetId] into [activity]. */
     fun show(activity: Activity, widgetId: Int) {
-        val described = SpotishitWidgets.describe(activity, widgetId)
+        val described = MusifyWidgets.describe(activity, widgetId)
         if (described == null) {
             activity.finish()
             return
@@ -113,7 +113,7 @@ internal object WidgetStudio {
         val cover: Bitmap?
 
         init {
-            val (colorSources, art) = SpotishitWidgets.studioSources(activity)
+            val (colorSources, art) = MusifyWidgets.studioSources(activity)
             sources = colorSources
             cover = art?.let { decode(it, 200) }
         }
@@ -172,7 +172,7 @@ internal object WidgetStudio {
                 setOnClickListener {
                     // Puts the widget back as it was.
                     WidgetConfig.save(context, widgetId, original)
-                    SpotishitWidgets.styleChanged(context)
+                    MusifyWidgets.styleChanged(context)
                     activity.finish()
                 }
             }
@@ -317,9 +317,9 @@ internal object WidgetStudio {
             }
             val all = pill("Use on all", SoundIcons.COPY, filled = false) {
                 val manager = AppWidgetManager.getInstance(context)
-                val placed = runCatching { SpotishitWidgets.placed(context, manager) }.getOrDefault(emptyList())
+                val placed = runCatching { MusifyWidgets.placed(context, manager) }.getOrDefault(emptyList())
                 placed.forEach { (id, _) -> WidgetConfig.save(context, id, style) }
-                SpotishitWidgets.styleChanged(context)
+                MusifyWidgets.styleChanged(context)
                 SettingsRows.toast(context, Lang.t("Used on all widgets"))
             }
             row.addView(all, LinearLayout.LayoutParams(-2, dp(48f)))
@@ -337,7 +337,7 @@ internal object WidgetStudio {
         fun commit(next: WidgetStyle) {
             style = next
             WidgetConfig.save(context, widgetId, next)
-            SpotishitWidgets.styleChanged(context)
+            MusifyWidgets.styleChanged(context)
             refresh(animate = true)
         }
 
@@ -489,7 +489,7 @@ internal object WidgetStudio {
             val ticket = generation.incrementAndGet()
             renderer.execute {
                 if (ticket != generation.get()) return@execute
-                val views = runCatching { SpotishitWidgets.preview(context, kind, widthDp, heightDp, style) }
+                val views = runCatching { MusifyWidgets.preview(context, kind, widthDp, heightDp, style) }
                     .onFailure { Log.w(TAG, "The widget preview could not be drawn", it) }
                     .getOrNull() ?: return@execute
                 main.post {

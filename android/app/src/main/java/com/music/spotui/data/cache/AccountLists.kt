@@ -27,7 +27,7 @@ import java.security.MessageDigest
  * shown to someone else. The files are removed on sign-out ([clear]).
  */
 internal object AccountLists {
-    private const val TAG = "SpotishitLists"
+    private const val TAG = "MusifyLists"
     private const val FOLDER = "account-lists"
 
     /** Returns the list [name] stored for the signed-in account, or null. */

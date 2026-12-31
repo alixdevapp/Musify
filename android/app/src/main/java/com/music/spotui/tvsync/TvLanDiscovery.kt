@@ -25,7 +25,7 @@ import java.nio.charset.StandardCharsets
 import java.util.Collections
 
 /**
- * Local-network UDP discovery helpers for Spotishit Mobile and Spotishit TV.
+ * Local-network UDP discovery helpers for Musify Mobile and Musify TV.
  *
  * Supports two lightweight broadcast exchanges on UDP port [DISCOVERY_PORT]:
  * 1. Pairing discovery: Mobile broadcasts `TV_DISCOVER` and any TV displaying the pairing screen
@@ -38,11 +38,11 @@ object TvLanDiscovery {
 
     private const val TAG = "TvLanDiscovery"
     const val DISCOVERY_PORT = 47890
-    private const val MAGIC = "SPOTISHIT_TV_V1"
+    private const val MAGIC = "MUSIFY_TV_V1"
 
     /**
      * Address this device advertises to its peer in QR codes and discovery replies. Normally the
-     * LAN address; when the `debug.spotishit.lanhost` system property is set (development only,
+     * LAN address; when the `debug.musify.lanhost` system property is set (development only,
      * for example an emulator reached through a port forward on the host computer) that value
      * is used instead.
      */
@@ -50,7 +50,7 @@ object TvLanDiscovery {
         val override = runCatching {
             val props = Class.forName("android.os.SystemProperties")
             props.getMethod("get", String::class.java, String::class.java)
-                .invoke(null, "debug.spotishit.lanhost", "") as String
+                .invoke(null, "debug.musify.lanhost", "") as String
         }.getOrDefault("").trim()
         return override.ifBlank { localIpv4Address() }
     }
@@ -126,7 +126,7 @@ object TvLanDiscovery {
                         if (tvId.isBlank() || host.isBlank() || port !in 1..65535) continue
                         found[tvId] = DiscoveredTv(
                             tvDeviceId = tvId,
-                            tvName = obj.optString("name", "Musicfy TV").ifBlank { "Musicfy TV" },
+                            tvName = obj.optString("name", "Musify TV").ifBlank { "Musify TV" },
                             host = host,
                             port = port,
                             codeHash = obj.optString("codeHash"),
@@ -261,7 +261,7 @@ object TvLanDiscovery {
 
     private fun acquireMulticastLock(context: Context): WifiManager.MulticastLock? = runCatching {
         val wm = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
-        wm?.createMulticastLock("spotishit_tv_discovery")?.apply {
+        wm?.createMulticastLock("musify_tv_discovery")?.apply {
             setReferenceCounted(false)
             acquire()
         }

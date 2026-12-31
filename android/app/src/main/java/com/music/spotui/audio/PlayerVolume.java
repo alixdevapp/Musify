@@ -24,7 +24,7 @@ import androidx.media3.exoplayer.ExoPlayer;
  * volume is never changed here.
  */
 public final class PlayerVolume {
-    private static final String TAG = "SpotishitVolume";
+    private static final String TAG = "MusifyVolume";
     /** While true, every player other than [holdKeep] is kept silent; see [holdAllBut]. */
     private static boolean holding;
     private static Player holdKeep;

@@ -85,7 +85,7 @@ import kotlinx.coroutines.launch
 /*
  * The screen parts that show what Orpheon extensions add: Home sections, search results, song
  * details, player buttons and ⋯ menu entries. The blocks come from [OrpheonSurfaces] and are drawn
- * here with Spotishit's own fonts, colours and icons.
+ * here with Musify's own fonts, colours and icons.
  */
 
 /** How many times a screen asks again for blocks an extension did not give in time. */

@@ -42,7 +42,7 @@ import okhttp3.EventListener
  * While the app is shown, or a car shows it, connections stay open, so the next page opens faster.
  */
 object RadioUse {
-    private const val TAG = "SpotishitRadio"
+    private const val TAG = "MusifyRadio"
 
     /** Requests that follow each other within this time share their connections. */
     internal const val QUIET_MS = 4_000L

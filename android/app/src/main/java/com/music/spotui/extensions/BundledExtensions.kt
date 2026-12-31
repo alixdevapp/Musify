@@ -26,7 +26,7 @@ import java.util.zip.ZipOutputStream
 import org.tukaani.xz.XZInputStream
 
 /**
- * Sandboxed `.sxt` extension bundles packaged inside Spotishit's own signed APK so they can be
+ * Sandboxed `.sxt` extension bundles packaged inside Musify's own signed APK so they can be
  * discovered and installed without Developer mode even before the remote catalog lists them.
  *
  * The build packs the files of `assets/extensions/` into one archive, because the bundles have much
@@ -99,7 +99,7 @@ object BundledExtensions {
         tagline = "Play the music files on your own server",
         description = "Browse, search and play the music files on a WebDAV server you add, for example Nextcloud, " +
             "ownCloud or a NAS. Add the server under Library, Your servers. Only HTTPS servers are supported, and " +
-            "Musicfy plays each file straight from your server.",
+            "Musify plays each file straight from your server.",
         features = emptySet(),
         sites = emptyList(),
         minHostApi = 7,
@@ -185,7 +185,7 @@ object BundledExtensions {
         brandColor = 0xFF0E9BB8L,
         tagline = "Lossless FLAC from Amazon Music through Cyan",
         description = "Finds each song in Amazon Music's catalogue through cyan-dl.pages.dev by title, artist and " +
-            "length, then plays and saves the matching recording as lossless FLAC. Musicfy's lossless check " +
+            "length, then plays and saves the matching recording as lossless FLAC. Musify's lossless check " +
             "verifies the audio while it plays. No account is needed.",
         features = setOf(ExtensionFeature.Play, ExtensionFeature.Download),
         sites = listOf("cyan-dl.pages.dev", "d17vo8z6jop21h.cloudfront.net"),
@@ -231,7 +231,7 @@ object BundledExtensions {
         tagline = "Lossless FLAC playback and downloads",
         description = "Matches each song in Qobuz's public catalogue by ISRC, or by title and artist, and requests " +
             "the FLAC file through SpotiFLAC's provider gateway (api.zarz.moe). It plays that file and saves it as a " +
-            "download. The gateway asks for a device verification once; Musicfy runs that browser check out of " +
+            "download. The gateway asks for a device verification once; Musify runs that browser check out of " +
             "sight when it can and shows the page only if Cloudflare needs an answer.",
         features = setOf(ExtensionFeature.Play, ExtensionFeature.Download),
         sites = listOf("api.zarz.moe", "www.qobuz.com", "akamaized.net"),
@@ -257,7 +257,7 @@ object BundledExtensions {
         tagline = "Lossless and hi-res FLAC streaming, downloads and lyrics",
         description = "Matches tracks in Monochrome's catalog by ISRC, or by title, version, artist and length, then " +
             "plays and saves the FLAC audio Monochrome serves. Monochrome asks each device to pass a short browser " +
-            "check on monochrome.st before it serves audio. No account is needed: Musicfy runs the check out of " +
+            "check on monochrome.st before it serves audio. No account is needed: Musify runs the check out of " +
             "sight when the extension asks for it, and shows it only if it needs an answer.",
         features = setOf(ExtensionFeature.Play, ExtensionFeature.Download, ExtensionFeature.Lyrics),
         sites = listOf("monochrome.st", "r2.cloudflarestorage.com", "lrc.red", "lyrics-api.binimum.org"),

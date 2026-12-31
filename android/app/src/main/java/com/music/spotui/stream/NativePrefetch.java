@@ -33,7 +33,7 @@ public final class NativePrefetch {
     private static final Map<Object, Intro> SESSIONS = new IdentityHashMap<>();
     private static final LinkedBlockingDeque<Runnable> QUEUE = new LinkedBlockingDeque<>(64);
     private static final ThreadPoolExecutor WORK = new ThreadPoolExecutor(3, 3, 30, TimeUnit.SECONDS, QUEUE,
-            task -> { Thread t = new Thread(task, "Spotishit-intro"); t.setDaemon(true); return t; },
+            task -> { Thread t = new Thread(task, "Musify-intro"); t.setDaemon(true); return t; },
             (task, executor) -> { QUEUE.pollLast(); QUEUE.offerFirst(task); });
     private static volatile Context app;
     private static volatile long browsing;
@@ -146,14 +146,14 @@ public final class NativePrefetch {
                 intro.task = task;
                 if (urgent && WORK.getPoolSize() >= 3 && QUEUE.offerFirst(task)) continue;
                 WORK.execute(task);
-            } catch (Throwable error) { Log.i("SpotishitIntro", "offer " + error.getClass().getSimpleName()); }
+            } catch (Throwable error) { Log.i("MusifyIntro", "offer " + error.getClass().getSimpleName()); }
         }
     }
 
     static boolean begin(Context context, String query, Object song, long token) {
         try {
             if (noKey(context, DownloadReuse.text(song, "getSpotifyTrackId"))) {
-                Log.i("SpotishitIntro", "skip stream engine; no key remembered for " + DownloadReuse.text(song, "getSpotifyTrackId"));
+                Log.i("MusifyIntro", "skip stream engine; no key remembered for " + DownloadReuse.text(song, "getSpotifyTrackId"));
                 return false;
             }
             return ProviderBridge.current().begin("noteburner", context, query, song, token);
@@ -161,7 +161,7 @@ public final class NativePrefetch {
         catch (Throwable error) { return false; }
     }
 
-    private static final String NO_KEY = "spotishit_stream_no_key";
+    private static final String NO_KEY = "musify_stream_no_key";
     private static final long NO_KEY_MS = 24L * 60 * 60 * 1000;
 
     static boolean noKey(Context context, String id) {
@@ -205,9 +205,9 @@ public final class NativePrefetch {
             intro.session = session;
             synchronized (INTROS) { SESSIONS.put(session, intro); }
             ((Runnable) session).run();
-            if (intro.parked) Log.i("SpotishitIntro", "ready track=" + DownloadReuse.text(intro.song, "getSpotifyTrackId")
+            if (intro.parked) Log.i("MusifyIntro", "ready track=" + DownloadReuse.text(intro.song, "getSpotifyTrackId")
                     + " bytes=" + PlaybackReflect.call(session, "written"));
-        } catch (Throwable error) { Log.i("SpotishitIntro", "prepare " + error.getClass().getSimpleName()); }
+        } catch (Throwable error) { Log.i("MusifyIntro", "prepare " + error.getClass().getSimpleName()); }
         finally {
             if (!intro.parked || intro.cancelled) forget(intro);
         }
@@ -282,7 +282,7 @@ public final class NativePrefetch {
                 field.set(session, name.equals("play") ? Boolean.TRUE : Long.valueOf(token));
             }
             consume(session);
-        } catch (Exception error) { Log.i("SpotishitIntro", "claim " + error.getClass().getSimpleName()); }
+        } catch (Exception error) { Log.i("MusifyIntro", "claim " + error.getClass().getSimpleName()); }
     }
 
     public static String label(String source) {
@@ -323,7 +323,7 @@ public final class NativePrefetch {
             } catch (Throwable error) {
                 try { PlaybackReflect.call(session, "fail", error); } catch (Exception ignored) { }
             } finally { forget(intro); }
-        }, "Spotishit-intro-continue");
+        }, "Musify-intro-continue");
         thread.setDaemon(true); thread.start();
     }
 

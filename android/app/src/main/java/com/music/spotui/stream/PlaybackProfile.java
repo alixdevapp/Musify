@@ -34,11 +34,11 @@ public final class PlaybackProfile {
         return AppProcess.getName().endsWith(":spotify_playback_auth") || lyricsProcess();
     }
     public static boolean lyricsProcess() {
-        return AppProcess.getName().endsWith(":spotishit_lyrics");
+        return AppProcess.getName().endsWith(":musify_lyrics");
     }
     public static synchronized void initialize() {
         if (!secondaryProcess() || initialized) { return; }
-        AppProcess.separateWebData(lyricsProcess() ? "spotishit_lyrics" : "spotify_playback"); initialized = true;
+        AppProcess.separateWebData(lyricsProcess() ? "musify_lyrics" : "spotify_playback"); initialized = true;
     }
     static void require() {
         if (!secondaryProcess()) { throw new IllegalStateException("Separate Spotify browser profile required"); }

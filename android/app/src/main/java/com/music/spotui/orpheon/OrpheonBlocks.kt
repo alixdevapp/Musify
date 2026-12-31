@@ -29,7 +29,7 @@ enum class OrpheonSurface(val key: String, val hook: String, val action: String)
 
 /**
  * What an Orpheon extension adds to a screen, described by the extension as data and drawn by
- * Spotishit with its own fonts, colours and icons. A block either opens a `spotify:` item
+ * Musify with its own fonts, colours and icons. A block either opens a `spotify:` item
  * ([Target.open]) or calls the extension back through its `tap` hook ([Target.action]).
  */
 sealed interface OrpheonBlock {
@@ -61,7 +61,7 @@ sealed interface OrpheonBlock {
 
     data class Item(val uri: String, val title: String, val subtitle: String?, val image: String?)
 
-    /** Where a tap goes: a Spotify page Spotishit opens, or the extension's `tap` hook. */
+    /** Where a tap goes: a Spotify page Musify opens, or the extension's `tap` hook. */
     data class Target(val open: String?, val action: String?)
 }
 
@@ -198,7 +198,7 @@ object OrpheonBlocks {
         val o = value as? Map<*, *> ?: throw OrpheonBlockException("blocks: each item is an object { uri, title }")
         val uri = str(o, "uri") ?: throw OrpheonBlockException("blocks: an item needs its \"uri\"")
         // Besides spotify: uris (as in Revera), the Orpheon API lets items name an item of a catalog
-        // provider (deezer:album:302127); Spotishit matches those to Spotify when they are tapped.
+        // provider (deezer:album:302127); Musify matches those to Spotify when they are tapped.
         val catalogItem = OrpheonCatalogIds.isCatalogUri(uri, kind.uriType)
         if (!catalogItem && (!SPOTIFY_URI.matches(uri) || uri.split(':')[1] != kind.uriType)) {
             throw OrpheonBlockException("blocks: \"$uri\" is not a ${kind.uriType} uri")

@@ -96,7 +96,7 @@ object DjSetup {
     /** True until the set-up was finished or put off once. */
     @JvmStatic
     fun shouldShow(context: Context): Boolean =
-        !context.getSharedPreferences("spotishit_dj", 0).getBoolean(DONE_KEY, false)
+        !context.getSharedPreferences("musify_dj", 0).getBoolean(DONE_KEY, false)
 
     /**
      * Opens the set-up over [activity]. [onStart] runs when the listener finishes with "Start the

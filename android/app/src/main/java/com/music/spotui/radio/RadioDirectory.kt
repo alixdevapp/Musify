@@ -18,7 +18,7 @@ import com.music.spotui.plugin.api.PluginContract
 import com.music.spotui.plugin.api.v1.RadioSection
 import com.music.spotui.plugin.api.v1.RadioStation
 import com.music.spotui.plugin.host.PluginHostResult
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import org.json.JSONArray
@@ -33,9 +33,9 @@ import org.json.JSONObject
  * device ([recent]) so the Radio page can offer them again without asking the extension.
  */
 object RadioDirectory {
-    private const val TAG = "SpotishitRadio"
+    private const val TAG = "MusifyRadio"
     const val PREFIX = "radio:"
-    private const val PREFS = "spotishit_radio"
+    private const val PREFS = "musify_radio"
     private const val KEY_RECENT = "recent"
     private const val RECENT_LIMIT = 12
     private const val ON_AIR_LIMIT = 120
@@ -52,7 +52,7 @@ object RadioDirectory {
     /** The radio extensions that are enabled and approved for the radio capability. */
     @JvmStatic
     fun sources(): List<Source> {
-        val host = SpotishitPlugins.host ?: return emptyList()
+        val host = MusifyPlugins.host ?: return emptyList()
         return host.catalog.plugins.value.filter { plugin ->
             (plugin.capabilities and PluginContract.Capability.CAP_RADIO) != 0 &&
                 host.trustStore.isPluginEnabled(plugin) &&
@@ -152,7 +152,7 @@ object RadioDirectory {
 
     /** The start page of [pluginId], or a failure message. */
     suspend fun home(pluginId: String): Result<List<RadioSection>> {
-        val host = SpotishitPlugins.host ?: return Result.failure(IllegalStateException("Extensions are not ready"))
+        val host = MusifyPlugins.host ?: return Result.failure(IllegalStateException("Extensions are not ready"))
         return when (val result = host.dispatcher.radioHome(pluginId, request(30))) {
             is PluginHostResult.Success -> Result.success(result.value)
             is PluginHostResult.Failure -> Result.failure(IllegalStateException(result.error.toString()))
@@ -161,7 +161,7 @@ object RadioDirectory {
 
     /** Stations of [pluginId] matching [query], or carrying [tag] when the query is blank. */
     suspend fun search(pluginId: String, query: String, tag: String = ""): Result<List<RadioStation>> {
-        val host = SpotishitPlugins.host ?: return Result.failure(IllegalStateException("Extensions are not ready"))
+        val host = MusifyPlugins.host ?: return Result.failure(IllegalStateException("Extensions are not ready"))
         return when (val result = host.dispatcher.searchRadio(pluginId, query, request(60, tag))) {
             is PluginHostResult.Success -> Result.success(result.value)
             is PluginHostResult.Failure -> Result.failure(IllegalStateException(result.error.toString()))
@@ -174,7 +174,7 @@ object RadioDirectory {
      */
     suspend fun resolve(context: Context, query: String): RadioStation? {
         val (pluginId, stationId) = parse(query) ?: return null
-        val host = SpotishitPlugins.host ?: return null
+        val host = MusifyPlugins.host ?: return null
         return when (val result = host.dispatcher.resolveRadioStation(pluginId, stationId)) {
             is PluginHostResult.Success -> {
                 val station = result.value

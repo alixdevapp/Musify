@@ -14,13 +14,13 @@ import com.music.spotui.orpheon.OrpheonRuntime
 import com.music.spotui.plugin.api.PluginContract
 import com.music.spotui.plugin.host.registry.ProviderCapability
 import com.music.spotui.plugin.host.registry.ProviderDefaults
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 
 /**
  * Answers which installed, switched-on extensions return lossless audio.
  *
  * An extension counts when its manifest or catalog entry declares `lossless`, or when it is one of
- * the lossless sources Spotishit knows ([ProviderDefaults.KNOWN_LOSSLESS]). Extensions that accept
+ * the lossless sources Musify knows ([ProviderDefaults.KNOWN_LOSSLESS]). Extensions that accept
  * the Lossless quality setting but return compressed audio (for example AAC or Opus) do not count,
  * so choosing Lossless only means something when one of these is installed.
  */
@@ -31,7 +31,7 @@ object LosslessSources {
 
     /** Provider ids of installed, switched-on lossless sources that can serve [use]. */
     fun active(use: Use): List<String> {
-        val host = SpotishitPlugins.host ?: return emptyList()
+        val host = MusifyPlugins.host ?: return emptyList()
         val flag = when (use) {
             Use.PLAYBACK -> PluginContract.Capability.CAP_MEDIA_STREAM
             Use.DOWNLOAD -> PluginContract.Capability.CAP_DOWNLOAD
@@ -61,6 +61,6 @@ object LosslessSources {
 
     /** True when [providerId] returns lossless audio. */
     fun isLossless(providerId: String): Boolean =
-        SpotishitPlugins.host?.registry?.returnsLossless(providerId)
+        MusifyPlugins.host?.registry?.returnsLossless(providerId)
             ?: ProviderDefaults.returnsLossless(providerId)
 }

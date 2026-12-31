@@ -35,13 +35,13 @@ import java.util.concurrent.atomic.AtomicInteger
 /**
  * TV-side pairing and live-push receiver.
  *
- * While Spotishit TV is running, this listener accepts:
+ * While Musify TV is running, this listener accepts:
  * 1. `POST /v1/pair/commit` while a pairing session is active — accepts an AES-256-GCM encrypted
  *    [PairCommitPayload] encrypted either with the QR pairing secret or the 6-digit code PBKDF2
  *    key, then invokes [TvSyncApplier] to configure the TV automatically.
  * 2. `POST /v1/push-sync` from an already-paired phone — authenticated with HMAC-SHA256 and
  *    encrypted with the persistent `pairKey`, so "Sync Now" on Mobile pushes changes to TV live.
- * 3. UDP `TV_DISCOVER` probes while pairing is active so Spotishit Mobile automatically lists this
+ * 3. UDP `TV_DISCOVER` probes while pairing is active so Musify Mobile automatically lists this
  *    TV on the same Wi-Fi network.
  */
 object TvPairingServer {
@@ -68,7 +68,7 @@ object TvPairingServer {
     private val running = AtomicBoolean(false)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val workerPool = Executors.newCachedThreadPool { r ->
-        Thread(r, "SpotishitTvPairWorker").apply { isDaemon = true }
+        Thread(r, "MusifyTvPairWorker").apply { isDaemon = true }
     }
 
     @Volatile
@@ -113,7 +113,7 @@ object TvPairingServer {
                 }
                 workerPool.execute { handleClient(client) }
             }
-        }, "SpotishitTvPairAccept").apply { isDaemon = true }.start()
+        }, "MusifyTvPairAccept").apply { isDaemon = true }.start()
 
         startDiscoveryResponder()
         Log.i(TAG, "TV receiver listening on port $boundPort")
@@ -210,7 +210,7 @@ object TvPairingServer {
                     if (!running.get()) break
                 }
             }
-        }, "SpotishitTvUdpResponder").apply { isDaemon = true }.start()
+        }, "MusifyTvUdpResponder").apply { isDaemon = true }.start()
     }
 
     private fun broadcastOfferOnce(session: ActivePairingSession) {
@@ -282,7 +282,7 @@ object TvPairingServer {
             TvLanHttp.writeResponse(output, 403, contentType = "application/json", body = """{"error":"pairing_closed"}""".toByteArray())
             return
         }
-        val mode = req.header("x-spotishit-pair-mode")?.lowercase(java.util.Locale.ROOT) ?: "code"
+        val mode = req.header("x-musify-pair-mode")?.lowercase(java.util.Locale.ROOT) ?: "code"
         if (mode == "code" && failedCodeAttempts.get() >= MAX_CODE_ATTEMPTS) {
             TvLanHttp.writeResponse(output, 429, contentType = "application/json", body = """{"error":"too_many_attempts"}""".toByteArray())
             return
@@ -312,7 +312,7 @@ object TvPairingServer {
         val pairedPhone = PairedPhone(
             pairId = commit.pairId,
             phoneDeviceId = commit.phoneDeviceId,
-            phoneName = commit.phoneName.ifBlank { "Musicfy Mobile" },
+            phoneName = commit.phoneName.ifBlank { "Musify Mobile" },
             phoneHost = effectivePhoneHost,
             phonePort = commit.phonePort,
             pairKeyBase64 = commit.pairKeyBase64,

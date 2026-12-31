@@ -98,7 +98,7 @@ internal fun nextStillHeld(after: List<QueueEntry>, next: List<QueueEntry>): Int
  */
 @OptIn(UnstableApi::class)
 object WatchSpeaker {
-    private const val TAG = "SpotishitWear"
+    private const val TAG = "MusifyWear"
     private const val MAX_FAILURES_IN_A_ROW = 3
     /** "Repeat once" in [NowState.repeat]. */
     private const val REPEAT_ONCE = 2

@@ -318,7 +318,7 @@ internal class PlayCountPage(
     companion object {
         private const val ORIGIN = "https://open.spotify.com"
         private const val START_URL = "https://open.spotify.com/preferences"
-        private const val BRIDGE_NAME = "SpotishitPlayCount"
+        private const val BRIDGE_NAME = "MusifyPlayCount"
         private const val SCRIPT_ASSET = "playcount/page.js"
         private const val FILTER_ASSET = "playcount/page-filter.txt"
 

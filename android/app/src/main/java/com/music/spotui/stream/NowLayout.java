@@ -113,7 +113,7 @@ public final class NowLayout {
     // ---- What the listener chose ----
 
     private static SharedPreferences prefs(Context c) {
-        return c.getSharedPreferences("spotishit_now", 0);
+        return c.getSharedPreferences("musify_now", 0);
     }
 
     static List<String> order(Context c) {

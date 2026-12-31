@@ -101,7 +101,7 @@ data class NowState(
 internal fun supersedes(stamp: Long, held: Long): Boolean = stamp >= held || held - stamp > 60_000L
 
 /**
- * The watch's connection to the Spotishit phone app over the Wear OS Data Layer.
+ * The watch's connection to the Musify phone app over the Wear OS Data Layer.
  *
  * It reads the now-playing data item the phone publishes, keeps the cover picture that comes
  * with it, sends commands, and sends requests that the phone answers with a reply message. The
@@ -109,7 +109,7 @@ internal fun supersedes(stamp: Long, held: Long): Boolean = stamp >= held || hel
  * app opens. Every value it exposes is a [StateFlow] for the Compose screens and the tile.
  */
 object PhoneLink {
-    private const val TAG = "SpotishitWear"
+    private const val TAG = "MusifyWear"
     private const val REQUEST_TIMEOUT_MS = 30_000L
     private const val FIRST_READ_MS = 3_000L
 
@@ -123,7 +123,7 @@ object PhoneLink {
     private val _cover = MutableStateFlow<Bitmap?>(null)
     val cover: StateFlow<Bitmap?> = _cover
 
-    /** True while a phone with the Spotishit app is reachable. */
+    /** True while a phone with the Musify app is reachable. */
     private val _phoneReachable = MutableStateFlow(true)
     val phoneReachable: StateFlow<Boolean> = _phoneReachable
 
@@ -197,7 +197,7 @@ object PhoneLink {
         return node?.id
     }
 
-    /** The phone's node id, or null when no phone with Spotishit is reachable. */
+    /** The phone's node id, or null when no phone with Musify is reachable. */
     suspend fun phone(context: Context): String? = findPhone(context.applicationContext)
 
     /** Sends a command (see [WearProtocol.Command]) to the phone in the background. */
@@ -269,7 +269,7 @@ object PhoneLink {
                 }
             }
         }
-        SpotishitTile.changed(context)
+        MusifyTile.changed(context)
     }
 
     private suspend fun loadCover(context: Context, asset: Asset): Bitmap? = withContext(Dispatchers.IO) {

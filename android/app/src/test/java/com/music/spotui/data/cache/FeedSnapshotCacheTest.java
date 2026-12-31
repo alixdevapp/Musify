@@ -300,11 +300,11 @@ public class FeedSnapshotCacheTest {
 
     /**
      * Prints size and timing figures for the old and the current store. It is a measurement rather
-     * than a check and takes about 20 seconds, so it runs only when SPOTISHIT_BENCHMARKS=1 is set.
+     * than a check and takes about 20 seconds, so it runs only when MUSIFY_BENCHMARKS=1 is set.
      */
     @Test
     public void measuresLargeLibraries() throws Exception {
-        assumeTrue("1".equals(System.getenv("SPOTISHIT_BENCHMARKS")));
+        assumeTrue("1".equals(System.getenv("MUSIFY_BENCHMARKS")));
         measure(2_000, 20, 100);
         measure(10_000, 50, 200);
     }

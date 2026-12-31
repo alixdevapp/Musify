@@ -39,7 +39,7 @@ internal interface MainThread {
     fun removeCallbacks(task: Runnable)
 }
 
-/** What [SongMirror] needs of the phone, of Spotishit's player and of Spotify Connect. Main thread. */
+/** What [SongMirror] needs of the phone, of Musify's player and of Spotify Connect. Main thread. */
 internal interface MirrorHost : MainThread {
     /** The hidden page, loaded: [held] when there is one already. */
     fun openPage(held: MirrorPage?): MirrorPage
@@ -47,23 +47,23 @@ internal interface MirrorHost : MainThread {
     /** Whether there can be a page: the account is signed in and the phone's WebView is new enough. */
     fun pageAllowed(): Boolean
 
-    /** The song Spotishit plays, or null before the player is known. */
+    /** The song Musify plays, or null before the player is known. */
     fun currentSnapshot(): ConnectSnapshot?
 
-    /** Tells the mirror about Spotishit's player at once, as a tick does. */
+    /** Tells the mirror about Musify's player at once, as a tick does. */
     fun sampleLocal()
 
-    /** The speed Spotishit's player plays at. */
+    /** The speed Musify's player plays at. */
     fun localSpeed(): Float
 
-    /** Whether Spotishit's player loads a song that is to play. */
+    /** Whether Musify's player loads a song that is to play. */
     fun localLoading(): Boolean
     fun resumeLocal()
 
-    /** Whether the phone is in a call, which takes the sound from Spotishit. */
+    /** Whether the phone is in a call, which takes the sound from Musify. */
     fun inCall(): Boolean
 
-    /** Whether Spotishit is on screen. */
+    /** Whether Musify is on screen. */
     fun onScreen(): Boolean
 
     /** Asks Spotify to start a song on the page's [device]; [done] follows on the main thread. */
@@ -76,10 +76,10 @@ internal interface MirrorHost : MainThread {
         done: (ConnectResult) -> Unit,
     )
 
-    /** Has Spotishit's player follow a change that another Spotify app asked of the page. */
+    /** Has Musify's player follow a change that another Spotify app asked of the page. */
     fun follow(command: ConnectCommand)
 
-    /** Has Spotishit's player run a Spotify Connect command that reached the page, except a start of [ignoreTrackId]. */
+    /** Has Musify's player run a Spotify Connect command that reached the page, except a start of [ignoreTrackId]. */
     fun runCommand(dealerText: String, ignoreTrackId: String?)
 
     /** Whether the account last named another device as its active one. */
@@ -104,7 +104,7 @@ internal interface PageBorrower {
         pageRefused: Boolean,
     )
 
-    /** Whether the page has played [trackId], the song Spotishit plays now, long enough for Spotify to have this listen. */
+    /** Whether the page has played [trackId], the song Musify plays now, long enough for Spotify to have this listen. */
     fun isCounted(trackId: String): Boolean
 
     /** The lent page became ready or got its device. */

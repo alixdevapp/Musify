@@ -849,5 +849,5 @@ class CurrentSongState @Inject constructor() {
 
     private val pendingSave = java.util.concurrent.atomic.AtomicReference<Runnable?>(null)
 
-    private val sessionWriter = Workers.single("spotishit-session-save")
+    private val sessionWriter = Workers.single("musify-session-save")
 }

@@ -152,7 +152,7 @@ object ListeningSignals {
     /** Runs after the songs were written to the temporary file; tests use it to stop a write part-way. */
     @Volatile
     internal var afterTracksWritten: (() -> Unit)? = null
-    private val saver = Workers.timer("spotishit-cache-signals")
+    private val saver = Workers.timer("musify-cache-signals")
 
     /**
      * Precomputed affinity per song id for callers that must not take [lock], such as the cache

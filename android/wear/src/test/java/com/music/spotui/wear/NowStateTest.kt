@@ -39,11 +39,11 @@ class NowStateTest {
 
     @Test
     fun theTileIsDrawnAgainForEveryChangeItShows() {
-        assertTrue("a new process does not know what the tile shows", SpotishitTile.shows(NowState()))
+        assertTrue("a new process does not know what the tile shows", MusifyTile.shows(NowState()))
         val song = NowState(title = "Song", artist = "One", playing = true)
-        SpotishitTile.shows(song)
-        assertFalse("another position", SpotishitTile.shows(song.copy(positionMs = 9_000L, liked = true)))
-        assertTrue("paused right after the song began", SpotishitTile.shows(song.copy(playing = false)))
-        assertTrue("a cover version", SpotishitTile.shows(song.copy(artist = "Two", playing = false)))
+        MusifyTile.shows(song)
+        assertFalse("another position", MusifyTile.shows(song.copy(positionMs = 9_000L, liked = true)))
+        assertTrue("paused right after the song began", MusifyTile.shows(song.copy(playing = false)))
+        assertTrue("a cover version", MusifyTile.shows(song.copy(artist = "Two", playing = false)))
     }
 }

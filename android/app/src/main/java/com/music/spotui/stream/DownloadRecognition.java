@@ -51,15 +51,15 @@ import java.util.regex.Pattern;
 import kotlin.Pair;
 
 /**
- * Unified index of saved downloads across all Spotishit music folders, builds, containers, and
+ * Unified index of saved downloads across all Musify music folders, builds, containers, and
  * provider paths. Combines MediaStore rows, direct file tag inspection, and DownloadIndex entries so
  * previously saved tracks are recognized before saving new files and duplicate copies can be
  * grouped for user-confirmed cleanup.
  */
 public final class DownloadRecognition {
-    private static final String TAG = "SpotishitRecognition";
-    private static final String MUSIC_PREFS = "spotishit_music_folder";
-    private static final String ISRC_PREFS = "spotishit_download_isrc_cache";
+    private static final String TAG = "MusifyRecognition";
+    private static final String MUSIC_PREFS = "musify_music_folder";
+    private static final String ISRC_PREFS = "musify_download_isrc_cache";
     private static final String KEY_KNOWN_FOLDERS = "known_folders";
     private static final Pattern NUMBERED_AUDIO_FILE = Pattern.compile(
             "(?i)^.+\\.(flac|mp3|m4a|mp4|aac|ogg|opus|wav)$");
@@ -67,7 +67,7 @@ public final class DownloadRecognition {
     // limits how late a file copied in from outside the app is noticed by a background check.
     private static final long STALE_SCAN_MS = 30_000L;
 
-    private static final ExecutorService SCAN_EXECUTOR = Workers.single("spotishit-download-scan");
+    private static final ExecutorService SCAN_EXECUTOR = Workers.single("musify-download-scan");
 
     private static final Object LOCK = new Object();
     private static final ConcurrentHashMap<String, CachedFileTags> TAG_CACHE = new ConcurrentHashMap<>();
@@ -135,7 +135,7 @@ public final class DownloadRecognition {
         }
     }
 
-    /** Records a music subfolder name used by Spotishit so future builds scan it as well. */
+    /** Records a music subfolder name used by Musify so future builds scan it as well. */
     public static void rememberFolderName(Context context, String folderName) {
         if (context == null || folderName == null) return;
         String clean = folderName.trim();
@@ -633,12 +633,12 @@ public final class DownloadRecognition {
 
         Map<String, DownloadRecognitionRules.AudioCandidate> byPath = new LinkedHashMap<>();
 
-        // 1. Direct filesystem enumeration inside every folder Spotishit has ever used.
+        // 1. Direct filesystem enumeration inside every folder Musify has ever used.
         for (File dir : targetDirs) {
             collectDirectoryFiles(context, dir, indexByPath, mediaByPath, byPath, 0);
         }
 
-        // 2. Any MediaStore rows inside Spotishit folders (even if Java File enumeration was restricted).
+        // 2. Any MediaStore rows inside Musify folders (even if Java File enumeration was restricted).
         for (Map.Entry<String, MediaRow> entry : mediaByPath.entrySet()) {
             String canonical = entry.getKey();
             if (byPath.containsKey(canonical)) continue;
@@ -819,7 +819,7 @@ public final class DownloadRecognition {
         Set<File> dirs = new LinkedHashSet<>();
         File musicRoot = safeCanonicalFile(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC));
         if (musicRoot != null) {
-            dirs.add(safeCanonicalFile(new File(musicRoot, "Musicfy")));
+            dirs.add(safeCanonicalFile(new File(musicRoot, "Musify")));
             dirs.add(safeCanonicalFile(new File(musicRoot, "spotui")));
             try {
                 SharedPreferences prefs = context.getSharedPreferences(MUSIC_PREFS, Context.MODE_PRIVATE);
@@ -840,7 +840,7 @@ public final class DownloadRecognition {
         File extMusic = context.getExternalFilesDir(Environment.DIRECTORY_MUSIC);
         if (extMusic != null) {
             dirs.add(safeCanonicalFile(extMusic));
-            dirs.add(safeCanonicalFile(new File(extMusic, "Musicfy")));
+            dirs.add(safeCanonicalFile(new File(extMusic, "Musify")));
         }
         dirs.add(safeCanonicalFile(new File(context.getFilesDir(), "downloads")));
         dirs.add(safeCanonicalFile(new File(context.getFilesDir(), "music")));
@@ -999,7 +999,7 @@ public final class DownloadRecognition {
         return null;
     }
 
-    /** Whether [file] resides inside Spotishit's app-private storage rather than shared Music/. */
+    /** Whether [file] resides inside Musify's app-private storage rather than shared Music/. */
     public static boolean isAppPrivatePath(Context context, File file) {
         if (context == null || file == null) return false;
         String canonical = safeCanonicalPath(file);
@@ -1013,7 +1013,7 @@ public final class DownloadRecognition {
         return false;
     }
 
-    /** Whether [file] resides inside any folder Spotishit has managed in shared Music/. */
+    /** Whether [file] resides inside any folder Musify has managed in shared Music/. */
     public static boolean isInManagedPublicFolder(Context context, File file) {
         if (context == null || file == null) return false;
         String canonical = safeCanonicalPath(file).toLowerCase(Locale.ROOT);

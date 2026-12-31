@@ -21,7 +21,7 @@ import android.graphics.Color;
  * editor's Background panel.
  */
 public final class HomeGlow {
-    public static final String PREFS = "spotishit_home_glow", KEY = "color";
+    public static final String PREFS = "musify_home_glow", KEY = "color";
     public static final int DEFAULT = 0xff7a1428;
     /** A Home without a glow: the plain page background from top to bottom. */
     public static final int DARK = 0xff182225;

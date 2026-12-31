@@ -85,7 +85,7 @@ private data class TvLibraryCardItem(
 )
 
 /**
- * Spotishit TV "Your Library" screen modeled on Screenshot 2:
+ * Musify TV "Your Library" screen modeled on Screenshot 2:
  * - Persistent top bar with `Your Library` active.
  * - Filter chips (`All`, `Playlists`, `Albums`, `Artists`, plus `On Phone` when paired phone has downloads).
  * - Clean responsive multi-column grid with rounded square covers, circular artists, pinned Liked

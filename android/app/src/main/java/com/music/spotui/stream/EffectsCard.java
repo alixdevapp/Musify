@@ -23,7 +23,7 @@ import android.widget.TextView;
  * "Expand all".
  */
 final class EffectsCard extends GlassCard {
-    private static final String TAG = "spotishit_fx_card";
+    private static final String TAG = "musify_fx_card";
 
     /** The icon of each effect of {@link SoundScenes#NAMES}. */
     static final int[] SCENE_ICONS = {

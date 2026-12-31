@@ -33,10 +33,10 @@ import org.robolectric.shadows.ShadowLog
  * `playback` events are delivered to the listeners too.
  *
  * Extensions send real requests to their services, so the test runs only when
- * `SPOTISHIT_ORPHEON_COMPAT` is `1`. `SPOTISHIT_ORPHEON_COMPAT_DIR` names a folder whose
+ * `MUSIFY_ORPHEON_COMPAT` is `1`. `MUSIFY_ORPHEON_COMPAT_DIR` names a folder whose
  * sub-folders each hold one package (the manifest may sit one level deeper, as in a source
- * archive); `SPOTISHIT_ORPHEON_ONLY` limits the run to some sub-folders; the report goes to
- * `SPOTISHIT_ORPHEON_REPORT` (default `build/orpheon-live/compat.txt`).
+ * archive); `MUSIFY_ORPHEON_ONLY` limits the run to some sub-folders; the report goes to
+ * `MUSIFY_ORPHEON_REPORT` (default `build/orpheon-live/compat.txt`).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
@@ -53,8 +53,8 @@ class OrpheonCompatLiveTest {
 
     @Test
     fun callsEveryDeclaredHookOfEachPackage() {
-        assumeTrue("set SPOTISHIT_ORPHEON_COMPAT=1 to run", env("SPOTISHIT_ORPHEON_COMPAT") == "1")
-        val reportFile = File(env("SPOTISHIT_ORPHEON_REPORT") ?: "build/orpheon-live/compat.txt")
+        assumeTrue("set MUSIFY_ORPHEON_COMPAT=1 to run", env("MUSIFY_ORPHEON_COMPAT") == "1")
+        val reportFile = File(env("MUSIFY_ORPHEON_REPORT") ?: "build/orpheon-live/compat.txt")
         reportFile.parentFile?.mkdirs()
         val fileOut = reportFile.outputStream()
         report = PrintStream(Tee(fileOut, System.out), true, "UTF-8")
@@ -75,8 +75,8 @@ class OrpheonCompatLiveTest {
 
     private fun run() {
         val app: Application = RuntimeEnvironment.getApplication()
-        val root = File(env("SPOTISHIT_ORPHEON_COMPAT_DIR") ?: error("SPOTISHIT_ORPHEON_COMPAT_DIR"))
-        val only = env("SPOTISHIT_ORPHEON_ONLY")?.split(',')?.map { it.trim() }?.toSet()
+        val root = File(env("MUSIFY_ORPHEON_COMPAT_DIR") ?: error("MUSIFY_ORPHEON_COMPAT_DIR"))
+        val only = env("MUSIFY_ORPHEON_ONLY")?.split(',')?.map { it.trim() }?.toSet()
         val settings = OrpheonSettingsStore(app)
         val track = OrpheonLyrics.track("0VjIjW4GlUZAMYd2vXMi3b", "Blinding Lights", "The Weeknd", "After Hours", 200_040L) +
             mapOf("isrc" to "USUG11904206")

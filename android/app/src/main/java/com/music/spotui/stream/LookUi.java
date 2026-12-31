@@ -601,8 +601,8 @@ public final class LookUi {
             NAV.drawnKey = null;
             ORB.drawnKey = null;
         }
-        if (blurSource == null) blurSource = new RenderNode("spotishit-glass-blur");
-        if (blurredBand == null) blurredBand = new RenderNode("spotishit-glass-band");
+        if (blurSource == null) blurSource = new RenderNode("musify-glass-blur");
+        if (blurredBand == null) blurredBand = new RenderNode("musify-glass-band");
         if (!effectKey.equals(bandEffectKey)) {
             NewerAndroid.blur(blurSource, blur * scale);
             bandEffectKey = effectKey;
@@ -688,7 +688,7 @@ public final class LookUi {
         }
         int width = Math.max(1, (int) Math.ceil(ComposeDraw.width(s)));
         int height = Math.max(1, (int) Math.ceil(ComposeDraw.height(s)));
-        if (backdrop == null) backdrop = new RenderNode("spotishit-backdrop");
+        if (backdrop == null) backdrop = new RenderNode("musify-backdrop");
         RenderNode node = backdrop;
         node.setPosition(0, 0, width, height);
         RecordingCanvas recording = node.beginRecording(width, height);

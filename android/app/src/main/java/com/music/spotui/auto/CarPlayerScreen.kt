@@ -32,7 +32,7 @@ import kotlinx.coroutines.launch
  * The car's player. The host draws the song, the cover, the progress and the controls from the
  * playback session (including the Like, Shuffle, Repeat and Song radio buttons the session offers
  * while a car is connected); this screen adds the Lyrics and Queue buttons to its header and,
- * where the host allows it, Spotishit's accent colour on the controls and a rounded progress bar.
+ * where the host allows it, Musify's accent colour on the controls and a rounded progress bar.
  */
 @UnstableApi
 class CarPlayerScreen(carContext: CarContext, link: CarLink) : CarScreen(carContext, link) {

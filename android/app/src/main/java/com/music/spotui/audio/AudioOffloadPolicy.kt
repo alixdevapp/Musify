@@ -50,7 +50,7 @@ object AudioOffloadPolicy {
     fun isDirectItem(item: MediaItem?): Boolean =
         item?.localConfiguration?.customCacheKey?.startsWith(DIRECT_CACHE_KEY) == true
 
-    private const val DIRECT_CACHE_KEY = "spotishit-protected:"
+    private const val DIRECT_CACHE_KEY = "musify-protected:"
 
     /**
      * Builds the Media3 [TrackSelectionParameters.AudioOffloadPreferences] corresponding to

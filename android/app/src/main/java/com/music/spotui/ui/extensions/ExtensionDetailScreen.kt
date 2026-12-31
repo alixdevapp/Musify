@@ -91,7 +91,7 @@ import com.music.spotui.orpheon.OrpheonRuntime
 import com.music.spotui.orpheon.OrpheonSetting
 import com.music.spotui.plugin.api.PluginContract
 import com.music.spotui.plugin.api.v1.SettingItem
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.Lang
 import com.music.spotui.ui.components.AppModalBottomSheet
 import com.music.spotui.ui.components.visibleDelay
@@ -154,7 +154,7 @@ internal fun ExtensionDetailBody(
     val listing = remember(state, extensionId) {
         (state.installed + state.discover + state.advanced).firstOrNull { it.id == extensionId }
     }
-    val host = SpotishitPlugins.host
+    val host = MusifyPlugins.host
     val holder = remember(host) { host?.let(::PluginDetailStateHolder) }
     val detail = holder?.state?.collectAsState()?.value
     KeepDetailRead(extensionId, listing, holder, detail)

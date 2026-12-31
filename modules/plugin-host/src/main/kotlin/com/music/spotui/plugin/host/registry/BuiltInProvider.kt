@@ -32,7 +32,7 @@ import com.music.spotui.plugin.host.PluginHostResult
 data class PlaybackClaim(val providerId: String)
 
 /**
- * Opaque hook representing a built-in Spotishit host provider so it can participate in
+ * Opaque hook representing a built-in Musify host provider so it can participate in
  * capability ordering and fallback alongside external plugins without exposing internal
  * host implementations to the plugin module.
  */

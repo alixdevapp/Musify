@@ -41,15 +41,15 @@ class PlaybackButtonsTest {
     @Test
     fun theIconsShowTheStateInEveryLanguage() {
         assertEquals(
-            listOf(R.drawable.spotishit_np_shuffle_on, R.drawable.spotishit_np_added),
+            listOf(R.drawable.musify_np_shuffle_on, R.drawable.musify_np_added),
             icons(CommandButton.ICON_HEART_FILLED, CommandButton.ICON_SHUFFLE_ON, smart = false),
         )
         assertEquals(
-            listOf(R.drawable.spotishit_np_shuffle, R.drawable.spotishit_np_add),
+            listOf(R.drawable.musify_np_shuffle, R.drawable.musify_np_add),
             icons(CommandButton.ICON_HEART_UNFILLED, CommandButton.ICON_SHUFFLE_OFF, smart = false),
         )
         assertEquals(
-            R.drawable.spotishit_np_smart_shuffle,
+            R.drawable.musify_np_smart_shuffle,
             icons(CommandButton.ICON_HEART_UNFILLED, CommandButton.ICON_SHUFFLE_OFF, smart = true).first(),
         )
     }

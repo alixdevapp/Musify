@@ -31,16 +31,16 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
 /**
- * Spotishit's Android Auto screens drawn with the car's templates (the Car App Library): tabs,
+ * Musify's Android Auto screens drawn with the car's templates (the Car App Library): tabs,
  * lists with covers, the player, the queue and lyrics, in the listener's colours.
  *
  * Hosts that support templated media apps (car API level 8 and later) open this service; older
  * hosts use the media library of PlaybackService directly. Both show the same library tree and
- * play through the same session, so voice requests ("play my road trip playlist on Spotishit")
+ * play through the same session, so voice requests ("play my road trip playlist on Musify")
  * keep going to the session either way.
  */
 @UnstableApi
-class SpotishitCarAppService : CarAppService() {
+class MusifyCarAppService : CarAppService() {
 
     /**
      * Only Android Auto and the in-car template hosts may open the screens. Builds that can be
@@ -61,7 +61,7 @@ class SpotishitCarAppService : CarAppService() {
     @OptIn(ExperimentalCarApi::class)
     override fun getCarAppThemeSource(): Int = THEME_SOURCE_APP
 
-    override fun onCreateSession(sessionInfo: SessionInfo): Session = SpotishitCarSession()
+    override fun onCreateSession(sessionInfo: SessionInfo): Session = MusifyCarSession()
 
     private companion object {
         const val ANDROID_AUTO = "com.google.android.projection.gearhead"
@@ -75,7 +75,7 @@ class SpotishitCarAppService : CarAppService() {
  * mini player or media card), the player opens above the tabs.
  */
 @UnstableApi
-class SpotishitCarSession : Session() {
+class MusifyCarSession : Session() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var link: CarLink? = null
@@ -109,7 +109,7 @@ class SpotishitCarSession : Session() {
     }
 
     private companion object {
-        const val TAG = "SpotishitCar"
+        const val TAG = "MusifyCar"
         /** Sent by the car's mini player and media card to open the player (older hosts use the other two). */
         val PLAYER_ACTIONS = setOf(
             "androidx.car.app.media.action.SHOW_MEDIA_PLAYBACK",

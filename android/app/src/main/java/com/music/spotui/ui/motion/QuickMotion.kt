@@ -36,7 +36,7 @@ import com.music.spotui.ui.components.windowOpened
 import java.lang.reflect.Method
 
 /**
- * Plays Spotishit's own animations at half the length the system animation setting gives them,
+ * Plays Musify's own animations at half the length the system animation setting gives them,
  * as they run when the developer options' animation scales are set to 0.5x.
  *
  * Two clocks are adjusted, in this process only; the system setting is left as it is:
@@ -55,7 +55,7 @@ import java.lang.reflect.Method
  * resources are written at the shorter length already.
  */
 object QuickMotion {
-    private const val TAG = "SpotishitMotion"
+    private const val TAG = "MusifyMotion"
 
     private val main by lazy { Handler(Looper.getMainLooper()) }
     private val current = mutableFloatStateOf(QuickMotionRules.FACTOR)
@@ -75,7 +75,7 @@ object QuickMotion {
     // ValueAnimator holds its scale listeners weakly, so this object keeps the listener alive.
     private var scaleListener: Any? = null
 
-    /** The Compose duration scale of every Spotishit window. */
+    /** The Compose duration scale of every Musify window. */
     val scale: MotionDurationScale = object : MotionDurationScale {
         override val scaleFactor: Float get() = current.floatValue
     }
@@ -209,7 +209,7 @@ object QuickMotion {
 
 /** The arithmetic of [QuickMotion], kept apart from Android so it can be tested on the JVM. */
 internal object QuickMotionRules {
-    /** Share of the default animation length that Spotishit's animations take. */
+    /** Share of the default animation length that Musify's animations take. */
     const val FACTOR = 0.5f
 
     /**

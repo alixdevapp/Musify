@@ -56,7 +56,7 @@ internal class ResponseBody(private val stream: InputStream, private var remaini
  * Each open sends one JSON request line naming the track and the byte range, and the phone
  * answers with an HTTP/1.1 response from its own sources and playback cache (the same responses it
  * gives a paired TV). Media items carry the track in their address:
- * `spotishit-phone://track/<id>?title=..&artist=..&album=..&durationMs=..`.
+ * `musify-phone://track/<id>?title=..&artist=..&album=..&durationMs=..`.
  */
 @OptIn(UnstableApi::class)
 class PhoneChannelDataSource(
@@ -199,7 +199,7 @@ class PhoneChannelDataSource(
 
         /** The media address for [trackId] with the metadata the phone uses to find the song. */
         fun address(trackId: String, title: String, artist: String, album: String, durationMs: Long): Uri =
-            Uri.Builder().scheme("spotishit-phone").authority("track").appendPath(trackId)
+            Uri.Builder().scheme("musify-phone").authority("track").appendPath(trackId)
                 .appendQueryParameter("title", title)
                 .appendQueryParameter("artist", artist)
                 .appendQueryParameter("album", album)

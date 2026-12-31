@@ -26,7 +26,7 @@ import java.nio.charset.StandardCharsets
 import java.util.Locale
 
 /**
- * Media3 [DataSource] that streams a downloaded audio file directly from the paired Spotishit
+ * Media3 [DataSource] that streams a downloaded audio file directly from the paired Musify
  * Mobile phone over the local Wi-Fi network with full HTTP byte-range seeking and HMAC-SHA256
  * request authentication.
  */

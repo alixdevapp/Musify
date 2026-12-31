@@ -62,7 +62,7 @@ internal class LoginPageClient(private val signIn: SignIn, private val allowGoog
         signIn.loadError = null
         signIn.moved(url, view?.canGoBack() == true)
         if (view != null && url != null) {
-            injectSpotishitLoginTheme(view, url, allowGoogle)
+            injectMusifyLoginTheme(view, url, allowGoogle)
             signIn.loaded(view, url)
         }
     }
@@ -213,8 +213,8 @@ private val LOGIN_DNS_RETRY_DELAYS_MS = longArrayOf(1500L, 3000L, 6000L)
 /** WebView error code for a host that does not resolve (ERROR_HOST_LOOKUP). */
 private const val ERROR_HOST_LOOKUP = -2
 
-/** Stylesheet applied to Spotify's login page to match the Spotishit login screen. */
-private const val LOGIN_THEME_CSS = ":root { color-scheme: dark; --spotishit-accent: #e8405f; }\n" +
+/** Stylesheet applied to Spotify's login page to match the Musify login screen. */
+private const val LOGIN_THEME_CSS = ":root { color-scheme: dark; --musify-accent: #e8405f; }\n" +
     "html, body {\n" +
     "  background: radial-gradient(circle at 50% -10%, #5a101d 0, #12060a 38%, #080304 100%) !important;\n" +
     "  color: #fff7f8 !important;\n" +
@@ -237,12 +237,12 @@ private const val LOGIN_THEME_CSS = ":root { color-scheme: dark; --spotishit-acc
     "  color: #ffffff !important;\n" +
     "}\n" +
     "input:focus {\n" +
-    "  border-color: var(--spotishit-accent) !important;\n" +
+    "  border-color: var(--musify-accent) !important;\n" +
     "  box-shadow: 0 0 0 2px rgba(226, 33, 52, .24) !important;\n" +
     "  outline: none !important;\n" +
     "}\n" +
     "button[type='submit'], [data-testid='login-button'] {\n" +
-    "  background: var(--spotishit-accent) !important;\n" +
+    "  background: var(--musify-accent) !important;\n" +
     "  border-radius: 999px !important;\n" +
     "  color: #fff7f8 !important;\n" +
     "  font-weight: 800 !important;\n" +
@@ -253,11 +253,11 @@ private const val LOGIN_THEME_CSS = ":root { color-scheme: dark; --spotishit-acc
     "[role='alert'] { border-radius: 12px !important; }"
 
 /**
- * Applies the Spotishit stylesheet to Spotify pages in the login WebView. Pages whose
+ * Applies the Musify stylesheet to Spotify pages in the login WebView. Pages whose
  * URL does not contain "spotify.com" are left unchanged. The script also keeps the
  * document height equal to the window height.
  */
-private fun injectSpotishitLoginTheme(view: WebView, url: String?, allowGoogleSignIn: Boolean) {
+private fun injectMusifyLoginTheme(view: WebView, url: String?, allowGoogleSignIn: Boolean) {
     val target = url ?: ""
     if (!target.contains("spotify.com", ignoreCase = true)) return
     val css = if (allowGoogleSignIn) LOGIN_THEME_CSS else LOGIN_THEME_CSS + """
@@ -267,10 +267,10 @@ private fun injectSpotishitLoginTheme(view: WebView, url: String?, allowGoogleSi
     val script = """
         (function() {
           if (!/(^|\.)spotify\.com${'$'}/i.test(location.hostname)) return;
-          var style = document.getElementById('spotishit-login-theme');
+          var style = document.getElementById('musify-login-theme');
           if (!style) {
             style = document.createElement('style');
-            style.id = 'spotishit-login-theme';
+            style.id = 'musify-login-theme';
             (document.head || document.documentElement).appendChild(style);
           }
           style.textContent = ${JSONObject.quote(css)};

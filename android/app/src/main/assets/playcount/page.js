@@ -12,22 +12,22 @@
 /*
  * Play count page script.
  *
- * Runs at document start inside the Spotify Web Player page that Spotishit keeps in a hidden
+ * Runs at document start inside the Spotify Web Player page that Musify keeps in a hidden
  * WebView while "Count plays on Spotify" is on (see com.music.spotui.playcount.PlayCountPage).
- * The page plays the same track as Spotishit's own player, so the listen is recorded by Spotify
+ * The page plays the same track as Musify's own player, so the listen is recorded by Spotify
  * as an ordinary Web Player play. This script:
  *
- *  - keeps every media element of the page muted, so only Spotishit is heard and the page never
+ *  - keeps every media element of the page muted, so only Musify is heard and the page never
  *    asks Android for audio focus (Chromium requests focus only for media that can be heard);
  *  - names the page's playback device "__DEVICE_NAME__", registers it without volume control
  *    (so a Spotify app on the phone does not take the volume keys for it), and reports its id;
  *  - forwards the Spotify Connect player commands that reach the page from other devices, so
- *    Spotishit's player can follow them;
+ *    Musify's player can follow them;
  *  - reports the page player's state with its shuffle and repeat, and runs pause, resume, seek,
  *    shuffle and repeat on the page player;
  *  - keeps the page small: no service worker, and an interface that is never drawn (see "interface"
  *    below), because the page's player works without either;
- *  - plays songs at the speed Spotishit plays at (the rate command, 0.5x to 2x), so the page keeps
+ *  - plays songs at the speed Musify plays at (the rate command, 0.5x to 2x), so the page keeps
  *    step with what the listener hears;
  *  - while "Leave out advertisements" is on (shortAds), changes each track-playback reply so a
  *    song whose end leads to an advertisement item leads to the song after it instead (see
@@ -37,7 +37,7 @@
  *    to let that item's own requests through).
  *
  * Host -> page: window.__spPlayCount.run({cmd, ...})
- * Page -> host: one JSON string per message through window.SpotishitPlayCount.postMessage:
+ * Page -> host: one JSON string per message through window.MusifyPlayCount.postMessage:
  *   {t:"ready"} | {t:"device", id, name} | {t:"state", ...} | {t:"command", text} | {t:"log", m}
  *   | {t:"queue", ad}
  */
@@ -60,7 +60,7 @@
     if (seenMedia.length > 8) seenMedia.shift();
   };
   var adNow = false;
-  // The speed Spotishit plays at, set by the rate command. Songs play at it on the page too, so the
+  // The speed Musify plays at, set by the rate command. Songs play at it on the page too, so the
   // page keeps step with what the listener hears; the host sends 1 while it replays missed plays.
   var musicRate = 1;
 
@@ -103,7 +103,7 @@
 
   function post(message) {
     try {
-      var channel = window.SpotishitPlayCount;
+      var channel = window.MusifyPlayCount;
       if (channel && typeof channel.postMessage === "function") channel.postMessage(JSON.stringify(message));
     } catch (e) { /* the host is gone */ }
   }
@@ -119,7 +119,7 @@
   } catch (e) { /* the real values stay */ }
 
   // Because the page counts as visible, Chromium would lay out, paint and animate the Web Player's
-  // interface at the display's refresh rate, and drive that from Spotishit's main thread, although
+  // interface at the display's refresh rate, and drive that from Musify's main thread, although
   // nothing of it is ever drawn. The document is therefore not rendered at all, CSS animations are
   // off, and animation-frame callbacks run at most twice a second. Media and timers are unaffected.
   try {
@@ -328,8 +328,8 @@
   // While "Leave out advertisements" is on, the reply's state machine is changed before the Web
   // Player reads it: a song state whose "advance" (what follows when the song ends) leads to an
   // advertisement item takes its "skip_next" target instead, when that target is a song. The
-  // player then goes from one song to the next one, as Spotishit does, and the page keeps
-  // following Spotishit's songs. Advertisement states themselves are left in place. The rule is
+  // player then goes from one song to the next one, as Musify does, and the page keeps
+  // following Musify's songs. Advertisement states themselves are left in place. The rule is
   // adapted from Revera's bridge/AdBlock.kt (caruno-git/Revera, GPL-3.0). Returns the text
   // unchanged when nothing applies or the reply cannot be read.
   var withoutAds = function (text) {

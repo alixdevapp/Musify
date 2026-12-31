@@ -158,7 +158,7 @@ internal class ListeningHistoryStore(val file: File, private val earlier: Shared
 
     internal companion object {
         /** One thread for all writes, so they reach the file in order. */
-        val writer = Workers.single("spotishit-listening-history", Thread.MIN_PRIORITY)
+        val writer = Workers.single("musify-listening-history", Thread.MIN_PRIORITY)
     }
 }
 

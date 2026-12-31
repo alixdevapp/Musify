@@ -120,7 +120,7 @@ data class WrappedPlaylist(val id: String, val name: String, val image: String, 
  * last list at once; a list older than [FRESH_MS] is shown while it is looked up again.
  */
 object WrappedPlaylists {
-    private const val TAG = "SpotishitWrapped"
+    private const val TAG = "MusifyWrapped"
     private const val MAX = 12
     private const val FRESH_MS = 5 * 60 * 1000L
     private const val VERSION = 1

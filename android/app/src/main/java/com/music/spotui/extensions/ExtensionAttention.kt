@@ -25,7 +25,7 @@ import java.util.concurrent.ConcurrentHashMap
  * that answer a button on the page. Every other message is kept in the extension's debug journal
  * instead, where the debug console shows it.
  *
- * Messages that Spotishit writes about a song the listener chose, such as the reason a pinned
+ * Messages that Musify writes about a song the listener chose, such as the reason a pinned
  * source could not play it, do not pass through here.
  */
 object ExtensionAttention {

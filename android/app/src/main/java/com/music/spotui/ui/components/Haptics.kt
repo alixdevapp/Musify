@@ -29,7 +29,7 @@ object Haptics {
     /** How long the vibration of [buzz] lasts. */
     private const val BUZZ_MS = 35L
 
-    private fun prefs(context: Context) = context.getSharedPreferences("spotishit_controls", Context.MODE_PRIVATE)
+    private fun prefs(context: Context) = context.getSharedPreferences("musify_controls", Context.MODE_PRIVATE)
 
     @JvmStatic
     fun on(context: Context): Boolean = !prefs(context).getBoolean(OFF, false)

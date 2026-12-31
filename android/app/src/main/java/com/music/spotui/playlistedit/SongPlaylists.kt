@@ -30,7 +30,7 @@ import java.util.concurrent.ConcurrentHashMap
  * the change for a few seconds.
  */
 internal object SongPlaylists {
-    private const val TAG = "SpotishitSaves"
+    private const val TAG = "MusifySaves"
     private const val KEEP_MS = 10 * 60_000L
     private const val SETTLE_MS = 30_000L
     private const val MAX_SONGS = 200

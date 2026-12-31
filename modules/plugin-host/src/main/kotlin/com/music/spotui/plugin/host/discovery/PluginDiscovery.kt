@@ -23,7 +23,7 @@ import java.security.MessageDigest
 import java.util.Locale
 
 /**
- * Abstraction for querying installed Spotishit plugins without binding to their services.
+ * Abstraction for querying installed Musify plugins without binding to their services.
  */
 interface PluginDiscoverySource {
     /** Queries all installed services exporting [PluginContract.ACTION_PLUGIN]. */

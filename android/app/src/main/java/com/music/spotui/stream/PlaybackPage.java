@@ -100,7 +100,7 @@ final class PlaybackPage {
                     prefs.edit().putBoolean(skip, checked).apply();
                     PlaybackTransitionGuard.refresh(context);
                 });
-        // Off by default. When on, Spotishit plays without asking other apps to pause and does not
+        // Off by default. When on, Musify plays without asking other apps to pause and does not
         // pause or lower its volume for them; the change applies to the playing song at once.
         SettingsKit.switchRow(
                 content,

@@ -15,7 +15,7 @@ import org.json.JSONObject
 import java.util.Locale
 
 /**
- * What the listener has to do outside Spotishit before an extension can serve audio, declared by
+ * What the listener has to do outside Musify before an extension can serve audio, declared by
  * the extension (manifest or catalog key `setup`), for example creating an account with the
  * service or requesting an API key.
  *

@@ -14,7 +14,7 @@ import com.music.spotui.lyrics.SpicyData
 import com.music.spotui.orpheon.OrpheonRuntime
 import com.music.spotui.plugin.host.registry.ProviderCapability
 import com.music.spotui.plugin.host.trust.PluginApprovalState
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import org.json.JSONObject
 
 /**
@@ -37,7 +37,7 @@ object LyricsSwitches {
         val offersLyrics = if (id.startsWith(OrpheonRuntime.PROVIDER_PREFIX)) {
             OrpheonRuntime.packageForId(id)?.manifest?.hasAction("lyrics.provide") == true
         } else {
-            val capabilities = SpotishitPlugins.host?.catalog?.findById(id)?.capabilities ?: 0
+            val capabilities = MusifyPlugins.host?.catalog?.findById(id)?.capabilities ?: 0
             capabilities and ProviderCapability.LYRICS.contractFlag != 0
         }
         if (offersLyrics) changed()
@@ -56,7 +56,7 @@ object LyricsSwitches {
     /** An extension that is not known, for example while extensions are still being read, is not off. */
     private fun extensionOff(id: String): Boolean {
         if (id.startsWith(OrpheonRuntime.PROVIDER_PREFIX)) return !OrpheonRuntime.isEnabled(id)
-        val host = SpotishitPlugins.host ?: return false
+        val host = MusifyPlugins.host ?: return false
         val plugin = host.catalog.findById(id) ?: return false
         return host.trustStore.approvalStateFor(plugin) == PluginApprovalState.APPROVED_DISABLED
     }

@@ -47,7 +47,7 @@ import org.json.JSONObject;
  * descriptors and access flags.
  */
 public final class PlaybackAccounts {
-    static final Uri URI = Uri.parse("content://app.musicfy.player.playbackaccounts");
+    static final Uri URI = Uri.parse("content://app.musify.player.playbackaccounts");
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static volatile Context application;
     private static volatile State state;
@@ -92,7 +92,7 @@ public final class PlaybackAccounts {
             return (String) type.getMethod(name.equals("sp_dc") ? "spDc" : "spKey", Context.class).invoke(type.getField("INSTANCE").get(null), context);
         } catch (Throwable ignored) { return context.getSharedPreferences("spotify_session", Context.MODE_PRIVATE).getString(name, ""); }
     }
-    public static String browserContext() { return configured() ? "spotishit-playback-" + epoch() : null; }
+    public static String browserContext() { return configured() ? "musify-playback-" + epoch() : null; }
     public static void configureBrowser(Object builder) {
         if (!configured()) { return; }
         try { builder.getClass().getMethod("contextId", String.class).invoke(builder, browserContext()); }

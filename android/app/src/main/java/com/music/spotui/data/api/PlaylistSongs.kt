@@ -53,7 +53,7 @@ internal fun playlistSongs(context: Context, playlistId: String): Flow<Response<
     val canProbe = ListFreshness.canProbePlaylist(now, catalog.playlistFullyRefreshedAtMs(account.key, playlistId))
     val outdated = cached != null && ListFreshness.outdatedRows(cached)
     if (cached != null && canProbe && !outdated && ListFreshness.isFresh(now, lastUpdated)) {
-        Log.i("SpotishitCache", "playlistSongs($playlistId) revisit within freshness window (${now - lastUpdated}ms): cache=hit items=${cached.size} pageFetches=0")
+        Log.i("MusifyCache", "playlistSongs($playlistId) revisit within freshness window (${now - lastUpdated}ms): cache=hit items=${cached.size} pageFetches=0")
         return@flow
     }
     if (cached != null && NetworkNotice.isPoorOrOffline(context)) return@flow
@@ -63,7 +63,7 @@ internal fun playlistSongs(context: Context, playlistId: String): Flow<Response<
     }
     if (cached != null && canProbe && !outdated && !mayHaveChanged(account, playlistId, cached)) return@flow
     if (cached != null) {
-        Log.i("SpotishitCache", "playlistSongs($playlistId) full read: items=${cached.size} probe=$canProbe outdated=$outdated noDuration=${cached.count { it.durationMs <= 0 && it.spotifyTrackId.isNotBlank() }}")
+        Log.i("MusifyCache", "playlistSongs($playlistId) full read: items=${cached.size} probe=$canProbe outdated=$outdated noDuration=${cached.count { it.durationMs <= 0 && it.spotifyTrackId.isNotBlank() }}")
     }
     val load = PlaylistLoad(account, playlistId, cached)
     try {
@@ -88,7 +88,7 @@ private suspend fun mayHaveChanged(account: AccountRequest, playlistId: String, 
     HomeCache.saveProbeIfQuiet(account.context, account.key, account.generation, StoredTrackList.Playlist(playlistId).fetchKey, seen) {
         account.catalog.savePlaylistMeta(account.key, playlistId, System.currentTimeMillis(), signature, false)
     }
-    Log.i("SpotishitCache", "playlistSongs($playlistId) background probe unchanged (sig=$signature): cache=hit items=${cached.size} pageFetches=0")
+    Log.i("MusifyCache", "playlistSongs($playlistId) background probe unchanged (sig=$signature): cache=hit items=${cached.size} pageFetches=0")
     return false
 }
 
@@ -128,7 +128,7 @@ private class PlaylistLoad(
         // A superseded load shows nothing, so an older list never replaces a newer one on screen.
         if (!load.complete(listed, first.signature) && !isShownSignedOut()) return
         emit(Response.Success(listed))
-        Log.i("SpotishitCache", "playlistSongs($playlistId) refreshed: cache=${if (cached != null) "stale" else "miss"} items=${listed.size} pageFetches=$pageFetches sig=${first.signature}")
+        Log.i("MusifyCache", "playlistSongs($playlistId) refreshed: cache=${if (cached != null) "stale" else "miss"} items=${listed.size} pageFetches=$pageFetches sig=${first.signature}")
     }
 
     private fun add(page: SpotifyPaging<SpotifyPlaylistTrack>) {

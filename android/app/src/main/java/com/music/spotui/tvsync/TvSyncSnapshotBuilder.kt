@@ -32,8 +32,8 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
 /**
- * Collects the current Spotishit Mobile configuration into a [TvSyncSnapshot] for transmission to
- * paired Spotishit TV devices, and builds ZIP archives of installed Orpheon JS extensions on demand.
+ * Collects the current Musify Mobile configuration into a [TvSyncSnapshot] for transmission to
+ * paired Musify TV devices, and builds ZIP archives of installed Orpheon JS extensions on demand.
  */
 object TvSyncSnapshotBuilder {
 

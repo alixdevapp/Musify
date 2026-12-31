@@ -1,6 +1,6 @@
-"""Draws the Musicfy logo, an M made of equalizer bars, into every icon of the app.
+"""Draws the Musify logo, an M made of equalizer bars, into every icon of the app.
 
-It replaces tools/icons/make_launcher_icons.py, which draws Spotishit's artwork. File names stay the
+File names of the launcher icons stay the
 same so that the code that uses them does not change.
 
 Run from android/:  python tools/brand/make_icons.py
@@ -73,23 +73,23 @@ def main():
             save(bars(size, INK[variant], 0.42), path)
             if variant == "disco" and path.startswith("app/"):
                 save(bars(size, INK["coral"], 0.42), path.replace("disco", "coral"))
-    for path in glob.glob(RES + "/drawable-*/ic_stat_spotishit.webp"):
+    for path in glob.glob(RES + "/drawable-*/ic_stat_musify.webp"):
         save(bars(Image.open(path).size[0], (255, 255, 255), 0.92), path)
     mark = RES + "/drawable-nodpi/replay_mark.webp"
     save(badge(Image.open(mark).size[0], 1), mark)
     for name, ink in SEEN.items():
         back = slope(256) if name == "disco" else slope(256, *map(rgb, FLAT[name]))
-        save(Image.alpha_composite(back, bars(256, INK[ink], 0.6)).convert("RGB"), f"{PACK}/iconpack_spotishit_{name}.webp", False)
+        save(Image.alpha_composite(back, bars(256, INK[ink], 0.6)).convert("RGB"), f"{PACK}/iconpack_musify_{name}.webp", False)
     for style in ("tiles", "solid", "outline"):
         for tone, back, ink in (("dark", "#000000", "#DADADA"), ("light", "#F2F2F2", "#141414")):
             base = Image.new("RGBA", (256, 256), rgb(back) + (255,))
             width = {"tiles": 0.6, "solid": 0.7, "outline": 0.5}[style]
-            save(Image.alpha_composite(base, bars(256, rgb(ink), width)).convert("RGB"), f"{PACK}/iconpack_spotishit_{style}_{tone}.webp")
+            save(Image.alpha_composite(base, bars(256, rgb(ink), width)).convert("RGB"), f"{PACK}/iconpack_musify_{style}_{tone}.webp")
     banner = slope(640, (58, 22, 40), (16, 10, 20)).crop((0, 140, 640, 500))
     banner.alpha_composite(badge(200, 1), (50, 80))
     d = ImageDraw.Draw(banner)
     font = lambda px: ImageFont.truetype(FONT, px)
-    d.text((282, 118), "Musicfy", font=font(80), fill="white")
+    d.text((282, 118), "Musify", font=font(80), fill="white")
     d.rounded_rectangle((286, 222, 346, 262), radius=9, fill=(232, 64, 95))
     d.text((316, 242), "TV", font=font(24), fill="white", anchor="mm")
     banner.convert("RGB").save("app/src/tv/res/drawable-xhdpi/tv_banner.png")

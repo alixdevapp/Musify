@@ -37,7 +37,7 @@ class LoadingStreamDataSourceTest {
     private val atMost = song.size + 1_000L
     private val pipe = KeptPipe(song)
     private val sources = LoadingStreamDataSource.Factory({ pipe.source() }, atMost)
-    private val uri = Uri.parse("spotishit-plugin-fd://test/1")
+    private val uri = Uri.parse("musify-plugin-fd://test/1")
 
     @Test
     fun aSongThatLoadsIsAsLongAsItCanBeUntilItsEndWasRead() {

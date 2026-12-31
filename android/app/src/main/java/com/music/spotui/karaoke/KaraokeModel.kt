@@ -93,7 +93,7 @@ object KaraokeModel {
                 connectTimeout = 15_000
                 readTimeout = 30_000
                 instanceFollowRedirects = false
-                setRequestProperty("User-Agent", "Musicfy")
+                setRequestProperty("User-Agent", "Musify")
                 if (from > 0L) setRequestProperty("Range", "bytes=$from-")
             }
             val code = connection.responseCode

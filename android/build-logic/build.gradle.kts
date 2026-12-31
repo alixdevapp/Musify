@@ -49,27 +49,27 @@ sourceSets.main {
 gradlePlugin {
     plugins {
         create("libraryHooks") {
-            id = "spotishit.library-hooks"
+            id = "musify.library-hooks"
             implementationClass = "com.music.spotui.buildlogic.LibraryHooksPlugin"
         }
         create("lookupRules") {
-            id = "spotishit.lookup-rules"
+            id = "musify.lookup-rules"
             implementationClass = "com.music.spotui.buildlogic.LookupRulesPlugin"
         }
         create("dexSplit") {
-            id = "spotishit.dex-split"
+            id = "musify.dex-split"
             implementationClass = "com.music.spotui.buildlogic.DexSplitPlugin"
         }
         create("languageTables") {
-            id = "spotishit.language-tables"
+            id = "musify.language-tables"
             implementationClass = "com.music.spotui.buildlogic.LanguageTablesPlugin"
         }
         create("packedAssets") {
-            id = "spotishit.packed-assets"
+            id = "musify.packed-assets"
             implementationClass = "com.music.spotui.buildlogic.PackedAssetsPlugin"
         }
         create("languageResources") {
-            id = "spotishit.language-resources"
+            id = "musify.language-resources"
             implementationClass = "com.music.spotui.buildlogic.LanguageResourcesPlugin"
         }
     }

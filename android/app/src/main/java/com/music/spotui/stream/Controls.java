@@ -55,7 +55,7 @@ import org.json.JSONArray;
  */
 public final class Controls {
     /** Stands before an action's id in the name of its media session command. */
-    private static final String PREFIX = "app.musicfy.player.DO_";
+    private static final String PREFIX = "app.musify.player.DO_";
 
     private static final String NONE = "none";
     private static final String NEXT = "next";
@@ -204,7 +204,7 @@ public final class Controls {
     }
 
     static SharedPreferences prefs(Context c) {
-        return c.getSharedPreferences("spotishit_controls", 0);
+        return c.getSharedPreferences("musify_controls", 0);
     }
 
     /** The place of {@code value} in {@code list}, or -1. */
@@ -418,11 +418,11 @@ public final class Controls {
         Modifier out = modifier;
         if (swipe.used(c, "left") || swipe.used(c, "right")) {
             out = SuspendingPointerInputFilterKt.pointerInput(
-                    out, "spotishit-swipe-" + swipe.kind, swipe.horizontal());
+                    out, "musify-swipe-" + swipe.kind, swipe.horizontal());
         }
         if (tappable && (swipe.used(c, "double") || swipe.used(c, "hold"))) {
             out = SuspendingPointerInputFilterKt.pointerInput(
-                    out, "spotishit-tap-" + swipe.kind, swipe.taps());
+                    out, "musify-tap-" + swipe.kind, swipe.taps());
         }
         return out;
     }
@@ -562,13 +562,13 @@ public final class Controls {
                     id,
                     CommandButton.ICON_UNDEFINED,
                     Tune.sleepMode != Tune.SLEEP_OFF
-                            ? R.drawable.spotishit_np_sleep_on
-                            : R.drawable.spotishit_np_sleep,
+                            ? R.drawable.musify_np_sleep_on
+                            : R.drawable.musify_np_sleep,
                     Lang.t("Sleep timer"));
             default -> created(
                     id,
                     CommandButton.ICON_UNDEFINED,
-                    SpeedsAndEffects.fxOn(c) ? R.drawable.spotishit_np_fx_on : R.drawable.spotishit_np_fx,
+                    SpeedsAndEffects.fxOn(c) ? R.drawable.musify_np_fx_on : R.drawable.musify_np_fx,
                     Lang.t("Sound effects"));
         };
     }

@@ -42,8 +42,8 @@ class OlderAndroidTest {
     fun aProcessKeepsItsWebDataApartWithoutASystemFunction() {
         assertEquals("other folders keep their names", "fonts", AppProcess.folder("fonts"))
         assertEquals("webview", AppProcess.folder("webview"))
-        AppProcess.separateWebData("spotishit_accounts")
-        assertEquals("webview_spotishit_accounts", AppProcess.folder("webview"))
+        AppProcess.separateWebData("musify_accounts")
+        assertEquals("webview_musify_accounts", AppProcess.folder("webview"))
         assertFalse(AppProcess.isIsolated)
     }
 

@@ -32,7 +32,7 @@ import java.util.WeakHashMap
  * Measuring needs the decoded audio, so audio offload stays off while Automix is on.
  */
 object Automix {
-    private const val TAG = "SpotishitAutomix"
+    private const val TAG = "MusifyAutomix"
     /** Preference in the sound settings that turns Automix on. */
     const val PREF_ENABLED = "automix"
 
@@ -50,11 +50,11 @@ object Automix {
     private var lastStyleKey: String? = null
 
     @JvmStatic
-    fun enabled(context: Context): Boolean = context.getSharedPreferences("spotishit_sound", 0).getBoolean(PREF_ENABLED, false)
+    fun enabled(context: Context): Boolean = context.getSharedPreferences("musify_sound", 0).getBoolean(PREF_ENABLED, false)
 
     @JvmStatic
     fun setEnabled(context: Context, on: Boolean) {
-        context.getSharedPreferences("spotishit_sound", 0).edit().putBoolean(PREF_ENABLED, on).apply()
+        context.getSharedPreferences("musify_sound", 0).edit().putBoolean(PREF_ENABLED, on).apply()
         refresh(context)
     }
 

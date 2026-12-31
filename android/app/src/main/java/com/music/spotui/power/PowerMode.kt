@@ -25,7 +25,7 @@ import kotlinx.coroutines.flow.asStateFlow
 /**
  * The battery mode chosen under Settings › Battery.
  *
- * - [STANDARD]: everything Spotishit offers runs as designed.
+ * - [STANDARD]: everything Musify offers runs as designed.
  * - [SAVER]: work that costs energy without changing what plays is left out. Backgrounds hold
  *   still and the beat analysis behind them stops, Now Playing shows the cover instead of a
  *   Canvas video, decorations and particles are not drawn, songs on screen or from listening
@@ -60,7 +60,7 @@ object PowerMode {
         "Saver plus a pure black theme",
     )
 
-    private const val PREFS = "spotishit_power"
+    private const val PREFS = "musify_power"
     private const val KEY = "mode"
     private const val KEY_FOLLOW = "follow_system"
     private const val KEY_IDLE_SCREEN = "idle_screen"
@@ -154,7 +154,7 @@ object PowerMode {
         else -> if (followsSystem(context) && systemSaving(context)) ThermalGuard.WARM else ThermalGuard.NONE
     }
 
-    /** True while Spotishit follows Android's battery saver (on unless switched off). */
+    /** True while Musify follows Android's battery saver (on unless switched off). */
     @JvmStatic
     fun followsSystem(context: Context?): Boolean {
         followCached?.let { return it }

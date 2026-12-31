@@ -64,7 +64,7 @@ final class DjOfflineVoice {
         return DjVoicePack.installed(context) || bundled(context);
     }
 
-    /** Whether the APK itself carries the voice (builds made with spotishit.bundleDjVoice). */
+    /** Whether the APK itself carries the voice (builds made with musify.bundleDjVoice). */
     static boolean bundled(Context context) {
         try (InputStream ignored = context.getAssets().open("dj-voice/" + MARKER_MODEL)) {
             return true;

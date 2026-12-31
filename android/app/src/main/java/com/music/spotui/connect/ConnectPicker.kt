@@ -66,7 +66,7 @@ internal class OutputChoice(
 
 /**
  * The outputs an open Connect sheet lists, and what choosing one does: this phone and what is
- * connected to it, paired Spotishit TVs, Cast speakers on this Wi-Fi and the account's Connect
+ * connected to it, paired Musify TVs, Cast speakers on this Wi-Fi and the account's Connect
  * devices. [close] closes the sheet.
  */
 @Stable
@@ -232,7 +232,7 @@ internal class ConnectPicker(private val activity: Activity, private val close: 
         }
     }
 
-    /** Moves the queue and the position to a paired Spotishit TV, which this phone then controls. */
+    /** Moves the queue and the position to a paired Musify TV, which this phone then controls. */
     private fun playOnTv(key: String, tv: PairedTv) {
         connecting(key)
         if (SpeakerCast.active) {

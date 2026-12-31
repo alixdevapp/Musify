@@ -156,9 +156,9 @@ data class PageStyle(
     }
 }
 
-/** Stores the [PageStyle] (preferences `spotishit_pages`) and shows it to the screens as Compose state. */
+/** Stores the [PageStyle] (preferences `musify_pages`) and shows it to the screens as Compose state. */
 object PageStyles {
-    private const val PREFS = "spotishit_pages"
+    private const val PREFS = "musify_pages"
     private const val KEY = "style"
 
     private var state by mutableStateOf(PageStyle())

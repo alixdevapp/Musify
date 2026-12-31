@@ -24,7 +24,7 @@ import kotlinx.coroutines.withContext
 /**
  * Knows whether the playing song comes from a copy: a file on the phone or one in Google Drive. The
  * extension that played the songs before it is then not needed for the next skip, and its process
- * ends as soon as that of any other idle extension ([SpotishitPlugins.idleWindowMs]).
+ * ends as soon as that of any other idle extension ([MusifyPlugins.idleWindowMs]).
  */
 internal object CopyPlays {
     /** The time after which it is known where a song that began comes from. */
@@ -49,7 +49,7 @@ internal object CopyPlays {
             val (source, key) = withContext(Dispatchers.Main) { SongPlayer.currentSource to SongPlayer.playingCacheKey }
             if (source !in ON_THE_PHONE && (key == null || DriveCopies.under(app, key) == null)) return@launch
             sinceMs = beganMs
-            SpotishitPlugins.refreshIdleWindows()
+            MusifyPlugins.refreshIdleWindows()
         }
     }
 

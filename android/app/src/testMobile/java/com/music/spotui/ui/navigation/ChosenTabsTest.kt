@@ -37,7 +37,7 @@ import org.robolectric.util.ReflectionHelpers
 @Config(sdk = [34], application = Application::class)
 class ChosenTabsTest {
     private val app = RuntimeEnvironment.getApplication()
-    private val saved = app.getSharedPreferences("spotishit_controls", 0)
+    private val saved = app.getSharedPreferences("musify_controls", 0)
     private val look = ReflectionHelpers.getField<MutableStateFlow<OverlaySnapshot>>(ExtensionOverlays, "_state")
 
     /** The Classic look, whose bar leaves the order alone: a split bar shows Search by itself at the end. */

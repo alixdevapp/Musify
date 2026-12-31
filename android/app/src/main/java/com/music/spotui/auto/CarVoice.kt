@@ -16,7 +16,7 @@ import java.util.Locale
 
 /**
  * Reads a spoken play request ("play my running playlist", "shuffle Liked Songs", "play Blinding
- * Lights by The Weeknd on Spotishit") as the voice assistant passes it to the media session, and
+ * Lights by The Weeknd on Musify") as the voice assistant passes it to the media session, and
  * matches names in the listener's library against it.
  *
  * The assistant sends the words after "play" as a query, sometimes with a media focus (playlist,
@@ -49,7 +49,7 @@ object CarVoice {
     private const val FOCUS_SONG = "vnd.android.cursor.item/audio"
 
     private val LEADING = Regex("^(please\\s+)?(play|put on|listen to|start playing|start)\\s+", RegexOption.IGNORE_CASE)
-    private val APP_NAME = Regex("\\s+(on|in|from|using|with)\\s+(the\\s+)?spotishit(\\s+app)?$", RegexOption.IGNORE_CASE)
+    private val APP_NAME = Regex("\\s+(on|in|from|using|with)\\s+(the\\s+)?musify(\\s+app)?$", RegexOption.IGNORE_CASE)
     private val SHUFFLE_LEADING = Regex("^(shuffle play|shuffle)\\s+", RegexOption.IGNORE_CASE)
     private val SHUFFLE_TRAILING = Regex(
         "\\s+(on shuffle|in shuffle|on shuffle mode|in shuffle mode|shuffled|randomly|in random order)$",

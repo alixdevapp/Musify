@@ -34,8 +34,8 @@ import org.json.JSONObject;
 
 /** Framework component for lyrics embed. */
 public final class LyricsEmbed {
-    private static final String TAG = "SpotishitLyrics";
-    private static final ExecutorService WORK = Workers.single("Spotishit-lyrics-embed");
+    private static final String TAG = "MusifyLyrics";
+    private static final ExecutorService WORK = Workers.single("Musify-lyrics-embed");
 
     /** True on a thread that is re-saving files with new lyrics, so those saves queue no further lookups. */
     private static final ThreadLocal<Boolean> REFRESHING = new ThreadLocal<>();
@@ -199,7 +199,7 @@ public final class LyricsEmbed {
             String[] existing = AudioLyricsTags.read(prepared, extension);
             if (payload.ttml.equals(existing[1]) && payload.lyrics.equals(existing[0])) return prepared;
             long before = duration(prepared);
-            output = File.createTempFile("spotishit-lyrics-", extension, context.getCacheDir());
+            output = File.createTempFile("musify-lyrics-", extension, context.getCacheDir());
             AudioLyricsTags.write(prepared, output, extension, payload.lyrics, payload.ttml);
             String[] written = AudioLyricsTags.read(output, extension);
             long after = duration(output);

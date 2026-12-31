@@ -14,7 +14,7 @@ import com.music.spotui.plugin.api.PluginContract
 import com.music.spotui.plugin.api.v1.TrackDescriptor
 
 /**
- * Shapes a Spotishit track as the object an Orpheon hook receives.
+ * Shapes a Musify track as the object an Orpheon hook receives.
  *
  * The field names and the quality words are the ones the Orpheon extension API documents:
  * `id`, `uri`, `title`, `artist`, `artists`, `album`, `durationMs`, `isrc`, `cover`, `quality`
@@ -61,7 +61,7 @@ object OrpheonTracks {
         else -> false
     }
 
-    /** Maps a Spotishit quality tier to the Orpheon quality word. */
+    /** Maps a Musify quality tier to the Orpheon quality word. */
     fun quality(tier: String): String = when (tier.lowercase()) {
         PluginContract.Quality.HIRES, PluginContract.Quality.ATMOS -> "hi-res"
         PluginContract.Quality.LOSSLESS, PluginContract.Quality.HIGH -> "cd"

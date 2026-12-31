@@ -487,7 +487,7 @@ fun boundaryFloor(boundaries: LongArray, positionMs: Long): Long {
 }
 
 /**
- * Reads Spotishit's lyric JSON (see SpicyCatalog): `mode`, and `lines` with `text`, `roman`,
+ * Reads Musify's lyric JSON (see SpicyCatalog): `mode`, and `lines` with `text`, `roman`,
  * `start`, `end`, `opposite`, `background` and `words` as character ranges with times.
  * Syllables that follow one another with no space between them become one word. With
  * [romanized] the romanized text is used when the line has one.

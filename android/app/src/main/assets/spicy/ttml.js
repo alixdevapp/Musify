@@ -4,7 +4,7 @@
  * calling ttmlState.
  */
 (() => {
-  const bridge = window.Spotishit;
+  const bridge = window.Musify;
   const dialog = document.getElementById("lyrics-settings");
   const status = document.getElementById("ttml-status");
   const add = document.getElementById("ttml-import");

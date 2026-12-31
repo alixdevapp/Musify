@@ -64,7 +64,7 @@ import androidx.compose.ui.unit.sp
 import com.music.spotui.connect.ConnectManager
 import com.music.spotui.data.entity.AccountModel
 import com.music.spotui.orpheon.OrpheonRuntime
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.Lang
 import com.music.spotui.stream.PluginRoutes
 import com.music.spotui.stream.QualityOrder
@@ -97,9 +97,9 @@ private enum class TvSettingsCategory(val label: String) {
 }
 
 /**
- * Two-column D-pad settings screen for Spotishit TV:
+ * Two-column D-pad settings screen for Musify TV:
  * - Manage Phone Sync, trigger manual sync, toggle Phone Download Streaming, or pair a new phone.
- * - Inspect synced extensions and arrange the playback order, which follows Spotishit Mobile until
+ * - Inspect synced extensions and arrange the playback order, which follows Musify Mobile until
  *   it is changed here.
  * - Preview synced theme swatches, toggle Pure Black AMOLED or Dark Mode default.
  * - Adjust audio quality, Spotify Connect, or sign out.
@@ -234,7 +234,7 @@ internal fun TvSettingsScreen(
 
                 when (selectedCategory) {
                     TvSettingsCategory.PHONE_SYNC -> {
-                        Text("Musicfy Mobile Sync", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                        Text("Musify Mobile Sync", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                         val phone = pairedPhone
                         if (phone != null) {
                             val syncedAt = if (phone.lastSyncMs > 0L) {
@@ -267,7 +267,7 @@ internal fun TvSettingsScreen(
                                                 }
                                                 checkingPhone = false
                                                 statusBanner = if (ok) Lang.format("Connected to {}.", phone.phoneName) else
-                                                    Lang.format("{} did not answer. Open Musicfy on the phone and check that both are on the same Wi-Fi.", phone.phoneName)
+                                                    Lang.format("{} did not answer. Open Musify on the phone and check that both are on the same Wi-Fi.", phone.phoneName)
                                             }
                                         },
                                     )
@@ -310,7 +310,7 @@ internal fun TvSettingsScreen(
                             }
                         } else {
                             Text(
-                                "Link Musicfy Mobile to automatically sync your Spotify session, extensions, playback order, theme colors, and stream downloaded songs straight from your phone.",
+                                "Link Musify Mobile to automatically sync your Spotify session, extensions, playback order, theme colors, and stream downloaded songs straight from your phone.",
                                 color = ZiroTextSecondary,
                                 fontSize = 15.sp,
                             )
@@ -366,7 +366,7 @@ internal fun TvSettingsScreen(
                         }
                         val tier = remember(wifiQuality) { PluginRoutes.playbackTier(context) }
                         var rows by remember(refreshTick, tier) { mutableStateOf(QualityOrder.rows(context, false, tier)) }
-                        val bundles = remember(refreshTick) { SpotishitPlugins.host?.bundleRepository?.listInstalled().orEmpty() }
+                        val bundles = remember(refreshTick) { MusifyPlugins.host?.bundleRepository?.listInstalled().orEmpty() }
                         val orpheon = remember(refreshTick) { OrpheonRuntime.installedPackages() }
 
                         Text(
@@ -407,7 +407,7 @@ internal fun TvSettingsScreen(
                         }
                         TvInfoCard(
                             title = Lang.format("Active Theme: {}", Lang.t(themeName)),
-                            subtitle = "Synced from your Musicfy Mobile theme & Look preferences.",
+                            subtitle = "Synced from your Musify Mobile theme & Look preferences.",
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             listOf(0, 1, 2, 4, 6, 8).forEach { roleIdx ->
@@ -515,7 +515,7 @@ internal fun TvSettingsScreen(
                         val signedIn = remember { SpotifySession.spDc(context).isNotBlank() }
                         TvInfoCard(
                             title = account.name.ifBlank { if (signedIn) "Signed in" else "Not signed in" },
-                            subtitle = account.email.ifBlank { if (signedIn) "Connected via Musicfy session" else "" },
+                            subtitle = account.email.ifBlank { if (signedIn) "Connected via Musify session" else "" },
                         )
                         TvPillRow {
                             TvFocusPill(

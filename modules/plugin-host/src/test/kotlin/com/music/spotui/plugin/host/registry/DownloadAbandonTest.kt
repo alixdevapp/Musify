@@ -110,7 +110,7 @@ class DownloadAbandonTest {
             deviceConditionsProvider = conditions,
             timeoutConfig = timeoutConfig,
         )
-        val stagingDir = kotlin.io.path.createTempDirectory("spotishit-dl-abandon").toFile()
+        val stagingDir = kotlin.io.path.createTempDirectory("musify-dl-abandon").toFile()
         try {
             val progress = Collections.synchronizedList(mutableListOf<Long>())
             val outcome = dispatcher.startDownload(

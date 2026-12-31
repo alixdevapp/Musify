@@ -29,14 +29,14 @@ data class Modes(
 )
 
 /**
- * Persistent store for the Spotify and Local mode switches (`spotishit_modes`).
+ * Persistent store for the Spotify and Local mode switches (`musify_modes`).
  *
  * Existing installs that already have a Spotify session are migrated silently to
  * `spotify = true, local = false, chosen = true` so the first-start chooser is
  * never shown to them.
  */
 object AppModes {
-    private const val PREFS_NAME = "spotishit_modes"
+    private const val PREFS_NAME = "musify_modes"
     private const val KEY_SPOTIFY = "spotify"
     private const val KEY_LOCAL = "local"
     private const val KEY_CHOSEN = "chosen"

@@ -91,7 +91,7 @@ object YouTube {
         )
     }
 
-    /** Spotishit: the videos of all of YouTube that match [query]. Live streams, which have no length, are left out. */
+    /** Musify: the videos of all of YouTube that match [query]. Live streams, which have no length, are left out. */
     suspend fun searchVideos(query: String): Result<List<SongItem>> = runCatching {
         VideoSearch.parse(innerTube.search(YouTubeClient.WEB, query, SearchFilter.ONLY_VIDEOS.value))
     }

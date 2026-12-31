@@ -26,8 +26,8 @@ import org.json.JSONObject;
 public final class SettingsBackup {
     /** The preference files that shape how the app looks. */
     private static final Set<String> LOOK_FILES = new HashSet<>(Arrays.asList(
-            "spotishit_now", "spotishit_home_layout", "spotishit_themes", "spotishit_looks", "spotishit_seek_style",
-            "spotishit_home_glow", "spotishit_vibes", "spotishit_fonts", "spotishit_pages"));
+            "musify_now", "musify_home_layout", "musify_themes", "musify_looks", "musify_seek_style",
+            "musify_home_glow", "musify_vibes", "musify_fonts", "musify_pages"));
     /** The file that holds settings of both groups, and what the names of those for the look begin with. */
     private static final String SHARED = "settings_prefs";
     private static final String LOOK_KEYS = "spicy_lyrics_";

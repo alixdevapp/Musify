@@ -101,7 +101,7 @@ data class PlaylistSort(val field: PlaylistSortField, val descending: Boolean = 
  * The choice is keyed by the Spotify playlist id.
  */
 object PlaylistSortStore {
-    private const val PREFS = "spotishit_playlist_sort"
+    private const val PREFS = "musify_playlist_sort"
 
     /** Returns the sort saved for [playlistId], or the custom order. */
     fun load(context: Context, playlistId: String): PlaylistSort =

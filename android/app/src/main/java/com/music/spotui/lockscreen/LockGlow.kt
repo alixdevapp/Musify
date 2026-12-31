@@ -38,7 +38,7 @@ import java.io.FileOutputStream
  */
 object LockGlow {
     private const val TAG = "LockGlow"
-    private const val PREFS = "spotishit_lockglow"
+    private const val PREFS = "musify_lockglow"
     private const val KEY_ENABLED = "enabled"
     private const val KEY_LYRICS = "lyrics"
 
@@ -46,13 +46,13 @@ object LockGlow {
     internal const val KEY_SAVING = "saving"
 
     /** Main process to wallpaper: the playback position or play state changed. */
-    const val ACTION_STATE = "app.musicfy.player.lockglow.STATE"
+    const val ACTION_STATE = "app.musify.player.lockglow.STATE"
 
     /** Main process to wallpaper: the song file, the pictures or the settings changed. */
-    const val ACTION_CONFIG = "app.musicfy.player.lockglow.CONFIG"
+    const val ACTION_CONFIG = "app.musify.player.lockglow.CONFIG"
 
     /** Wallpaper to main process: send the current state again. */
-    const val ACTION_PULL = "app.musicfy.player.lockglow.PULL"
+    const val ACTION_PULL = "app.musify.player.lockglow.PULL"
 
     const val EXTRA_PLAYING = "playing"
     const val EXTRA_POSITION = "position"

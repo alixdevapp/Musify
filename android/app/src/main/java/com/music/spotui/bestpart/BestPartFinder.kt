@@ -49,7 +49,7 @@ import org.json.JSONObject
  * anything to say there is no best part, and the menu row says so rather than guessing.
  */
 object BestPartFinder {
-    private const val TAG = "SpotishitBestPart"
+    private const val TAG = "MusifyBestPart"
     private const val LYRICS_TIMEOUT_MS = 6_000L
     private const val HEAT_TIMEOUT_MS = 12_000L
 

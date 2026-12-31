@@ -44,9 +44,9 @@ import java.util.Locale
  *
  * Two parts work together:
  *
- * - [CatchupRecorder] follows every listen in Spotishit (the mirror reports each player tick) and
+ * - [CatchupRecorder] follows every listen in Musify (the mirror reports each player tick) and
  *   keeps the ones Spotify did not receive.
- * - [CatchupSender] sends the waiting plays when nothing plays in Spotishit.
+ * - [CatchupSender] sends the waiting plays when nothing plays in Musify.
  *
  * This object connects them to the phone and to the screens.
  *
@@ -56,8 +56,8 @@ import java.util.Locale
  * that heard them. Everything runs on the main thread except network calls and file writes.
  */
 object SpotifyCatchup {
-    private const val TAG = "SpotishitCatchup"
-    private const val PREFS = "spotishit_catchup"
+    private const val TAG = "MusifyCatchup"
+    private const val PREFS = "musify_catchup"
     private const val KEY_ENABLED = "enabled"
     private const val KEY_MOBILE_DATA = "mobile_data"
     private const val MAX_LOG = 80
@@ -72,7 +72,7 @@ object SpotifyCatchup {
     const val UNAVAILABLE = "unavailable"
 
     private val main = Handler(Looper.getMainLooper())
-    private val worker = Workers.single("SpotishitCatchup")
+    private val worker = Workers.single("MusifyCatchup")
     private val logRing = ArrayDeque<String>()
 
     private var app: Context? = null
@@ -433,7 +433,7 @@ object SpotifyCatchup {
             val online = caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
                 caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) && !com.music.spotui.net.DataMode.offlineNow()
             val metered = runCatching { cm?.isActiveNetworkMetered }.getOrNull() ?: true
-            // Android's Data Saver, or Spotishit's Data saver: on mobile data the page waits for Wi-Fi.
+            // Android's Data Saver, or Musify's Data saver: on mobile data the page waits for Wi-Fi.
             val dataSaver = metered && (runCatching { cm?.restrictBackgroundStatus }.getOrNull() ==
                 ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED ||
                 com.music.spotui.net.DataMode.mode() == com.music.spotui.net.DataMode.SAVER)

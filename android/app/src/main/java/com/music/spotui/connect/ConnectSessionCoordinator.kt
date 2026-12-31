@@ -56,20 +56,20 @@ class ConnectSessionCoordinator(
     private val clockElapsedMs: () -> Long = { System.nanoTime() / 1_000_000L },
     private val clockEpochMs: () -> Long = { System.currentTimeMillis() },
     private val softwareVersion: String = "1.0.0",
-    private val displayName: String = "Musicfy",
+    private val displayName: String = "Musify",
     private val manufacturer: String = Build.MANUFACTURER.orEmpty(),
     private val model: String = Build.MODEL.orEmpty(),
     private val isModeEnabled: () -> Boolean = { true },
     private val socketFactory: (String, String, DealerTransport.Listener) -> DealerTransport = { host, token, listener ->
-        DealerWebSocket(host = host, accessToken = token, listener = listener, userAgent = "Musicfy/$softwareVersion")
+        DealerWebSocket(host = host, accessToken = token, listener = listener, userAgent = "Musify/$softwareVersion")
     },
     private val httpClientFactory: (onRejected: (String, Int) -> Unit) -> ConnectHttpClient = { onRejected ->
         ConnectHttpClient(clientTokenClient = clientTokenClient, onAuthRejected = onRejected)
     },
-    private val executor: ScheduledExecutorService = Workers.timer("SpotishitConnectCoord"),
+    private val executor: ScheduledExecutorService = Workers.timer("MusifyConnectCoord"),
     /**
      * True while the play count page (see `com.music.spotui.playcount.PlayCountMirror`) holds the
-     * account's playback for the song Spotishit plays. This device then stays registered but does
+     * account's playback for the song Musify plays. This device then stays registered but does
      * not claim to be the active player, so the two never compete for the active slot.
      */
     private val mirrorHolds: () -> Boolean = { false },
@@ -373,7 +373,7 @@ class ConnectSessionCoordinator(
     /**
      * The play count page started or stopped holding the account's playback. While it holds, this
      * device reports itself inactive once; when it lets go, the current snapshot is applied again so
-     * the device becomes the active player again while Spotishit plays.
+     * the device becomes the active player again while Musify plays.
      */
     fun onMirrorChanged() {
         executor.execute {
@@ -403,7 +403,7 @@ class ConnectSessionCoordinator(
 
     /**
      * A Spotify Connect player command that reached the play count page from another device. The
-     * page runs it on itself; this runs the same command on Spotishit's player, so the song that is
+     * page runs it on itself; this runs the same command on Musify's player, so the song that is
      * heard follows it. No reply is sent: the page replies on its own connection. Commands sent by
      * this phone's devices, and a play of [ignoreTrackId] (the page's own start), are not repeated.
      */
@@ -435,7 +435,7 @@ class ConnectSessionCoordinator(
         }
     }
 
-    /** Runs [command] on Spotishit's player to follow a change asked of the play count page. */
+    /** Runs [command] on Musify's player to follow a change asked of the play count page. */
     fun onMirrorFollow(command: ConnectCommand) {
         executor.execute {
             if (shutDown) return@execute
@@ -448,8 +448,8 @@ class ConnectSessionCoordinator(
     /**
      * Starts [trackId] at [positionMs] on the play count page's own device [pageDeviceId]. Unlike
      * [transferToRemote], the page is not remembered as a selected remote output, because the song
-     * keeps playing on Spotishit's own player. With [list], the page is given the songs around it as
-     * well, so other Spotify apps show Spotishit's queue; [options] are Spotishit's shuffle and repeat.
+     * keeps playing on Musify's own player. With [list], the page is given the songs around it as
+     * well, so other Spotify apps show Musify's queue; [options] are Musify's shuffle and repeat.
      */
     fun playOnMirrorDevice(
         pageDeviceId: String,
@@ -784,7 +784,7 @@ class ConnectSessionCoordinator(
 
     /** Another device plays for the account now: pauses this phone and stops claiming playback. */
     private fun yieldPlayback() {
-        appendLog("playback moved to another device; pausing local Musicfy")
+        appendLog("playback moved to another device; pausing local Musify")
         val playing = activePlay?.lastPlaying == true
         if (playing || pendingStart != null) {
             executeHostCommand(ConnectCommand(commandType = ConnectCommandType.PAUSE))
@@ -905,7 +905,7 @@ class ConnectSessionCoordinator(
     }
 
     private fun clusterLabel(id: String, names: Map<String, String>): String {
-        if (id in ownIds || id.startsWith("hobs_")) return "spotishit"
+        if (id in ownIds || id.startsWith("hobs_")) return "musify"
         val name = names[id]
         val prefix = id.take(6)
         return if (name.isNullOrEmpty()) prefix else "$name:$prefix"
@@ -1503,7 +1503,7 @@ class ConnectSessionCoordinator(
             val context = if (list == null) {
                 JsonCodec.obj("uri" to uri, "url" to "context://$uri", "metadata" to JsonCodec.obj())
             } else {
-                // The songs are named in the order Spotishit plays them, which can differ from the
+                // The songs are named in the order Musify plays them, which can differ from the
                 // order of the playlist or album they come from. An address to load the list from
                 // ("url") is left out on purpose: the service would use that list instead of these songs.
                 val songs = list.tracks.map { JsonCodec.obj("uri" to it) }
@@ -1516,7 +1516,7 @@ class ConnectSessionCoordinator(
             JsonCodec.obj(
                 "endpoint" to "play",
                 "context" to context,
-                "play_origin" to JsonCodec.obj("feature_identifier" to "spotishit", "feature_version" to "connect"),
+                "play_origin" to JsonCodec.obj("feature_identifier" to "musify", "feature_version" to "connect"),
                 "options" to JsonCodec.obj(*options.map { it.key to it.value }.toTypedArray()),
             )
         } else {
@@ -1680,7 +1680,7 @@ class ConnectSessionCoordinator(
         }
         if (publicLine != null) {
             try {
-                android.util.Log.i("SpotishitConnect", String.format(Locale.US, "%tT %s", clockEpochMs(), publicLine))
+                android.util.Log.i("MusifyConnect", String.format(Locale.US, "%tT %s", clockEpochMs(), publicLine))
             } catch (_: Throwable) {
             }
         }

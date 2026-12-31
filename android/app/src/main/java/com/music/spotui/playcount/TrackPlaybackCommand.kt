@@ -23,14 +23,14 @@ import kotlin.math.abs
  * The player state that Spotify sends to the Web Player page as a `track-playback` command
  * (`hm://track-playback/v1/command`, type `replace_state`): which track the page should be on,
  * whether paused, and an optional position. Spotify sends one for each request of another Spotify
- * app, and one in answer to a start Spotishit asked for (see [OwnStarts]). Changes the page makes
- * itself, also when Spotishit asks its player to pause or seek, are not sent.
+ * app, and one in answer to a start Musify asked for (see [OwnStarts]). Changes the page makes
+ * itself, also when Musify asks its player to pause or seek, are not sent.
  */
 data class TrackPlaybackCommand(
     /**
      * The track the page is asked to be on; null when Spotify cleared the page's playback. A track
      * that Spotify plays under another id than the one asked for is named by the id asked for, as
-     * the page's own player and Spotishit's queue name it.
+     * the page's own player and Musify's queue name it.
      */
     val uri: String?,
     val paused: Boolean,
@@ -69,7 +69,7 @@ data class TrackPlaybackCommand(
     /** A step within the page's queue. */
     enum class Move { NEXT, PREVIOUS, ADVANCE }
 
-    /** What Spotishit's player does to follow a command. */
+    /** What Musify's player does to follow a command. */
     sealed class Follow {
         data object None : Follow()
         data object Pause : Follow()
@@ -78,7 +78,7 @@ data class TrackPlaybackCommand(
         data object Next : Follow()
         data object Previous : Follow()
         /**
-         * Another track was picked: Spotishit plays [uri] from [positionMs], paused or not, and goes
+         * Another track was picked: Musify plays [uri] from [positionMs], paused or not, and goes
          * on with the list [contextUri] it was picked from, or with [following].
          */
         data class Play(
@@ -184,14 +184,14 @@ data class TrackPlaybackCommand(
         }
 
         /**
-         * How Spotishit's player follows [command], given what it plays now. Only a command that
-         * disagrees with Spotishit is followed.
+         * How Musify's player follows [command], given what it plays now. Only a command that
+         * disagrees with Musify is followed.
          *
-         * [localUri] and [localPlaying] describe Spotishit's player (a song that is still loading
+         * [localUri] and [localPlaying] describe Musify's player (a song that is still loading
          * counts as playing), [localPositionMs] its position, [nextUri] and [previousUri] its
          * neighbours in the queue. [pageNearEnd]: the page was at the end of its track, so a change
          * of track is the page going on by itself. [ownList]: the list the page was started with
-         * from Spotishit's [queue], or null when it was started with one song.
+         * from Musify's [queue], or null when it was started with one song.
          */
         fun follow(
             command: TrackPlaybackCommand,
@@ -207,7 +207,7 @@ data class TrackPlaybackCommand(
             val uri = command.uri ?: return Follow.None
             if (!uri.startsWith("spotify:track:")) return Follow.None
             // A pause, resume or skip back is meant for what is heard. The page can be on another
-            // song for a moment, while the start of Spotishit's song is on its way to it.
+            // song for a moment, while the start of Musify's song is on its way to it.
             if (uri == localUri || command.transportOnly) {
                 val seekTo = command.seekToMs
                 return when {
@@ -223,7 +223,7 @@ data class TrackPlaybackCommand(
                     else -> Follow.None
                 }
             }
-            // A skip on the page is a skip of Spotishit's own queue. The page's next song can be
+            // A skip on the page is a skip of Musify's own queue. The page's next song can be
             // another one: with shuffle on, both have an order of their own.
             when (command.move) {
                 Move.NEXT -> return Follow.Next
@@ -231,10 +231,10 @@ data class TrackPlaybackCommand(
                 Move.ADVANCE -> return Follow.None
                 null -> Unit
             }
-            // A paused state for another track is never a reason to change Spotishit's song.
+            // A paused state for another track is never a reason to change Musify's song.
             if (command.paused) return Follow.None
             if (localUri != null && pageNearEnd) return Follow.None
-            // A song of the list the page was started with is a row of Spotishit's own queue.
+            // A song of the list the page was started with is a row of Musify's own queue.
             if (localUri != null && ownList != null && command.contextUri == ownList && !command.suggested) {
                 return when (uri) {
                     nextUri -> Follow.Next
@@ -264,7 +264,7 @@ data class TrackPlaybackCommand(
             shuffled = command.shuffled,
         )
 
-        /** A requested position this close to Spotishit's is the same place. */
+        /** A requested position this close to Musify's is the same place. */
         const val SEEK_TOLERANCE_MS = 3_000L
 
         /** A skip back within this time of a song's start leads to the song before it. */

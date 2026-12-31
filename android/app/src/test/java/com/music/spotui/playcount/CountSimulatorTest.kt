@@ -55,12 +55,12 @@ class CountSimulatorTest {
     }
 
     /**
-     * Thousands of hours, only with SPOTISHIT_BENCHMARKS=1. COUNT_SESSIONS sets the number of
+     * Thousands of hours, only with MUSIFY_BENCHMARKS=1. COUNT_SESSIONS sets the number of
      * sessions, and COUNT_PLAN with COUNT_SEED prints one session step by step.
      */
     @Test
     fun thousandsOfHours() {
-        assumeTrue("1" == System.getenv("SPOTISHIT_BENCHMARKS"))
+        assumeTrue("1" == System.getenv("MUSIFY_BENCHMARKS"))
         val plans = listOf(plain, usual, rough).filter { it.name == (System.getenv("COUNT_PLAN") ?: it.name) }
         val seed = System.getenv("COUNT_SEED")?.toLong()
         if (seed != null) {

@@ -47,7 +47,7 @@ object SpotifyCodes {
 
     private const val TAG = "SpotifyCodes"
 
-    /** Item kinds that have codes and that Spotishit can open. */
+    /** Item kinds that have codes and that Musify can open. */
     private val OPENABLE = setOf("track", "album", "artist", "playlist", "show")
 
     /**
@@ -113,7 +113,7 @@ object SpotifyCodes {
         runCatching { JSONObject(body).optString("target") }.getOrNull()
             ?.takeIf { it.startsWith("spotify:") }
 
-    /** The open.spotify.com address of [uri] when Spotishit can open its kind, otherwise null. */
+    /** The open.spotify.com address of [uri] when Musify can open its kind, otherwise null. */
     @JvmStatic
     fun webLink(uri: String): String? {
         val parts = uri.split(':')
@@ -122,7 +122,7 @@ object SpotifyCodes {
         return "https://open.spotify.com/${parts[1]}/${parts[2]}"
     }
 
-    /** Opens the item at [uri] in Spotishit. Returns false when its kind cannot be opened. */
+    /** Opens the item at [uri] in Musify. Returns false when its kind cannot be opened. */
     @JvmStatic
     fun open(context: Context, uri: String): Boolean {
         val link = webLink(uri) ?: return false

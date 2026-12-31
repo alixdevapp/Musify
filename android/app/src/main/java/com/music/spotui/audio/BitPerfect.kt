@@ -44,20 +44,20 @@ import kotlinx.coroutines.launch
  * Android normally mixes every app's sound at one fixed rate (often 48 kHz), so a 44.1 kHz song
  * is resampled on the way to the DAC. When the listener turns this on and a USB DAC offers the
  * platform's bit-perfect mixer behaviour ([AudioMixerAttributes.MIXER_BEHAVIOR_BIT_PERFECT]),
- * Spotishit asks for a mixer that matches each song's sample rate and channel count when the
+ * Musify asks for a mixer that matches each song's sample rate and channel count when the
  * song's audio output starts to play. The platform then passes the samples to the DAC unchanged
  * and mutes other sounds while the song plays; the DAC's own volume control is used.
  *
  * The player writes 16-bit PCM. When the DAC offers a 16-bit bit-perfect mode at the song's rate it
  * is used; otherwise a 24-bit, 32-bit or floating-point mode is used and [BitPerfectWidener] widens
  * each sample to it without changing its value. 16-bit music therefore reaches the DAC bit for
- * bit; music with more bits per sample is sent as 16-bit at its own sample rate. Spotishit's sound
+ * bit; music with more bits per sample is sent as 16-bit at its own sample rate. Musify's sound
  * effects (equalizer, volume levelling, speed and others) still change the samples while they are
  * on; the setting page names the ones that are.
  */
 object BitPerfect {
-    private const val TAG = "SpotishitBitPerfect"
-    private const val PREFS = "spotishit_sound"
+    private const val TAG = "MusifyBitPerfect"
+    private const val PREFS = "musify_sound"
     private const val KEY = "bit_perfect_usb"
 
     /** What the output is doing now, for the setting page. */

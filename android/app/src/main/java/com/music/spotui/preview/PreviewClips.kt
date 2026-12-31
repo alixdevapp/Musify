@@ -41,7 +41,7 @@ import org.json.JSONObject
  * seconds and when the feed closes.
  */
 object PreviewClips {
-    private const val TAG = "SpotishitPreview"
+    private const val TAG = "MusifyPreview"
     private const val FILE = "preview-clips.json"
     private const val MAX_ENTRIES = 1_500
     private const val SPOTIFY_KEEP_MS = 30L * 24 * 60 * 60 * 1000

@@ -79,7 +79,7 @@ class SharedPreferencesProviderOrderingStorage(
     }
 
     companion object {
-        const val DEFAULT_PREFS_NAME: String = "spotishit_provider_ordering"
+        const val DEFAULT_PREFS_NAME: String = "musify_provider_ordering"
     }
 }
 

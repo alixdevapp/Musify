@@ -25,11 +25,11 @@ class AutoBackupTest {
     @Test
     fun theFingerprintIgnoresKeyOrder() {
         val first = JSONObject()
-            .put("spotishit_sound", JSONObject().put("eq", item("s", "1,2,3")).put("fx_on", item("b", true)))
-            .put("spotishit_tune", JSONObject())
+            .put("musify_sound", JSONObject().put("eq", item("s", "1,2,3")).put("fx_on", item("b", true)))
+            .put("musify_tune", JSONObject())
         val second = JSONObject()
-            .put("spotishit_tune", JSONObject())
-            .put("spotishit_sound", JSONObject().put("fx_on", item("b", true)).put("eq", item("s", "1,2,3")))
+            .put("musify_tune", JSONObject())
+            .put("musify_sound", JSONObject().put("fx_on", item("b", true)).put("eq", item("s", "1,2,3")))
         assertEquals(AutoBackup.fingerprint(first), AutoBackup.fingerprint(second))
     }
 
@@ -42,8 +42,8 @@ class AutoBackupTest {
 
     @Test
     fun aChangedValueChangesTheFingerprint() {
-        val first = JSONObject().put("spotishit_sound", JSONObject().put("fx_on", item("b", true)))
-        val second = JSONObject().put("spotishit_sound", JSONObject().put("fx_on", item("b", false)))
+        val first = JSONObject().put("musify_sound", JSONObject().put("fx_on", item("b", true)))
+        val second = JSONObject().put("musify_sound", JSONObject().put("fx_on", item("b", false)))
         assertNotEquals(AutoBackup.fingerprint(first), AutoBackup.fingerprint(second))
         val text = JSONObject().put("a", item("s", "1"))
         val number = JSONObject().put("a", item("i", 1))

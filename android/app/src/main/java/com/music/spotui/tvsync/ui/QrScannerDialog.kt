@@ -83,8 +83,8 @@ import com.music.spotui.ui.theme.ZiroTextSecondary
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Full-screen Camera2 + ZXing QR code scanner dialog used on Spotishit Mobile to scan the pairing
- * QR displayed on Spotishit TV. Gracefully falls back if camera permission is denied or unavailable.
+ * Full-screen Camera2 + ZXing QR code scanner dialog used on Musify Mobile to scan the pairing
+ * QR displayed on Musify TV. Gracefully falls back if camera permission is denied or unavailable.
  */
 @Composable
 fun QrScannerDialog(
@@ -139,7 +139,7 @@ fun QrScannerDialog(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        text = "Scan Musicfy TV QR Code",
+                        text = "Scan Musify TV QR Code",
                         color = Color.White,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
@@ -263,7 +263,7 @@ internal class CameraScannerHolder(
     @SuppressLint("MissingPermission")
     fun start(surfaceTexture: SurfaceTexture) {
         try {
-            val bgThread = HandlerThread("SpotishitQrCamera").apply { start() }
+            val bgThread = HandlerThread("MusifyQrCamera").apply { start() }
             val bgHandler = Handler(bgThread.looper)
             thread = bgThread
             handler = bgHandler

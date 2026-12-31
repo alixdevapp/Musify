@@ -1,4 +1,4 @@
-# Spotishit Android Gradle Project
+# Musify Android Gradle Project
 
 ## Prerequisites
 
@@ -31,13 +31,13 @@ running between commands: the first build in a new daemon is noticeably slower.
 ./gradlew :app:testMobileDebugUnitTest --tests '*PlaybackCacheLogicTest' --rerun
 
 # Measurements that are skipped by default, such as FeedSnapshotCacheTest.measuresLargeLibraries
-SPOTISHIT_BENCHMARKS=1 ./gradlew :app:testMobileDebugUnitTest --tests '*FeedSnapshotCacheTest' --rerun
+MUSIFY_BENCHMARKS=1 ./gradlew :app:testMobileDebugUnitTest --tests '*FeedSnapshotCacheTest' --rerun
 
 # Thousands of simulated listening hours for "Count plays on Spotify" (CountSimulatorTest has the options)
-SPOTISHIT_BENCHMARKS=1 ./gradlew :app:testMobileDebugUnitTest --tests '*CountSimulatorTest' --rerun
+MUSIFY_BENCHMARKS=1 ./gradlew :app:testMobileDebugUnitTest --tests '*CountSimulatorTest' --rerun
 
 # Quick ARM64 phone APK (release code without R8) for trying a change on a device;
-# written to ../out-share/spotishit-phone-arm64.apk and signed with the debug key unless the
+# written to ../out-share/musify-phone-arm64.apk and signed with the debug key unless the
 # maintainers' update key is present. It is dexed incrementally and packages no baseline profile.
 ./gradlew :app:phone
 
@@ -50,17 +50,17 @@ SPOTISHIT_BENCHMARKS=1 ./gradlew :app:testMobileDebugUnitTest --tests '*CountSim
 
 ## Optional Features
 
-- Spicy Lyrics catalog access: the build ships a publishable client key in `app/src/main/assets/spicy/provider.json`, so the catalog works out of the box. `SPOTISHIT_SPICY_LYRICS_CLIENT_KEY` replaces it at build time, and listeners can paste their own key in the lyrics settings. Public lyrics sources remain available without a key.
-- Last.fm (scrobbling and the Replay genre chart): needs an application key and shared secret from https://www.last.fm/api/account/create. Put them in `android/local.properties` (not committed) as `lastfm.apiKey=` and `lastfm.secret=`, or pass `-Pspotishit.lastfmApiKey=` and `-Pspotishit.lastfmSecret=` (for example from `~/.gradle/gradle.properties`). Both default to empty; the app then hides Last.fm sign-in and the genre chart. ListenBrainz needs no build setting: listeners paste their own user token in Settings > Account > Scrobbling.
-- On-device DJ voice (`spotishit.bundleDjVoice`): disabled by default (`gradle.properties`) and always excluded from the `tv` flavor. Without it, the `mobile` flavor ships only the ONNX Runtime Java classes; users can download the Supertonic 3 voice pack (the converted model files) and the ONNX Runtime pack (native libraries for the device's ABI, also used by karaoke) from DJ settings, both pinned by size and SHA-256 in `DjVoicePack`, and the DJ uses the phone's text-to-speech engine until then. Pass `-Pspotishit.bundleDjVoice=true` to bundle the voice and the runtime into the APK instead.
-- Dex storage (`spotishit.compressDex`): on by default (`gradle.properties`). The dex files are stored compressed, which makes the phone APK about 10 MB smaller; when extensions run, the app keeps one unpacked copy (18 MB of storage) that all extension processes share. With `-Pspotishit.compressDex=false` the dex files are stored uncompressed and no copy is needed.
+- Spicy Lyrics catalog access: the build ships a publishable client key in `app/src/main/assets/spicy/provider.json`, so the catalog works out of the box. `MUSIFY_SPICY_LYRICS_CLIENT_KEY` replaces it at build time, and listeners can paste their own key in the lyrics settings. Public lyrics sources remain available without a key.
+- Last.fm (scrobbling and the Replay genre chart): needs an application key and shared secret from https://www.last.fm/api/account/create. Put them in `android/local.properties` (not committed) as `lastfm.apiKey=` and `lastfm.secret=`, or pass `-Pmusify.lastfmApiKey=` and `-Pmusify.lastfmSecret=` (for example from `~/.gradle/gradle.properties`). Both default to empty; the app then hides Last.fm sign-in and the genre chart. ListenBrainz needs no build setting: listeners paste their own user token in Settings > Account > Scrobbling.
+- On-device DJ voice (`musify.bundleDjVoice`): disabled by default (`gradle.properties`) and always excluded from the `tv` flavor. Without it, the `mobile` flavor ships only the ONNX Runtime Java classes; users can download the Supertonic 3 voice pack (the converted model files) and the ONNX Runtime pack (native libraries for the device's ABI, also used by karaoke) from DJ settings, both pinned by size and SHA-256 in `DjVoicePack`, and the DJ uses the phone's text-to-speech engine until then. Pass `-Pmusify.bundleDjVoice=true` to bundle the voice and the runtime into the APK instead.
+- Dex storage (`musify.compressDex`): on by default (`gradle.properties`). The dex files are stored compressed, which makes the phone APK about 10 MB smaller; when extensions run, the app keeps one unpacked copy (18 MB of storage) that all extension processes share. With `-Pmusify.compressDex=false` the dex files are stored uncompressed and no copy is needed.
 
 ## Signing
 
 Release builds are signed with your Android debug key (`~/.android/debug.keystore`), so they install
 directly. Official releases are packed more tightly and signed with the project's release key by the maintainers'
 `:app:assembleWithDirect` and `:app:phoneTest` tasks, which need that key and the maintainers'
-local toolchain; they are not needed to build or test Spotishit yourself.
+local toolchain; they are not needed to build or test Musify yourself.
 
 A build signed with a different key cannot update an installed copy signed by another key.
 Uninstall one before installing the other.
@@ -74,7 +74,7 @@ local Maven repository is used first.
 
 ## DJ Voice Files
 
-The optional DJ voice (`-Pspotishit.bundleDjVoice=true`) copies its model files from
+The optional DJ voice (`-Pmusify.bundleDjVoice=true`) copies its model files from
 `app/dj-voice/`. The files are not part of this repository. Without the property the
 voice is left out, and the app can still load a voice pack placed in its `files/dj-voice/`
 directory at runtime.

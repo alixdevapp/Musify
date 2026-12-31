@@ -63,7 +63,7 @@ public final class SpicyNativeMotion {
     private static final CubicSpline DOT_OPACITY =
             new CubicSpline(new double[] {0, 0.6, 1}, new double[] {0.35, 1, 1});
 
-    /** A reusable sample of the original Spotishit instrumental dot animation. */
+    /** A reusable sample of the original Musify instrumental dot animation. */
     public static final class PauseDot {
         public double scale;
         public double y;

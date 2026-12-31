@@ -32,7 +32,7 @@ import com.music.spotui.stream.PlaybackCommands
 import com.music.spotui.ui.navigation.albumRoute
 import com.music.spotui.ui.navigation.artistRoute
 import com.music.spotui.ui.repository.AppRepository
-import com.music.spotui.ui.widget.SpotishitWidgets
+import com.music.spotui.ui.widget.MusifyWidgets
 import com.music.spotui.ui.widget.WidgetCommands
 import com.music.spotui.ui.widget.WidgetFeed
 import com.music.spotui.ui.widget.WidgetLinks
@@ -63,7 +63,7 @@ internal class WidgetControls(
     private companion object {
         /** Longest time a widget tap waits for a playlist, album or artist to load. */
         const val WIDGET_LOAD_TIMEOUT_MS = 20_000L
-        const val TAG = "SpotishitWidgets"
+        const val TAG = "MusifyWidgets"
     }
 
     /** Running load of a playlist, album or artist that a widget tap asked to play. */
@@ -132,7 +132,7 @@ internal class WidgetControls(
             }
         }
         // Like, shuffle, repeat and the DJ change state the snapshot does not follow on its own.
-        SpotishitWidgets.feedChanged(context)
+        MusifyWidgets.feedChanged(context)
     }
 
     /** Plays the stored picks for this time of day, or starts the DJ when there are none. */

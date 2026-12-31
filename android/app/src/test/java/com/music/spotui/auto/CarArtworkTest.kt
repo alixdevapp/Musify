@@ -79,7 +79,7 @@ class CarArtworkTest {
             .scheme("content")
             .authority(CarArtwork.authority(context))
             .appendPath("c")
-            .appendPath(CarArtwork.encode("/data/data/" + context.packageName + "/shared_prefs/spotishit_car.xml"))
+            .appendPath(CarArtwork.encode("/data/data/" + context.packageName + "/shared_prefs/musify_car.xml"))
             .appendPath(uri.pathSegments[2])
             .build()
         assertNull(CarArtwork.source(context, forged))

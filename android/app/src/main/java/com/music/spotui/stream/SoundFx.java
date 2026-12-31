@@ -148,7 +148,7 @@ public final class SoundFx {
     }
 
     static SharedPreferences prefs(Context c) {
-        return c.getSharedPreferences("spotishit_sound", 0);
+        return c.getSharedPreferences("musify_sound", 0);
     }
 
     static Object staticField(String name) throws Exception {

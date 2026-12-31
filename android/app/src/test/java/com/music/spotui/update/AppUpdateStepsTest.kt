@@ -96,7 +96,7 @@ class AppUpdateStepsTest {
     @Test
     fun aVersionOfferedMeanwhileIsLoadedToo() {
         folder.mkdirs()
-        File(folder, "spotishit-8.0.0.apk").writeText("the version before")
+        File(folder, "musify-8.0.0.apk").writeText("the version before")
         phase(AppUpdate.Phase.READY)
         press("9.0.0", cutOff())
         await { AppUpdate.phase == AppUpdate.Phase.IDLE }

@@ -34,9 +34,9 @@ import java.util.concurrent.TimeUnit
 
 /**
  * The `myspoti.spotify.<area>.<method>(...)` calls an Orpheon extension can make, answered from
- * the account signed in to Spotishit.
+ * the account signed in to Musify.
  *
- * Spotishit offers the read methods extensions use for discovery and context: catalog search,
+ * Musify offers the read methods extensions use for discovery and context: catalog search,
  * catalog pages, the listener's liked songs and playlists, the account, what the app's player
  * plays and its queue, and the Spotify Connect devices. Results have the field names and shapes
  * of the Orpheon extension API (section 6.2 of its reference): `Page<T>` is

@@ -45,7 +45,7 @@ class WidgetConfigureActivity : Activity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
-        SpotishitWidgets.render(this, widgetId)
+        MusifyWidgets.render(this, widgetId)
         WidgetStudio.show(this, widgetId)
     }
 }

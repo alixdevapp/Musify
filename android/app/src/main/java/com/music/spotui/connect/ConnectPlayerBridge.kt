@@ -50,7 +50,7 @@ class ConnectPlayerBridge internal constructor(
 
     private val appContext = context.applicationContext
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val worker = Workers.single("SpotishitConnectPlayer")
+    private val worker = Workers.single("MusifyConnectPlayer")
     private val resolveGeneration = AtomicLong(0L)
 
     /** The pick that was paused while its song was still looked up; it is then loaded without playing. */
@@ -92,7 +92,7 @@ class ConnectPlayerBridge internal constructor(
     }
 
     override fun currentSnapshot(): ConnectSnapshot {
-        // While a paired Spotishit TV plays the phone's queue, the TV is the device that plays and
+        // While a paired Musify TV plays the phone's queue, the TV is the device that plays and
         // reports to Spotify Connect. The phone reports nothing playing, so the two devices do not
         // both claim playback on the account (each claim made the service pause the other one).
         // A followed Spotify device likewise plays for itself and reports its own playback.
@@ -154,7 +154,7 @@ class ConnectPlayerBridge internal constructor(
     }
 
     override fun executeRemoteCommand(command: ConnectCommand): ConnectResult {
-        // While a paired Spotishit TV is the output, the account's Connect service may tell this
+        // While a paired Musify TV is the output, the account's Connect service may tell this
         // phone's own Connect device to pause (for example when the TV reports that it plays).
         // Those transport commands are meant for the phone, so they are not passed on to the TV.
         if (com.music.spotui.tvsync.TvCast.active &&

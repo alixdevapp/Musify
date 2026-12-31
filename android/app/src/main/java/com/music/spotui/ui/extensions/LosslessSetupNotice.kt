@@ -15,7 +15,7 @@ import com.music.spotui.extensions.ExtensionSetups
 import com.music.spotui.extensions.ExtensionTexts
 import com.music.spotui.extensions.LosslessSources
 import com.music.spotui.plugin.host.bundle.ExtensionSetup
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.Lang
 import com.music.spotui.ui.plugins.PluginsActivity
 import kotlinx.coroutines.CoroutineScope
@@ -26,7 +26,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * Tells the listener, right after Lossless quality is turned on, which switched-on lossless
- * sources still need something set up outside Spotishit (an account or an API key) before they
+ * sources still need something set up outside Musify (an account or an API key) before they
  * play, and opens the place where that is done. Sources that are ready, and sources that declare
  * no setup, are not mentioned; when none is left, nothing is shown.
  */
@@ -35,7 +35,7 @@ object LosslessSetupNotice {
     /** Checks the switched-on lossless sources and shows the sheet over [context]'s activity when one needs setup. */
     @JvmStatic
     fun afterLosslessOn(context: Context) {
-        val host = SpotishitPlugins.host ?: return
+        val host = MusifyPlugins.host ?: return
         CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).launch {
             val pending = withContext(Dispatchers.Default) {
                 runCatching {

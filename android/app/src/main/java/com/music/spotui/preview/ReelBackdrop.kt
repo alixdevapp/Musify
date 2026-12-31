@@ -177,7 +177,7 @@ internal class ReelLiving {
 @Composable
 internal fun rememberReelLiving(): ReelLiving? = remember {
     if (Build.VERSION.SDK_INT < 33) null
-    else runCatching { ReelLiving() }.onFailure { Log.w("SpotishitReel", "living backdrop unavailable", it) }.getOrNull()
+    else runCatching { ReelLiving() }.onFailure { Log.w("MusifyReel", "living backdrop unavailable", it) }.getOrNull()
 }
 
 /** The colours of the still picture, those of the living one: more saturated and two thirds as bright. */

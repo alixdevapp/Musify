@@ -24,7 +24,7 @@ import androidx.compose.runtime.setValue
  * saved values once.
  */
 object LibraryPins {
-    private const val PREFS = "spotishit_library_pins"
+    private const val PREFS = "musify_library_pins"
     private const val KEY_FOLDED = "folded"
     private const val KEY_UNPINNED = "unpinned"
     private const val KEY_PINNED = "pinned_rows"

@@ -16,7 +16,7 @@ import java.security.MessageDigest
 /**
  * Pure-Kotlin RFC 8032 Ed25519 signature verifier.
  *
- * Android's JCA provider added Ed25519 support in API 33, while Spotishit supports API 26+.
+ * Android's JCA provider added Ed25519 support in API 33, while Musify supports API 26+.
  * Implementing RFC 8032 verification directly guarantees identical cryptographic validation
  * across API 26..36 and JVM unit tests without external native dependencies.
  */

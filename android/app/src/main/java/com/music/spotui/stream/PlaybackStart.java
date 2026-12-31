@@ -47,7 +47,7 @@ import java.util.concurrent.atomic.AtomicLong;
  * exponential rate-limit backoff.
  */
 public final class PlaybackStart {
-    private static final String TAG = "SpotishitDirect";
+    private static final String TAG = "MusifyDirect";
     private static final String OWNER = "com.music.spotui.di.SongPlayer";
     private static final String SETTINGS = "com.music.spotui.data.preferences.SettingsPrefKt";
     private static final String DOWNLOAD_CACHE = "com.music.spotui.data.preferences.DownloadCacheKt";
@@ -361,7 +361,7 @@ public final class PlaybackStart {
     }
 
     private static SharedPreferences backoffPreferences(Context context) {
-        return context.getSharedPreferences("spotishit_playback_backoff", Context.MODE_PRIVATE);
+        return context.getSharedPreferences("musify_playback_backoff", Context.MODE_PRIVATE);
     }
 
     public static synchronized void restoreBackoff(Context context) {
@@ -579,7 +579,7 @@ public final class PlaybackStart {
             } catch (Throwable error) {
                 safeLogWarn("Direct account move skipped: " + error.getClass().getSimpleName());
             }
-        }, "spotishit-direct-account-move");
+        }, "musify-direct-account-move");
         worker.setDaemon(true);
         worker.start();
     }
@@ -805,7 +805,7 @@ public final class PlaybackStart {
         String key = (category == null || category.isEmpty()) ? "other" : category;
         long n = auditEvent("net_" + key);
         try {
-            Log.d("SpotishitAudit", "net category=" + key + " count=" + n + " status=" + statusCode
+            Log.d("MusifyAudit", "net category=" + key + " count=" + n + " status=" + statusCode
                     + " detail=" + (detail == null ? "" : detail)
                     + " licenseRequests=" + LICENSE_REQUESTS.get()
                     + " sessionReuses=" + SESSION_REUSES.get());

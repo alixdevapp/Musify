@@ -12,7 +12,7 @@
 package com.music.spotui.playcount
 
 /**
- * Compares the history Spotify would write with what was heard in Spotishit, once a session is
+ * Compares the history Spotify would write with what was heard in Musify, once a session is
  * over and Spotify Catchup has sent what waited. Every difference is one line, by kind:
  *
  * - `MISSING`: a song heard for 30 seconds or more stands in the history neither way.
@@ -22,7 +22,7 @@ package com.music.spotui.playcount
  * - `UNHEARD`: a song stands there that was not heard then.
  * - `STRAY`: the page played a song that was not heard then, for longer than it may be ahead.
  * - `BRIEF`: the same for more than a second. The page went on to the next song, which it may do a
- *   few seconds before Spotishit, and the listener then did something else.
+ *   few seconds before Musify, and the listener then did something else.
  * - `SHORT`: a song heard for much less than 30 seconds stands there.
  */
 internal object SimHistory {
@@ -34,7 +34,7 @@ internal object SimHistory {
 
     private const val NEARLY_MS = 18_000L
 
-    /** The page may be this much before or after Spotishit with the same song. */
+    /** The page may be this much before or after Musify with the same song. */
     private const val APART_MS = 10_000L
 
     /** The page is stopped once it has been ahead on another song for [PlayCountRules.AHEAD_MS]; it is asked a moment later. */

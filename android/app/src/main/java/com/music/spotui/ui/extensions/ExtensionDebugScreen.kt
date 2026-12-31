@@ -65,7 +65,7 @@ import com.music.spotui.di.CurrentSongState
 import com.music.spotui.plugin.host.PluginHostError
 import com.music.spotui.plugin.host.PluginHostResult
 import com.music.spotui.plugin.host.debug.ExtensionDebug
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.Lang
 import com.music.spotui.stream.PluginRoutes
 import com.music.spotui.ui.components.rememberCopyLabel
@@ -133,7 +133,7 @@ fun ExtensionDebugScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val changes by ExtensionDebug.changes.collectAsState()
-    val host = SpotishitPlugins.host
+    val host = MusifyPlugins.host
     val connection = host?.bindingManager?.connectionStates?.collectAsState()?.value?.get(extensionId)
     var filter by rememberSaveable { mutableStateOf(DebugFilter.All) }
     var testRunning by remember { mutableStateOf(false) }
@@ -368,7 +368,7 @@ fun ExtensionDebugScreen(
             item(key = "events_empty") {
                 EmptyNote(
                     Lang.t(
-                        "No events yet. Play a song, search, or open the extension's settings, and what happens between Musicfy and this extension shows up here.",
+                        "No events yet. Play a song, search, or open the extension's settings, and what happens between Musify and this extension shows up here.",
                     ),
                 )
             }
@@ -474,7 +474,7 @@ private fun LogLine(text: String, color: Color, onCopy: () -> Unit) {
  * stream descriptors returned are closed.
  */
 private suspend fun runPlaybackTest(context: Context, extensionId: String, song: SongsModel): String {
-    val host = SpotishitPlugins.host ?: return Lang.t("Extensions are not available.")
+    val host = MusifyPlugins.host ?: return Lang.t("Extensions are not available.")
     val track = PluginRoutes.descriptor(song, PluginRoutes.playbackTier(context), pinned = true)
     ExtensionDebug.record(
         extensionId,
@@ -534,9 +534,9 @@ private const val MAX_SHARED_CHARS = 400_000
 
 private suspend fun reportText(context: Context, extensionId: String): String = withContext(Dispatchers.IO) {
     val version = runCatching {
-        context.assets.open("spotishit-release").bufferedReader().use { it.readLine() }
+        context.assets.open("musify-release").bufferedReader().use { it.readLine() }
     }.getOrNull() ?: "?"
-    val header = "Musicfy $version | Android ${android.os.Build.VERSION.RELEASE} | " +
+    val header = "Musify $version | Android ${android.os.Build.VERSION.RELEASE} | " +
         "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
     ExtensionDebug.writeReport(extensionId)
     val text = ExtensionDebug.report(extensionId, header)
@@ -547,7 +547,7 @@ private suspend fun shareReport(context: Context, extensionId: String) {
     val text = reportText(context, extensionId)
     val send = Intent(Intent.ACTION_SEND)
         .setType("text/plain")
-        .putExtra(Intent.EXTRA_SUBJECT, "Musicfy extension report: $extensionId")
+        .putExtra(Intent.EXTRA_SUBJECT, "Musify extension report: $extensionId")
         .putExtra(Intent.EXTRA_TEXT, text)
     runCatching { context.startActivity(Intent.createChooser(send, Lang.t("Share report"))) }
         .onFailure { com.music.spotui.update.AppNotice.error(Lang.t("Couldn't open the share sheet")) }
@@ -555,5 +555,5 @@ private suspend fun shareReport(context: Context, extensionId: String) {
 
 private fun copyText(context: Context, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
-    clipboard.setPrimaryClip(ClipData.newPlainText("Musicfy extension debug", text))
+    clipboard.setPrimaryClip(ClipData.newPlainText("Musify extension debug", text))
 }

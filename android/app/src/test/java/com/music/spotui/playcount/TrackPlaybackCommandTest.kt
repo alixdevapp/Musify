@@ -98,7 +98,7 @@ class TrackPlaybackCommandTest {
         TrackPlaybackCommand.follow(command, localUri = a, localPlaying = playing, localPositionMs = position, nextUri = b, previousUri = c, pageNearEnd = nearEnd)
 
     @Test
-    fun answersThatAgreeWithSpotishitChangeNothing() {
+    fun answersThatAgreeWithMusifyChangeNothing() {
         assertEquals(Follow.None, follow(TrackPlaybackCommand(a, paused = false, seekToMs = 31_000L)))
         assertEquals(Follow.None, follow(TrackPlaybackCommand(a, paused = true, seekToMs = null), playing = false))
         assertEquals(Follow.None, follow(TrackPlaybackCommand(null, paused = true, seekToMs = null)))
@@ -142,7 +142,7 @@ class TrackPlaybackCommandTest {
     )
 
     @Test
-    fun skipsOnThePageAreSkipsOfSpotishitsQueue() {
+    fun skipsOnThePageAreSkipsOfMusifysQueue() {
         val next = TrackPlaybackCommand.parse(queueMessage("s0", 1))!!
         assertEquals(TrackPlaybackCommand.Move.NEXT, next.move)
         assertEquals(Follow.Next, follow(next))
@@ -198,7 +198,7 @@ class TrackPlaybackCommandTest {
     /**
      * Next pressed on a desktop while the page plays the one song it was started with: the page
      * goes to a song Spotify chose for it. The page's queue also changes with answers that are not
-     * seen here, so the state before it can be unknown. Spotishit moves in its own queue.
+     * seen here, so the state before it can be unknown. Musify moves in its own queue.
      */
     @Test
     fun aSkipToASongThePageAddedByItselfIsNotTakenForAPick() {
@@ -234,7 +234,7 @@ class TrackPlaybackCommandTest {
         assertEquals(Follow.Play(picked, 0L, false, contextUri = list, following = listOf(picked, c), shuffled = true), follow(pick))
     }
 
-    /** A step past the one song the page was started with is a step in Spotishit's own queue. */
+    /** A step past the one song the page was started with is a step in Musify's own queue. */
     @Test
     fun aSongOfTheSameSingleSongContextIsNotAPick() {
         val other = "spotify:track:0VjIjW4GlUZAMYd2vXMi3b"

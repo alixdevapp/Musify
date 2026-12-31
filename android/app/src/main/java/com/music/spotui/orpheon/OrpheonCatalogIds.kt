@@ -35,7 +35,7 @@ import java.util.concurrent.TimeUnit
  *
  * The Orpheon API lets an extension name a song, album, playlist or artist of a catalog provider
  * (`deezer`, `itunes`, `musicbrainz`, `ytmusic`, `tidal`), for example `deezer:album:302127`.
- * Spotishit plays from the Spotify catalog, so a tapped item is looked up there: its public record
+ * Musify plays from the Spotify catalog, so a tapped item is looked up there: its public record
  * (Deezer, Apple's iTunes lookup or MusicBrainz) gives the title, artists, length and, where the
  * catalog has them, the ISRC or UPC; for the other providers the item's own title and subtitle are
  * used. Songs are matched with the playlist import matcher. Items without a match are left out.
@@ -227,7 +227,7 @@ object OrpheonCatalogIds {
     private fun getJson(url: String): JSONObject? {
         val request = Request.Builder().url(url).get()
             .header("Accept", "application/json")
-            .header("User-Agent", "Musicfy (music player)")
+            .header("User-Agent", "Musify (music player)")
             .build()
         val client = OrpheonEngine.sharedHttpClient.newBuilder().callTimeout(6, TimeUnit.SECONDS).build()
         return runCatching {

@@ -89,7 +89,7 @@ import com.music.spotui.extensions.LosslessPrompt
 import com.music.spotui.extensions.LosslessSources
 import com.music.spotui.extensions.OrderRecommendations
 import com.music.spotui.plugin.host.bundle.LocalNetworkAccess
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.Lang
 import com.music.spotui.ui.components.horizontalFadingEdges
 import com.music.spotui.ui.components.partOfRow
@@ -130,7 +130,7 @@ internal fun ExtensionStoreBody(
     var category by rememberSaveable { mutableStateOf<String?>(null) }
     val dialogs = remember { StoreDialogs() }
 
-    val host = SpotishitPlugins.host
+    val host = MusifyPlugins.host
 
     LaunchedEffect(store) { store.refreshCatalog(force = false) }
 
@@ -285,7 +285,7 @@ private fun headlineOf(listing: ExtensionListing): String = when {
     listing.lossless -> Lang.t("Play songs in lossless FLAC")
     "radio" in listing.id.lowercase() -> Lang.t("Live radio stations to play")
     ExtensionFeature.Lyrics in listing.features && ExtensionFeature.Play !in listing.features -> Lang.t("Synced lyrics for your songs")
-    ExtensionFeature.Look in listing.features -> Lang.t("A new look for Musicfy")
+    ExtensionFeature.Look in listing.features -> Lang.t("A new look for Musify")
     ExtensionFeature.Download in listing.features && ExtensionFeature.Play !in listing.features -> Lang.t("Save songs to listen offline")
     else -> listing.tagline.ifBlank { listing.name }
 }
@@ -763,7 +763,7 @@ private fun StoreLossless(
     var pendingKey by remember { mutableStateOf(LosslessPrompt.pending(context)) }
     val pending = pendingKey != null
     val installedButOff = installed.isNotEmpty() && installed.none { it.enabled }
-    val host = SpotishitPlugins.host
+    val host = MusifyPlugins.host
     val switchLossless: () -> Unit = {
         LosslessPrompt.switchToLossless(context)
         pendingKey = null
@@ -989,7 +989,7 @@ private fun StoreInstalled(
     onInstallFromFile: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    val host = SpotishitPlugins.host
+    val host = MusifyPlugins.host
     val updates = state.installed.filter { it.phase is ExtensionPhase.UpdateAvailable }
     // Extensions that cannot work until the listener does something come first, each with the
     // button that resolves it; the rest follow in the usual list.

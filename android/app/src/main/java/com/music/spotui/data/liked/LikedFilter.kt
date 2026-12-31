@@ -153,9 +153,9 @@ internal class LikedFilter(context: Context, private val scope: CoroutineScope) 
     }
 
     private companion object {
-        const val TAG = "SpotishitLiked"
+        const val TAG = "MusifyLiked"
         const val STORE = "liked-tags"
-        const val PREFS = "spotishit_liked_filter"
+        const val PREFS = "musify_liked_filter"
         const val CHOSEN = "tag"
         const val FILTERS_FRESH_MS = 10 * 60_000L
 

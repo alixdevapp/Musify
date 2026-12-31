@@ -51,10 +51,10 @@ import java.util.concurrent.TimeUnit
 
 /**
  * The extension's own page (the `webview.page` action): the `page` hook answers `{ title?, html }`
- * and Spotishit shows that HTML in a locked WebView.
+ * and Musify shows that HTML in a locked WebView.
  *
  * The page has no file or content access, no storage and no cookies; links and new windows do
- * nothing. Everything it loads is fetched by Spotishit itself: GET requests over https to the
+ * nothing. Everything it loads is fetched by Musify itself: GET requests over https to the
  * hosts the extension's `network` action lists, never a local or Spotify address, without
  * cookies. A Content-Security-Policy that says the same is placed before the page's own HTML.
  * The page's only bridge is `MyspotiPage.postMessage(text)`, which reaches the extension's

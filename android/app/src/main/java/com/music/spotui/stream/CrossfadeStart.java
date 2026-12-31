@@ -120,18 +120,18 @@ public final class CrossfadeStart {
             int state = p.player.getPlaybackState();
             if (state != Player.STATE_READY &&
                     (p.directAsset == null || state != Player.STATE_BUFFERING)) return false;
-            Log.i("SpotishitCrossfade", "gapless handoff source=" + p.source
+            Log.i("MusifyCrossfade", "gapless handoff source=" + p.source
                     + " track=" + p.song.getSpotifyTrackId());
             start(context, p, 0);
             boolean committed = SongPlayer.INSTANCE.activeExoPlayer() == p.player || SongPlayer.INSTANCE.isCrossfadeActive();
             if (!committed) {
-                Log.w("SpotishitCrossfade", "handoff did not commit; falling back to normal start");
+                Log.w("MusifyCrossfade", "handoff did not commit; falling back to normal start");
                 dropBlend();
                 return false;
             }
             return true;
         } catch (Throwable error) {
-            Log.w("SpotishitCrossfade", "handoff " + error);
+            Log.w("MusifyCrossfade", "handoff " + error);
             dropBlend();
             return false;
         }
@@ -233,7 +233,7 @@ public final class CrossfadeStart {
         com.music.spotui.cache.PlaybackCache.INSTANCE.drop(p.cacheHold);
         p.cacheHold = null;
         p.cacheKey = null;
-        Log.i("SpotishitCrossfade", "released the incoming standby of a cancelled blend");
+        Log.i("MusifyCrossfade", "released the incoming standby of a cancelled blend");
     }
 
     public static void cancel() {
@@ -337,8 +337,8 @@ public final class CrossfadeStart {
                 // The crossfade has committed: the incoming song plays.
                 PlaybackStart.next(appContext, p.state.getQueue().getValue(), song.getId(), true);
             }
-            Log.i("SpotishitCrossfade", "committed source=" + p.source + " track=" + p.song.getSpotifyTrackId());
-        } catch (Exception error) { Log.w("SpotishitCrossfade", "metadata handoff " + error.getClass().getSimpleName()); }
+            Log.i("MusifyCrossfade", "committed source=" + p.source + " track=" + p.song.getSpotifyTrackId());
+        } catch (Exception error) { Log.w("MusifyCrossfade", "metadata handoff " + error.getClass().getSimpleName()); }
     }
 
     /**
@@ -353,7 +353,7 @@ public final class CrossfadeStart {
                 PlaybackReflect.call(attempt, "close", false);
                 java.lang.reflect.Field active = ProtectedSpotify.class.getDeclaredField("active"); active.setAccessible(true); active.set(null, null);
             }
-        } catch (Exception error) { Log.i("SpotishitCrossfade", "outgoing observer " + error.getClass().getSimpleName()); }
+        } catch (Exception error) { Log.i("MusifyCrossfade", "outgoing observer " + error.getClass().getSimpleName()); }
     }
 
     /** Tick interval while paused, and the longest wait while far from the end of a song. */
@@ -465,7 +465,7 @@ public final class CrossfadeStart {
                 p.epoch = epoch; p.begun = SystemClock.elapsedRealtime(); p.bearer = NbStream.bearer(); p.account = NativePrefetch.account();
                 pending = p;
                 Pending preparing = p;
-                Thread thread = new Thread(() -> resolve(context, preparing), "Spotishit-crossfade-prepare");
+                Thread thread = new Thread(() -> resolve(context, preparing), "Musify-crossfade-prepare");
                 thread.setDaemon(true); thread.start();
             }
             if (p != null && p.player != null && p.player.getPlayerError() != null) {
@@ -521,7 +521,7 @@ public final class CrossfadeStart {
                         timing.getIncomingEntry(), timing.getBeatMs(), 1f), speed);
                 delay = 500L;
             }
-        } catch (Throwable error) { Log.w("SpotishitCrossfade", "watch " + error.getClass().getSimpleName()); cancel(); }
+        } catch (Throwable error) { Log.w("MusifyCrossfade", "watch " + error.getClass().getSimpleName()); cancel(); }
         finally { if (delay > 0L) MAIN.postDelayed(TICK, delay); }
     }
 
@@ -553,7 +553,7 @@ public final class CrossfadeStart {
             watch();
             return true;
         } catch (Exception error) {
-            Log.i("SpotishitCrossfade", "hear next " + error.getClass().getSimpleName());
+            Log.i("MusifyCrossfade", "hear next " + error.getClass().getSimpleName());
             return false;
         }
     }
@@ -728,7 +728,7 @@ public final class CrossfadeStart {
             p.player.setMediaSource(standby.getMediaSource());
             p.player.prepare();
             p.ready = true;
-            Log.i("SpotishitCrossfade", "prepared extension standby source=" + p.source
+            Log.i("MusifyCrossfade", "prepared extension standby source=" + p.source
                     + " provider=" + p.providerId + " track=" + p.song.getSpotifyTrackId());
         } catch (Throwable error) {
             standby.close();
@@ -749,7 +749,7 @@ public final class CrossfadeStart {
             p.player.setMediaSource(SongPlayer.INSTANCE.phoneLanStandbySource(stream, p.identity));
             p.player.prepare();
             p.ready = true;
-            Log.i("SpotishitCrossfade", "prepared phone standby source=" + p.source
+            Log.i("MusifyCrossfade", "prepared phone standby source=" + p.source
                     + " track=" + p.song.getSpotifyTrackId());
         } catch (Throwable error) {
             p.phoneStream = null;
@@ -771,7 +771,7 @@ public final class CrossfadeStart {
             p.player.setMediaItem(described(SongPlayer.INSTANCE.buildMediaItem(path, null, p.identity), p.song));
             p.player.prepare();
             p.ready = true;
-            Log.i("SpotishitCrossfade", "prepared source=" + p.source + " track=" + p.song.getSpotifyTrackId());
+            Log.i("MusifyCrossfade", "prepared source=" + p.source + " track=" + p.song.getSpotifyTrackId());
         } catch (Throwable error) { failure(p, error); }
     }
 
@@ -813,7 +813,7 @@ public final class CrossfadeStart {
             PlaybackStart.DirectPcmTap.beginStandbyCapture(player, context, p.query, p.song);
             player.prepare();
             p.ready = true;
-            Log.i("SpotishitCrossfade", "preparing Direct standby track=" + p.song.getSpotifyTrackId());
+            Log.i("MusifyCrossfade", "preparing Direct standby track=" + p.song.getSpotifyTrackId());
         } catch (Throwable error) { failure(p, error); }
     }
 
@@ -829,7 +829,7 @@ public final class CrossfadeStart {
     private static void start(Context context, Pending p, int fade, long from, boolean bassSwap,
                               com.music.spotui.automix.TransitionTiming timing, float outgoingSpeed) {
         try { SpotifyWebPlayer.INSTANCE.beginNativeHandoff(); }
-        catch (RuntimeException error) { Log.i("SpotishitCrossfade", "browser handoff " + error.getClass().getSimpleName()); }
+        catch (RuntimeException error) { Log.i("MusifyCrossfade", "browser handoff " + error.getClass().getSimpleName()); }
         SongPlayer.INSTANCE.beginBlend(p.bundle);
         SoundFx.prepareTrack(context, p.player, p.song);
         // At a track boundary the standby may use hardware offload like a player started directly;
@@ -847,7 +847,7 @@ public final class CrossfadeStart {
             // The outgoing song's audio does not pass the transition processor (for example a
             // high-resolution file, or a player started before the style was chosen), so an
             // effect would leave it at full level over the incoming song. A fade is used instead.
-            Log.i("SpotishitCrossfade", "style " + style.getId() + " needs decoded 16-bit audio; using a fade");
+            Log.i("MusifyCrossfade", "style " + style.getId() + " needs decoded 16-bit audio; using a fade");
             style = com.music.spotui.automix.TransitionStyle.FADE;
         }
         float entry = timing == null || style != timing.getStyle() ? 0f : timing.getIncomingEntry();
@@ -862,7 +862,7 @@ public final class CrossfadeStart {
         double beatMs = timing == null ? 0d : timing.getBeatMs() / outgoingSpeed;
         fading = new Fade(p, fade, style, entry, playsNow, beatMs, speed);
         fading.run();
-        Log.i("SpotishitCrossfade", "overlap started ms=" + fade + (from > 0 ? " from=" + from : "") + " style=" + style.getId()
+        Log.i("MusifyCrossfade", "overlap started ms=" + fade + (from > 0 ? " from=" + from : "") + " style=" + style.getId()
                 + (entry > 0 ? " entry=" + entry : "") + (Math.abs(speed - 1f) > 0.001f ? " speed=" + speed : "")
                 + " track=" + p.song.getSpotifyTrackId());
     }
@@ -912,8 +912,8 @@ public final class CrossfadeStart {
                     == androidx.media3.common.TrackSelectionParameters.AudioOffloadPreferences.AUDIO_OFFLOAD_MODE_DISABLED) return;
             if (PlaybackStart.isDirectOwnedBy(player) || PlaybackStart.isDirectCodecScoped()) return;
             player.stop();
-            Log.i("SpotishitCrossfade", "skipped outgoing player stopped before the standby starts");
-        } catch (Throwable error) { Log.i("SpotishitCrossfade", "outgoing stop " + error.getClass().getSimpleName()); }
+            Log.i("MusifyCrossfade", "skipped outgoing player stopped before the standby starts");
+        } catch (Throwable error) { Log.i("MusifyCrossfade", "outgoing stop " + error.getClass().getSimpleName()); }
     }
 
     static float gain(float progress, boolean incoming) {
@@ -972,7 +972,7 @@ public final class CrossfadeStart {
                 if (duration > 0 && track.player.getPlayerError() != null && outgoing.getPlaybackState() != Player.STATE_ENDED) {
                     // The incoming song failed: the outgoing one plays to its end, and the next
                     // one is then started the usual way.
-                    Log.w("SpotishitCrossfade", "incoming song failed during the blend: " + track.player.getPlayerError());
+                    Log.w("MusifyCrossfade", "incoming song failed during the blend: " + track.player.getPlayerError());
                     markFailed(track);
                     restoreOutgoing();
                     SongPlayer.INSTANCE.cancelCrossfade(); return;
@@ -1017,7 +1017,7 @@ public final class CrossfadeStart {
                     if (Math.abs(speed - 1f) > 0.001f) TempoReturn.begin(track.player, speed);
                 }
             } catch (Throwable error) {
-                Log.w("SpotishitCrossfade", "overlap " + error);
+                Log.w("MusifyCrossfade", "overlap " + error);
                 try { restoreOutgoing(); } catch (Throwable ignored) { }
                 dropBlend();
             }
@@ -1095,7 +1095,7 @@ public final class CrossfadeStart {
                 }
             }
         }
-        Log.w("SpotishitCrossfade", "preparation " + error);
+        Log.w("MusifyCrossfade", "preparation " + error);
         cancel();
         // cancel() released the standby player; the failure record keeps only what a retry needs.
         p.player = null;

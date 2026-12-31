@@ -37,7 +37,7 @@ import com.music.spotui.vibes.CustomizeMode
  * moves from one place to the other.
  */
 object NowPlayingPane {
-    private const val PREFS = "spotishit_now_playing"
+    private const val PREFS = "musify_now_playing"
     private const val ENLARGED = "enlarged"
 
     /** Whether the window has room for the pane. */

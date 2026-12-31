@@ -38,7 +38,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * The first car screen: four tabs with Spotishit's icons.
+ * The first car screen: four tabs with Musify's icons.
  *
  * - Home: the recently played items, then the shelves of the Home feed, as grids of covers.
  * - Library: Liked Songs and Downloads, then grids of the listener's playlists, artists (round)
@@ -178,7 +178,7 @@ class CarHomeScreen(carContext: CarContext, link: CarLink) : CarScreen(carContex
     }
 
     private fun emptyMessage(id: String): String = when (id) {
-        PODCASTS -> Lang.t("Follow shows in Musicfy and they appear here")
+        PODCASTS -> Lang.t("Follow shows in Musify and they appear here")
         LIBRARY -> Lang.t("Your library is empty")
         else -> Lang.t("Nothing to show yet. Check the phone's connection.")
     }
@@ -196,7 +196,7 @@ class CarHomeScreen(carContext: CarContext, link: CarLink) : CarScreen(carContex
                 found.take(listLimit().coerceAtLeast(SEARCH_ROWS)).forEach { item -> list.addItem(searchRow(item)) }
                 template.setItemList(list.build())
             }
-            else -> template.setItemList(ItemList.Builder().setNoItemsMessage(Lang.t("Search Musicfy")).build())
+            else -> template.setItemList(ItemList.Builder().setNoItemsMessage(Lang.t("Search Musify")).build())
         }
         return template.build()
     }

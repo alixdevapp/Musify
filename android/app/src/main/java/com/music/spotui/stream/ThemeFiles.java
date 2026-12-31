@@ -75,7 +75,7 @@ public final class ThemeFiles extends FilePage {
         if (base.length() > MAX_NAME) {
             base = base.substring(0, MAX_NAME);
         }
-        return base + ".spotishit-theme.json";
+        return base + ".musify-theme.json";
     }
 
     @Override
@@ -131,7 +131,7 @@ public final class ThemeFiles extends FilePage {
                 int[] colors = ThemeStore.fromFile(text(in), name);
                 return () -> opened(name[0], colors);
             } catch (Throwable error) {
-                return () -> tell("Not a Musicfy theme");
+                return () -> tell("Not a Musify theme");
             }
         });
     }

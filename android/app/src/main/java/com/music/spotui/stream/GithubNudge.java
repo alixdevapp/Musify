@@ -42,7 +42,7 @@ import java.util.Random;
 public final class GithubNudge {
     static final String URL = "https://github.com/obeliskbots";
     static final String DISCORD_URL = "https://discord.gg/x6yjKV4Ux9";
-    static final String PREFS = "spotishit_github_nudge";
+    static final String PREFS = "musify_github_nudge";
     static final int MIN_OPENS = 15;
     static final int MAX_OPENS = 20;
     /** Launches counted after the GitHub card closes before the Discord card shows. */
@@ -193,7 +193,7 @@ public final class GithubNudge {
             }
             icon.setBackground(badge);
             head.addView(icon, new LinearLayout.LayoutParams(dp(40), dp(40)));
-            TextView title = text(discord ? "Join the community" : "Enjoying Musicfy?", 18, heavy, ThemeStore.map(TEXT));
+            TextView title = text(discord ? "Join the community" : "Enjoying Musify?", 18, heavy, ThemeStore.map(TEXT));
             LinearLayout.LayoutParams titleSize = new LinearLayout.LayoutParams(0, -2, 1);
             titleSize.setMarginStart(dp(12));
             titleSize.setMarginEnd(dp(4));

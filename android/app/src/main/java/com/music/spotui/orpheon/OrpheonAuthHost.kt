@@ -121,7 +121,7 @@ object OrpheonAuthHost {
     private val engagedAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
 
     /** Bridge message a page sends when it waits for the listener (for example a check box). */
-    private const val INTERACTIVE_MESSAGE = "spotishit:interactive"
+    private const val INTERACTIVE_MESSAGE = "musify:interactive"
 
     /**
      * Tells the bridge when a Turnstile widget starts to wait for a press. The widget's frame

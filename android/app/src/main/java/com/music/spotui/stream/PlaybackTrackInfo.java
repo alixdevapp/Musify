@@ -47,7 +47,7 @@ public final class PlaybackTrackInfo {
     /** How long a song whose request failed is not asked for again. */
     static final long RETRY_COOLDOWN_MS = 6000L;
 
-    private static final ExecutorService WORK = Workers.single("Spotishit-track-info");
+    private static final ExecutorService WORK = Workers.single("Musify-track-info");
 
     /** The answers by track. Guarded by itself. */
     private static final Map<String, Info> CACHE = new RecentMap<>(16);
@@ -373,7 +373,7 @@ public final class PlaybackTrackInfo {
             return info;
         } catch (Throwable error) {
             String reason = PlaybackArtistsData.describe(error);
-            Log.w("SpotishitArtists", "track info failed track=" + trackId + " " + reason);
+            Log.w("MusifyArtists", "track info failed track=" + trackId + " " + reason);
             return null;
         }
     }

@@ -97,7 +97,7 @@ class DownloadProcessEndTest {
             deviceConditionsProvider = conditions,
             timeoutConfig = timeoutConfig,
         )
-        val stagingDir = kotlin.io.path.createTempDirectory("spotishit-dl-end").toFile()
+        val stagingDir = kotlin.io.path.createTempDirectory("musify-dl-end").toFile()
         try {
             val outcome = withTimeout(10_000L) {
                 dispatcher.startDownload(track = TrackDescriptor("track", title = "Song"), stagingDir = stagingDir)

@@ -26,7 +26,7 @@ import kotlinx.coroutines.flow.asStateFlow
  *
  * Texts are sent in one batch through the lyrics translator's endpoint
  * ([LyricsTranslator.translateLines]), one line per row, and each answer is kept on the device
- * per target language, so a text is translated once. Spotishit's own strings are not sent; they
+ * per target language, so a text is translated once. Musify's own strings are not sent; they
  * have their own translations. The listener can turn this off in the Installed tab's settings
  * ([PREF_ENABLED]) or show the original text on an extension's page.
  */

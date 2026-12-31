@@ -182,7 +182,7 @@ class SpotifyLoginTransport(
                 .put("contentType", contentType)
                 .put("body", body)
             view.evaluateJavascript(
-                "window.__spotishitLoginReply && window.__spotishitLoginReply($reply)",
+                "window.__musifyLoginReply && window.__musifyLoginReply($reply)",
                 null,
             )
         }
@@ -191,7 +191,7 @@ class SpotifyLoginTransport(
     companion object {
         private const val TAG = "SpotifyLoginTransport"
         private const val ORIGIN = "https://accounts.spotify.com"
-        private const val BRIDGE_NAME = "SpotishitLoginNet"
+        private const val BRIDGE_NAME = "MusifyLoginNet"
         private const val MAX_BODY_BYTES = 65_536
 
         private val STRIPPED_HEADERS = setOf(
@@ -229,7 +229,7 @@ class SpotifyLoginTransport(
 
         private val FETCH_RELAY_SCRIPT = """
             (() => {
-              if (window !== window.top || window.__spotishitLoginReply || !window.$BRIDGE_NAME) return;
+              if (window !== window.top || window.__musifyLoginReply || !window.$BRIDGE_NAME) return;
               const allowed = new Set([
                 '/login/code/send',
                 '/login/code/verify',
@@ -241,7 +241,7 @@ class SpotifyLoginTransport(
               const pending = new Map();
               const doc = Math.random().toString(36).slice(2);
               let seq = 0;
-              window.__spotishitLoginReply = r => {
+              window.__musifyLoginReply = r => {
                 if (!r || r.doc !== doc) return;
                 const p = pending.get(r.id);
                 if (!p) return;
@@ -318,7 +318,7 @@ private object PlatformHttpEngine {
     @Volatile
     private var engine: HttpEngine? = null
 
-    private val executor = Workers.single("spotishit-login-http")
+    private val executor = Workers.single("musify-login-http")
 
     private fun getEngine(context: Context): HttpEngine =
         engine ?: synchronized(this) {

@@ -25,7 +25,7 @@ import com.music.spotui.data.entity.LibraryEntry;
 
 /** Framework component for dj ui. */
 public final class DjUi {
-    static final String LIBRARY_ID = "spotishit-dj";
+    static final String LIBRARY_ID = "musify-dj";
 
     private DjUi() {
     }
@@ -39,7 +39,7 @@ public final class DjUi {
             }
             DjEngine engine = DjEngine.peek();
             String subtitle = engine != null && engine.active ? "Live • " + engine.liveLabel() : "Pinned • Your AI DJ, built from your listening";
-            return new LibraryEntry(LIBRARY_ID, "DJ", subtitle, DjArt.coverFile(context), true, "Musicfy");
+            return new LibraryEntry(LIBRARY_ID, "DJ", subtitle, DjArt.coverFile(context), true, "Musify");
         } catch (Throwable error) {
             Log.w(DjSource.TAG, "library DJ entry failed " + error);
             return null;

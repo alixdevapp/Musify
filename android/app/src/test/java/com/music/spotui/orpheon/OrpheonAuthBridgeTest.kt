@@ -40,7 +40,7 @@ class OrpheonAuthBridgeTest {
     fun onlyAWaitingWidgetIsReported() {
         val widget = "https://challenges.cloudflare.com"
         val waits = "{ source: 'cloudflare-challenge', event: 'interactiveBegin' }"
-        assertEquals("spotishit:interactive", reportFor(widget, waits))
+        assertEquals("musify:interactive", reportFor(widget, waits))
         assertEquals("", reportFor(widget, "{ source: 'cloudflare-challenge', event: 'complete' }"))
         assertEquals("", reportFor(widget, "null"))
         assertEquals("", reportFor("https://example.org", waits))

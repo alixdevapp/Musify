@@ -31,7 +31,7 @@ import com.music.spotui.threads.Workers
 import com.music.spotui.ui.widget.CompactWidget
 import com.music.spotui.ui.widget.CoverWidget
 import com.music.spotui.ui.widget.LibraryWidget
-import com.music.spotui.ui.widget.SpotishitWidgets
+import com.music.spotui.ui.widget.MusifyWidgets
 import com.music.spotui.ui.widget.WidgetConfig
 import com.music.spotui.ui.widget.WidgetConfigureActivity
 import com.music.spotui.ui.widget.WidgetKind
@@ -54,7 +54,7 @@ object WidgetsPage {
     private var pendingWidget = AppWidgetManager.INVALID_APPWIDGET_ID
 
     /** Draws the previews off the main thread; the newest request wins. */
-    private val renderer = Workers.single("spotishit-widget-preview")
+    private val renderer = Workers.single("musify-widget-preview")
     private val main = Handler(Looper.getMainLooper())
 
     /** A preview size choice: its label and size in dp. */
@@ -89,7 +89,7 @@ object WidgetsPage {
 
     @JvmStatic
     fun summary(context: Context): String {
-        val count = runCatching { SpotishitWidgets.placed(context, AppWidgetManager.getInstance(context)).size }.getOrDefault(0)
+        val count = runCatching { MusifyWidgets.placed(context, AppWidgetManager.getInstance(context)).size }.getOrDefault(0)
         return when (count) {
             0 -> Lang.t("Player, For you and Cover widgets")
             1 -> Lang.t("1 on your home screen")
@@ -129,7 +129,7 @@ object WidgetsPage {
         }
         val target = pendingWidget
         pendingWidget = AppWidgetManager.INVALID_APPWIDGET_ID
-        if (target != AppWidgetManager.INVALID_APPWIDGET_ID && SpotishitWidgets.describe(context, target) != null) {
+        if (target != AppWidgetManager.INVALID_APPWIDGET_ID && MusifyWidgets.describe(context, target) != null) {
             openStudio(context, target)
         }
     }
@@ -179,11 +179,11 @@ object WidgetsPage {
 
     /** The placed widgets, each drawn as it is on the home screen; tapping one opens its studio. */
     private fun placedSection(context: Context, content: LinearLayout) {
-        val placed = runCatching { SpotishitWidgets.placed(context, AppWidgetManager.getInstance(context)) }.getOrDefault(emptyList())
+        val placed = runCatching { MusifyWidgets.placed(context, AppWidgetManager.getInstance(context)) }.getOrDefault(emptyList())
         if (placed.isEmpty()) return
         SettingsRows.group(context, content, "Tap one to style it")
         for ((id, kind) in placed) {
-            val described = SpotishitWidgets.describe(context, id) ?: continue
+            val described = MusifyWidgets.describe(context, id) ?: continue
             val preview = Preview(context)
             preview.panel.setOnClickListener { openStudio(context, id) }
             preview.panel.contentDescription = Lang.t(widgetName(kind, 1, 1)) + ". " + Lang.t("Tap to style it")
@@ -295,7 +295,7 @@ object WidgetsPage {
             val current = style()
             renderer.execute {
                 if (ticket != generation.get()) return@execute
-                val views = runCatching { SpotishitWidgets.preview(context, kind, width, height, current) }
+                val views = runCatching { MusifyWidgets.preview(context, kind, width, height, current) }
                     .onFailure { Log.w(TAG, "The widget preview could not be drawn", it) }
                     .getOrNull() ?: return@execute
                 main.post {

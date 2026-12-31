@@ -63,7 +63,7 @@ public final class ProtectedBrowser {
             }
             set("mobileLoginViewport", false);
         } catch (Throwable thCaught) {
-            Log.w("SpotishitBrowser", "desktop pin unavailable=" + thCaught.getClass().getSimpleName());
+            Log.w("MusifyBrowser", "desktop pin unavailable=" + thCaught.getClass().getSimpleName());
         }
     }
 
@@ -81,7 +81,7 @@ public final class ProtectedBrowser {
                 }
                 if (textView == null) {
                     textView = new TextView(activity);
-                    Lang.setText(textView, "← Return to Musicfy");
+                    Lang.setText(textView, "← Return to Musify");
                     textView.setTextSize(14.0f);
                     textView.setTextColor(-16777216);
                     textView.setTypeface(Typeface.DEFAULT, 1);
@@ -97,7 +97,7 @@ public final class ProtectedBrowser {
                     viewGroup.addView(textView, layoutParams);
                     set("returnToAppControl", textView);
                 }
-                Lang.describe(textView, "Return to Musicfy");
+                Lang.describe(textView, "Return to Musify");
                 textView.setMinHeight(dp(activity, 48));
                 textView.setElevation(dp(activity, 100));
                 textView.setEnabled(true);
@@ -129,7 +129,7 @@ public final class ProtectedBrowser {
                 sync();
             }
         } catch (Throwable thCaught) {
-            Log.w("SpotishitBrowser", "return control unavailable=" + thCaught.getClass().getSimpleName());
+            Log.w("MusifyBrowser", "return control unavailable=" + thCaught.getClass().getSimpleName());
         }
     }
 
@@ -210,7 +210,7 @@ public final class ProtectedBrowser {
                 desktop(field("geckoSession"));
             }
         } catch (Throwable thCaught) {
-            Log.w("SpotishitBrowser", "surface sync unavailable=" + thCaught.getClass().getSimpleName());
+            Log.w("MusifyBrowser", "surface sync unavailable=" + thCaught.getClass().getSimpleName());
         }
     }
 
@@ -244,11 +244,11 @@ public final class ProtectedBrowser {
                 return z2;
             } catch (Throwable thCaught) {
                 z = z2;
-                Log.w("SpotishitBrowser", "dismiss unavailable=" + thCaught.getClass().getSimpleName());
+                Log.w("MusifyBrowser", "dismiss unavailable=" + thCaught.getClass().getSimpleName());
                 return z;
             }
         } catch (Throwable error) {
-            Log.w("SpotishitBrowser", "dismiss unavailable=" + error.getClass().getSimpleName());
+            Log.w("MusifyBrowser", "dismiss unavailable=" + error.getClass().getSimpleName());
             return false;
         }
     }

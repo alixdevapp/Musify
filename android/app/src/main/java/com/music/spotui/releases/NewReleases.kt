@@ -71,14 +71,14 @@ data class ReleaseCheck(val checked: Int, val followed: Int, val found: List<Rel
  * every artist the account follows in one request, and announces the ones released in the last
  * [FEED_MAX_AGE_DAYS] days that were not announced before. The very first check announces only
  * releases from today and yesterday and notes the rest, so turning the feature on does not post
- * a backlog. Artists followed only inside Spotishit are not in that feed; a rotating group of
+ * a backlog. Artists followed only inside Musify are not in that feed; a rotating group of
  * them is checked through their discography, where the first check of an artist only records
  * their current releases. Each release is announced once.
  */
 object NewReleases {
 
     private const val TAG = "NewReleases"
-    private const val PREFS = "spotishit_releases"
+    private const val PREFS = "musify_releases"
     private const val KEY_ON = "on"
     private const val KEY_BASELINE = "baseline"
     private const val KEY_NOTIFIED = "notified"
@@ -88,9 +88,9 @@ object NewReleases {
     private const val KEY_FOLLOWED = "followed_count"
     private const val KEY_FEED_SEEDED = "feed_seeded"
 
-    const val CHANNEL_ID = "spotishit_new_releases"
+    const val CHANNEL_ID = "musify_new_releases"
     private const val JOB_ID = 0x5E1EA5
-    private const val GROUP = "spotishit.new_releases"
+    private const val GROUP = "musify.new_releases"
 
     /** Artists checked per background run. */
     const val ARTISTS_PER_RUN = 30
@@ -203,7 +203,7 @@ object NewReleases {
     }
 
     /**
-     * Reads the What's New feed and checks up to [budget] artists followed only in Spotishit,
+     * Reads the What's New feed and checks up to [budget] artists followed only in Musify,
      * starting where the last check stopped, and posts a notification for each new release. Safe
      * to call from any coroutine; one check runs at a time.
      */
@@ -244,7 +244,7 @@ object NewReleases {
                 store.edit().putBoolean(KEY_FEED_SEEDED, true).apply()
             }
 
-            // Artists followed in Spotishit and not on the account are not in the feed.
+            // Artists followed in Musify and not on the account are not in the feed.
             val local = localArtists(app, feed.orEmpty())
             val baseline = readBaseline(store.getString(KEY_BASELINE, null))
             val start = store.getInt(KEY_CURSOR, 0).coerceAtLeast(0)
@@ -305,7 +305,7 @@ object NewReleases {
         }
     }
 
-    /** Artists followed inside Spotishit whose releases are not already in the [feed]. */
+    /** Artists followed inside Musify whose releases are not already in the [feed]. */
     private fun localArtists(context: Context, feed: List<Release>): List<FollowedArtist> {
         val inFeed = feed.map { it.artistId }.toSet()
         return context.getSharedPreferences("FollowedArtists", Context.MODE_PRIVATE).all

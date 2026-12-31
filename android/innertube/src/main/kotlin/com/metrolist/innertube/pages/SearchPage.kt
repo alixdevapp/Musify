@@ -34,7 +34,7 @@ data class SearchResult(
 object SearchPage {
     private val VIEWS = Regex("^([0-9]+(?:\\.[0-9]+)?)([KMB]?) views?$")
 
-    /** Spotishit: the count of a row's "1.8B views", or null for any other text. */
+    /** Musify: the count of a row's "1.8B views", or null for any other text. */
     fun viewsOf(text: String?): Long? {
         val match = VIEWS.find(text?.replace(",", "").orEmpty()) ?: return null
         val unit = when (match.groupValues[2]) {

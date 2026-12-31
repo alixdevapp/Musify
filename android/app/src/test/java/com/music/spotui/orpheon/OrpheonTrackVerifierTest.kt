@@ -245,7 +245,7 @@ class OrpheonTrackVerifierTest {
         out.write(streamInfo)
         if (hasVorbis) {
             val vc = ByteArrayOutputStream()
-            val vendor = "spotishit".toByteArray(StandardCharsets.UTF_8)
+            val vendor = "musify".toByteArray(StandardCharsets.UTF_8)
             writeLeInt(vc, vendor.size)
             vc.write(vendor)
             writeLeInt(vc, 1)

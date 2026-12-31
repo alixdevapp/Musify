@@ -27,14 +27,14 @@ import javax.crypto.spec.SecretKeySpec
  * addresses; it does not download web addresses itself. Each cover address is carried in the
  * content address together with an HMAC-SHA256 tag made with a key that is created once per
  * installation and never leaves the app. The provider serves an address only when its tag
- * matches, so other apps can read the covers Spotishit handed out but cannot make it fetch or
+ * matches, so other apps can read the covers Musify handed out but cannot make it fetch or
  * open anything else.
  */
 object CarArtwork {
     /** The provider authority suffix; the authority is `<application id>.carart`. */
     private const val AUTHORITY_SUFFIX = ".carart"
     private const val PATH = "c"
-    private const val PREFS = "spotishit_car"
+    private const val PREFS = "musify_car"
     private const val KEY_SECRET = "art_key"
     private const val TAG_BYTES = 16
 

@@ -16,7 +16,7 @@ import android.content.SharedPreferences;
 import java.util.UUID;
 
 /**
- * Package-local bridge allowing the TV sync subsystem to export and restore Spotishit preferences,
+ * Package-local bridge allowing the TV sync subsystem to export and restore Musify preferences,
  * language selection, and optional playback account cookies without altering the public or frozen
  * API surface of [Backup], [Lang], or [PlaybackAccounts].
  */

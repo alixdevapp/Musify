@@ -40,7 +40,7 @@ import java.util.function.Supplier;
  */
 public final class WhatsNew {
     static final String VERSION = "2.3.0";
-    private static final String PREFS = "spotishit_whats_new";
+    private static final String PREFS = "musify_whats_new";
     private static final String SHOWN_VERSION = "shown_version";
     private static final String CHRISTMAS_DUE = "christmas_due";
 

@@ -19,7 +19,7 @@ import android.util.Log
 import com.music.spotui.orpheon.OrpheonAuthHost
 import com.music.spotui.plugin.api.sandbox.ExtensionStorage
 import com.music.spotui.plugin.host.discovery.DiscoveredPlugin
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.Lang
 import com.music.spotui.update.AppNotice
 import com.music.spotui.update.AppNoticeKind
@@ -45,7 +45,7 @@ import java.util.concurrent.ConcurrentHashMap
  * widget is only ever pressed by the listener.
  */
 object AutomaticChecks {
-    private const val TAG = "SpotishitCheck"
+    private const val TAG = "MusifyCheck"
 
     /** Shortest time between two checks the app starts on its own for one extension. */
     private const val QUIET_INTERVAL_MS = 10L * 60L * 1_000L
@@ -105,7 +105,7 @@ object AutomaticChecks {
      * button is then shown instead.
      */
     fun runDue(context: Context, installed: List<ExtensionListing>) {
-        val statuses = SpotishitPlugins.host?.bindingManager?.latestStatuses?.value ?: return
+        val statuses = MusifyPlugins.host?.bindingManager?.latestStatuses?.value ?: return
         for (listing in installed) {
             if (!listing.browserCheck || !listing.needsAction || !listing.enabled || listing.id in quietNow) continue
             if (statuses[listing.id] != null) runQuietly(context, listing.id)
@@ -161,7 +161,7 @@ object AutomaticChecks {
     }
 
     private fun pluginFor(extensionId: String): DiscoveredPlugin? {
-        val host = SpotishitPlugins.host ?: return null
+        val host = MusifyPlugins.host ?: return null
         val plugin = runCatching { host.catalog.findById(extensionId) }.getOrNull()
         return plugin?.takeIf { applies(it) }
     }
@@ -228,7 +228,7 @@ object AutomaticChecks {
     /** The page to open for [plugin]: its runtime address when it prepares one, else its fixed one. */
     private fun startUrlFor(plugin: DiscoveredPlugin): String? {
         if (plugin.signInRuntimeUrl) {
-            val host = SpotishitPlugins.host
+            val host = MusifyPlugins.host
             val runtime = host?.let { h ->
                 runCatching {
                     h.bundleRepository.storageBrokerFor(plugin.pluginId)
@@ -298,7 +298,7 @@ object AutomaticChecks {
 
     /** Passes the check's result to the extension the way the sign-in window does. */
     private fun hand(id: String, doneUrl: String, cookies: String?, userAgent: String?) {
-        val host = SpotishitPlugins.host ?: return
+        val host = MusifyPlugins.host ?: return
         scope.launch {
             runCatching {
                 val broker = host.bundleRepository.storageBrokerFor(id)

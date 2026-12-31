@@ -19,7 +19,7 @@ import com.music.spotui.data.entity.SongsModel
 import com.music.spotui.plugin.host.PluginHost
 import com.music.spotui.plugin.host.media.HostIntroCache
 import com.music.spotui.plugin.host.registry.ProviderCapability
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.PlaybackQueue
 import com.music.spotui.stream.PluginRoutes
 import java.io.File
@@ -33,7 +33,7 @@ import kotlinx.coroutines.flow.asStateFlow
  * [initialize] imports any package waiting in the inbox folders, then starts every enabled
  * extension and registers one [OrpheonProvider] per enabled source extension with the plugin host. [refresh] repeats that step after
  * an install, removal or enable change. The registered providers participate directly in
- * Spotishit's Extensions screen, Play/Download order, prefetch/intro caching, and track
+ * Musify's Extensions screen, Play/Download order, prefetch/intro caching, and track
  * verification.
  */
 object OrpheonRuntime {
@@ -316,7 +316,7 @@ object OrpheonRuntime {
 
     /** Loads a package that was just installed or updated. Songs its earlier version did not have are asked for again. */
     private fun installed(pkg: OrpheonPackage) {
-        SpotishitPlugins.host?.dispatcher?.forgetTrackMisses("$PROVIDER_PREFIX${pkg.manifest.id}")
+        MusifyPlugins.host?.dispatcher?.forgetTrackMisses("$PROVIDER_PREFIX${pkg.manifest.id}")
         refresh()
     }
 

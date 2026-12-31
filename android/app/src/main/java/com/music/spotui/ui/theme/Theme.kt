@@ -94,7 +94,7 @@ private fun themeScheme(): ColorScheme = darkColorScheme(
 internal fun tightened(spacing: TextUnit): TextUnit = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 0.sp else spacing
 
 /**
- * Applies the Spotishit dark theme, Look shapes and typography, transparent
+ * Applies the Musify dark theme, Look shapes and typography, transparent
  * system bars, and default interface font styling to [content].
  */
 @Composable

@@ -58,8 +58,8 @@ public final class ThemeStore {
     /** Name of the black and green palette, which the Customize editor offers first. */
     public static final String OG_SPOTIFY = "OG Spotify";
 
-    /** The palette a new install starts with, in the colours of the Musicfy logo. */
-    public static final String DEFAULT_NAME = "Musicfy";
+    /** The palette a new install starts with, in the colours of the Musify logo. */
+    public static final String DEFAULT_NAME = "Musify";
 
     public static final String DEFAULT_PALETTE =
             "140F1A 1E1727 2A2036 392C48 FFF2F0 BCA8C0 FF7D61 52405F FF5C8D D4C2D6";
@@ -84,7 +84,7 @@ public final class ThemeStore {
     /** The names of the palettes that come with the app, in the order of {@link #PALETTES}. */
     public static final String[] NAMES = {
         "Teal",
-        "Musicfy",
+        "Musify",
         "Midnight Iris",
         "Forest Glass",
         "Warm Vinyl",
@@ -151,7 +151,7 @@ public final class ThemeStore {
     };
 
     /** Type tag written into theme files. */
-    public static final String FILE_FORMAT = "spotishit-theme";
+    public static final String FILE_FORMAT = "musify-theme";
 
     private static final String IMPORTED = "Imported theme";
     private static final int LONGEST_NAME = 40;
@@ -182,7 +182,7 @@ public final class ThemeStore {
     // ---- The palette in use ----
 
     public static SharedPreferences prefs(Context c) {
-        return c.getSharedPreferences("spotishit_themes", 0);
+        return c.getSharedPreferences("musify_themes", 0);
     }
 
     /** Reads the saved palette and draws the app again when its colours changed. */
@@ -586,7 +586,7 @@ public final class ThemeStore {
 
     // ---- Themes to share ----
 
-    /** A theme as a small JSON document that other Spotishit installs can open. */
+    /** A theme as a small JSON document that other Musify installs can open. */
     public static String file(String name, int[] colors) {
         try {
             JSONArray list = new JSONArray();
@@ -639,7 +639,7 @@ public final class ThemeStore {
         } catch (Exception ignored) {
             // Text that is no JSON document is no theme either.
         }
-        throw new IllegalArgumentException("That file isn't a Musicfy theme");
+        throw new IllegalArgumentException("That file isn't a Musify theme");
     }
 
     private static void setName(String[] holder, String name) {
@@ -649,7 +649,7 @@ public final class ThemeStore {
     /** A theme as text that can be sent in a message. */
     public static String share(String name, int[] colors) {
         String quoted = name.replace('"', '\'');
-        return "Musicfy theme \"" + quoted + "\"\n" + join(colors, "#%06X");
+        return "Musify theme \"" + quoted + "\"\n" + join(colors, "#%06X");
     }
 
     /** The name in a text of {@link #share}. */

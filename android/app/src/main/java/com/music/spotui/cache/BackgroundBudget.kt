@@ -59,7 +59,7 @@ object BackgroundBudget {
         /** The heat level from [ThermalGuard], [ThermalGuard.NONE] when the phone is cool. */
         val heat: Int = ThermalGuard.NONE,
         /**
-         * True when the listener chose Battery saver or Extreme in Spotishit's settings
+         * True when the listener chose Battery saver or Extreme in Musify's settings
          * ([com.music.spotui.power.PowerMode]); caching for what is on screen then waits for a tap.
          */
         val appSaver: Boolean = false,
@@ -207,7 +207,7 @@ object BackgroundBudget {
             screenOn = runCatching { power?.isInteractive }.getOrNull() ?: true,
             unmetered = !metered,
             powerSave = runCatching { power?.isPowerSaveMode }.getOrNull() ?: false,
-            // Android's Data Saver, Spotishit's own Data saver on a metered connection, and Offline mode.
+            // Android's Data Saver, Musify's own Data saver on a metered connection, and Offline mode.
             dataSaver = (metered && (dataSaver || com.music.spotui.net.DataMode.mode() == com.music.spotui.net.DataMode.SAVER)) ||
                 com.music.spotui.net.DataMode.offlineNow(),
             charging = runCatching { battery?.isCharging }.getOrNull() ?: false,

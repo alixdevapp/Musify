@@ -36,8 +36,8 @@ class RefusedByMediaServer(message: String?) : java.io.IOException(message ?: "T
  * helps, the network is remembered in [families]; if not, it is left as it was for half an hour.
  */
 object YouTubeNetwork : Dns {
-    private const val TAG = "SpotishitYouTube"
-    private const val PREFS = "spotishit_youtube_network"
+    private const val TAG = "MusifyYouTube"
+    private const val PREFS = "musify_youtube_network"
     private const val KEY_IPV4 = "ipv4"
     private val HOSTS = listOf("googlevideo.com", "youtube.com", "youtubei.googleapis.com", "youtube-nocookie.com")
 

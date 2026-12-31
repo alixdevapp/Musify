@@ -67,7 +67,7 @@ final class StandbyDirect {
         if (stateCurrent == null) {
             throw new IllegalStateException("Spotify playback authentication is not ready");
         }
-        DefaultHttpDataSource.Factory httpFactory = new DefaultHttpDataSource.Factory().setUserAgent("Musicfy Media3").setConnectTimeoutMs(8000).setReadTimeoutMs(8000);
+        DefaultHttpDataSource.Factory httpFactory = new DefaultHttpDataSource.Factory().setUserAgent("Musify Media3").setConnectTimeoutMs(8000).setReadTimeoutMs(8000);
         HttpMediaDrmCallback httpMediaDrmCallback = new HttpMediaDrmCallback("https://spclient.wg.spotify.com/widevine-license/v1/audio/license", true, httpFactory);
         httpMediaDrmCallback.setKeyRequestProperty("Authorization", "Bearer " + stateCurrent.bearer);
         httpMediaDrmCallback.setKeyRequestProperty("client-token", stateCurrent.clientToken);
@@ -83,7 +83,7 @@ final class StandbyDirect {
                 StandbyDirect.lambda$prepare$0((String) obj4);
             }
         }, audit).build(httpMediaDrmCallback);
-        MediaItem mediaItemBuild = ((MediaItem) obj2).buildUpon().setCustomCacheKey("spotishit-protected:" + String.valueOf(PlaybackReflect.field(obj3, "assetId"))).setDrmConfiguration(new MediaItem.DrmConfiguration.Builder(C.WIDEVINE_UUID).setLicenseUri("https://spclient.wg.spotify.com/widevine-license/v1/audio/license").setForceDefaultLicenseUri(true).setPlayClearContentWithoutKey(false).build()).build();
+        MediaItem mediaItemBuild = ((MediaItem) obj2).buildUpon().setCustomCacheKey("musify-protected:" + String.valueOf(PlaybackReflect.field(obj3, "assetId"))).setDrmConfiguration(new MediaItem.DrmConfiguration.Builder(C.WIDEVINE_UUID).setLicenseUri("https://spclient.wg.spotify.com/widevine-license/v1/audio/license").setForceDefaultLicenseUri(true).setPlayClearContentWithoutKey(false).build()).build();
         DataSource.Factory upstream = httpFactory;
         if (Boolean.TRUE.equals(PlaybackReflect.stat("com.music.spotui.data.preferences.SettingsPrefKt", "isSpotifyPlaybackCacheEnabled", new Object[]{context}))) {
             upstream = ((CacheDataSource.Factory) PlaybackReflect.call(PlaybackReflect.owner("com.music.spotui.di.SongPlayer"), "cacheDataSourceFactory", new Object[]{context})).setUpstreamDataSourceFactory(httpFactory);

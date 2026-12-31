@@ -88,7 +88,7 @@ internal class DriveWish(
  * ([DriveSongs.takes]).
  */
 internal object DriveDownloads : DownloadPlace {
-    private const val TAG = "SpotishitDrive"
+    private const val TAG = "MusifyDrive"
 
     /** What [put] says when Drive takes no more songs: the account is full, or what songs may use of it is. */
     const val FULL = "Google Drive is full"
@@ -377,7 +377,7 @@ internal object DriveDownloads : DownloadPlace {
      * The sizes of the songs that were larger than usual and found no room once they had been fetched,
      * so that they are not fetched again before there is room for them.
      */
-    private fun sizes(context: Context) = context.getSharedPreferences("spotishit_drive_sizes", Context.MODE_PRIVATE)
+    private fun sizes(context: Context) = context.getSharedPreferences("musify_drive_sizes", Context.MODE_PRIVATE)
     private fun sizeKey(song: SongsModel, tier: String) = "${song.spotifyTrackId} $tier"
 
     /** Waits until the phone is connected, for as long as the sources of a song do. */

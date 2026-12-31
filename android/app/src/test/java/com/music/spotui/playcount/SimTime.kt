@@ -54,7 +54,7 @@ internal class SimTime : MainThread {
     }
 }
 
-/** A song of the simulated catalogue. Spotify's recording and the one Spotishit plays can differ in length. */
+/** A song of the simulated catalogue. Spotify's recording and the one Musify plays can differ in length. */
 internal class SimSong(val id: String, val pageMs: Long, val localMs: Long, val kind: Kind) {
     enum class Kind { TRACK, FILE, EPISODE }
 

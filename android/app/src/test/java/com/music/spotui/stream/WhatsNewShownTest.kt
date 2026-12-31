@@ -42,7 +42,7 @@ import org.robolectric.util.ReflectionHelpers
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class WhatsNewShownTest {
-    private val language = RuntimeEnvironment.getApplication().getSharedPreferences("spotishit_language", 0)
+    private val language = RuntimeEnvironment.getApplication().getSharedPreferences("musify_language", 0)
 
     @Before
     fun chooseLanguage() {

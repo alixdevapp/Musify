@@ -341,13 +341,6 @@ private fun WelcomeBody(compact: Boolean, onStart: () -> Unit) {
             onClick = onStart,
             modifier = Modifier.riseIn(1_450, 34.dp),
         )
-        Spacer(Modifier.height(if (compact) 16.dp else 26.dp))
-        Text(
-            text = Lang.t("Based on Spotishit by O.B.L."),
-            color = BrandFaint,
-            fontSize = 12.sp,
-            modifier = Modifier.riseIn(1_650),
-        )
         Spacer(Modifier.height(18.dp))
     }
     BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 28.dp)) {
@@ -390,12 +383,12 @@ private fun WelcomeWords(compact: Boolean) {
 }
 
 /**
- * "Spotishit" in large type; each letter drops in a little after the one before it. The letters stand
+ * "Musify" in large type; each letter drops in a little after the one before it. The letters stand
  * from left to right also on a phone whose language is written the other way.
  */
 @Composable
 internal fun Wordmark(startDelayMs: Int) {
-    val letters = "Musicfy"
+    val letters = "Musify"
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row {
             letters.forEachIndexed { index, char ->
@@ -469,7 +462,7 @@ private fun LanguageBody(headingInList: Boolean, onChosen: (String) -> Unit) {
         val heading: @Composable () -> Unit = {
             StepHeading(
                 title = Lang.t("Choose your language"),
-                subtitle = Lang.t("Musicfy and the music it shows will use this language. You can change it any time in Settings."),
+                subtitle = Lang.t("Musify and the music it shows will use this language. You can change it any time in Settings."),
             )
         }
         Spacer(Modifier.height(10.dp))

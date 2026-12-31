@@ -39,17 +39,17 @@ import java.util.concurrent.TimeUnit
  * Undo, which returns to where the skip started. Segments are used only when the recording they
  * were marked on has the same length as the audio that plays (within
  * [SponsorSegments.DURATION_TOLERANCE_MS]); for audio from the show's public feed the marked length
- * must be known. Answers are kept on this device (`spotishit_sponsor_segments`) so an episode is
- * not asked for again on every play. Settings are stored in `spotishit_sponsor_skip`.
+ * must be known. Answers are kept on this device (`musify_sponsor_segments`) so an episode is
+ * not asked for again on every play. Settings are stored in `musify_sponsor_skip`.
  *
  * Adapted from Revera's `podcast/SponsorSkip.kt` and `SponsorBlockPref.kt` (caruno-git/Revera,
  * GPL-3.0).
  */
 object SponsorSkip {
-    private const val TAG = "SpotishitSponsor"
+    private const val TAG = "MusifySponsor"
     private const val HOST = "sponsor.ajay.app"
-    private const val PREFS = "spotishit_sponsor_skip"
-    private const val CACHE_PREFS = "spotishit_sponsor_segments"
+    private const val PREFS = "musify_sponsor_skip"
+    private const val CACHE_PREFS = "musify_sponsor_segments"
     private const val KEY_ON = "on"
 
     /** Between checks while a segment is near. */
@@ -74,7 +74,7 @@ object SponsorSkip {
     private const val NOTICE_MS = 5_000L
 
     private val main = Handler(Looper.getMainLooper())
-    private val io = Workers.single("SpotishitSponsor")
+    private val io = Workers.single("MusifySponsor")
     private val memory = ConcurrentHashMap<String, List<SponsorSegments.Segment>>()
     private val failedAt = ConcurrentHashMap<String, Long>()
     private val pending = ConcurrentHashMap.newKeySet<String>()
@@ -279,7 +279,7 @@ object SponsorSkip {
             .addQueryParameter("categories", categories)
             .addQueryParameter("actionTypes", "[\"skip\"]")
             .build()
-        val request = Request.Builder().url(url).header("X-CLIENT-NAME", "Musicfy").build()
+        val request = Request.Builder().url(url).header("X-CLIENT-NAME", "Musify").build()
         return client.newCall(request).execute().use { response ->
             when {
                 // No segments for any id with that prefix.

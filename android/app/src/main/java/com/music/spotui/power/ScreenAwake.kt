@@ -20,7 +20,7 @@ import com.music.spotui.lyrics.ForegroundTrim
  *
  * The display is the largest power draw of a phone left open on the lyrics. While charging it
  * stays on as chosen. Otherwise it is released while Android's battery saver, a low battery or
- * Spotishit's Battery saver is on, and, when [PowerMode.idleScreenSleeps] is on, after
+ * Musify's Battery saver is on, and, when [PowerMode.idleScreenSleeps] is on, after
  * [IDLE_LIMIT_MS] without a touch; the display then turns off after Android's own screen timeout.
  * A touch keeps it on again. "Always" in the lyrics settings is not limited.
  */

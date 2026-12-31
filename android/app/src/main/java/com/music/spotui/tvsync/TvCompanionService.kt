@@ -30,8 +30,8 @@ import com.music.spotui.R
 import com.music.spotui.stream.Lang
 
 /**
- * Optional low-priority foreground service on Spotishit Mobile that keeps [PhoneCompanionServer]
- * reachable over Wi-Fi so a paired Spotishit TV can stream the phone's downloaded tracks even
+ * Optional low-priority foreground service on Musify Mobile that keeps [PhoneCompanionServer]
+ * reachable over Wi-Fi so a paired Musify TV can stream the phone's downloaded tracks even
  * while the phone screen is turned off.
  */
 class TvCompanionService : Service() {
@@ -85,7 +85,7 @@ class TvCompanionService : Service() {
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val channel = NotificationChannel(
             CHANNEL_ID,
-            Lang.t("Musicfy TV Companion"),
+            Lang.t("Musify TV Companion"),
             NotificationManager.IMPORTANCE_LOW,
         ).apply {
             description = Lang.t("Keeps local Wi-Fi sync and phone download streaming available for paired TVs.")
@@ -106,7 +106,7 @@ class TvCompanionService : Service() {
         }
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_devices)
-            .setContentTitle(Lang.t("Musicfy TV Companion"))
+            .setContentTitle(Lang.t("Musify TV Companion"))
             .setContentText(subtitle)
             .setOngoing(true)
             .setSilent(true)
@@ -115,8 +115,8 @@ class TvCompanionService : Service() {
     }
 
     companion object {
-        private const val TAG = "SpotishitTvCompanion"
-        private const val CHANNEL_ID = "spotishit_tv_companion"
+        private const val TAG = "MusifyTvCompanion"
+        private const val CHANNEL_ID = "musify_tv_companion"
         private const val NOTIFICATION_ID = 0x5456
         private const val ACTION_STOP = "com.music.spotui.tvsync.STOP_COMPANION"
 

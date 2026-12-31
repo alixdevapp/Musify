@@ -285,7 +285,7 @@ internal class PlayerOffload(private val scope: CoroutineScope) {
                 val current = target.trackSelectionParameters.audioOffloadPreferences
                 if (current != desired) {
                     Log.i(
-                        "SpotishitAudio",
+                        "MusifyAudio",
                         "audio offload allowed=$enableOffload player=${System.identityHashCode(target)} " +
                             "standby=$standby promoting=$promoting held=$held chipPlays=$chipPlays " +
                             "video=$videoSound bitPerfect=$bitPerfect direct=$directOwned fx=$soundFxActive " +

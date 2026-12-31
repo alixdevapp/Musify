@@ -40,7 +40,7 @@ class RetagBackupTest {
 
     @Test
     fun copiesStayWhileAnEntryNeedsAttention() {
-        context.getSharedPreferences("spotishit_music_folder", 0).edit().putString("${MusicFolder.JOURNAL}/music/song.flac", "unreadable").commit()
+        context.getSharedPreferences("musify_music_folder", 0).edit().putString("${MusicFolder.JOURNAL}/music/song.flac", "unreadable").commit()
         MusicFolder.recoverRetags(context)
         assertTrue(backup.exists())
     }

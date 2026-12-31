@@ -23,7 +23,7 @@ import com.music.spotui.update.AppNoticeKind;
 
 /**
  * Settings > Account > New releases: the switch for new-release notifications, a hint when the
- * system blocks Spotishit's notifications, and a manual check with the result of the last one.
+ * system blocks Musify's notifications, and a manual check with the result of the last one.
  */
 final class NewReleaseSettings {
     private NewReleaseSettings() { }
@@ -54,7 +54,7 @@ final class NewReleaseSettings {
                     });
             if (on && !NewReleases.canNotify(c)) {
                 SettingsRows.navRow(c, content, SoundIcons.INFO, "Allow notifications",
-                        "Notifications are off for Musicfy. Tap to turn them on.", () -> openNotificationSettings(c));
+                        "Notifications are off for Musify. Tap to turn them on.", () -> openNotificationSettings(c));
             }
 
             SettingsRows.group(c, content, "Checking");
@@ -69,8 +69,8 @@ final class NewReleaseSettings {
                     redo.run();
                 });
             });
-            SettingsRows.hint(c, content, "Musicfy reads your What's New feed about every six hours and tells you once about each new release. "
-                    + "Artists you follow in Musicfy count too.");
+            SettingsRows.hint(c, content, "Musify reads your What's New feed about every six hours and tells you once about each new release. "
+                    + "Artists you follow in Musify count too.");
         });
     }
 

@@ -48,7 +48,7 @@ import com.music.spotui.plugin.host.PluginHostResult
 import com.music.spotui.plugin.host.registry.BuiltInProvider
 import com.music.spotui.plugin.host.registry.ProviderCapability
 import com.music.spotui.plugin.host.registry.ProviderDefaults
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.tvsync.PairedPhone
 import com.music.spotui.tvsync.PairedTv
 import com.music.spotui.tvsync.PhoneCompanionServer
@@ -225,7 +225,7 @@ class DownloadFolderTest {
                 val source = PhoneLanDataSource(confirmed)
                 val got = java.io.ByteArrayOutputStream()
                 try {
-                    source.open(DataSpec(Uri.parse("spotishit-phone://song"), from, length))
+                    source.open(DataSpec(Uri.parse("musify-phone://song"), from, length))
                     val buffer = ByteArray(8_192)
                     while (true) {
                         val n = source.read(buffer, 0, buffer.size)
@@ -290,7 +290,7 @@ class DownloadFolderTest {
         setDownloadQuality(context, StreamQuality.LOSSLESS)
         val source = LosslessSource(songs.size)
         val host = PluginHost(context, builtInProviders = listOf(source))
-        ReflectionHelpers.setField(SpotishitPlugins, "started", host)
+        ReflectionHelpers.setField(MusifyPlugins, "started", host)
         ProviderBridge.install(PluginProviderBridge(host))
         try {
             var ended = 0
@@ -306,7 +306,7 @@ class DownloadFolderTest {
             assertNull("its row shows no mark", com.music.spotui.downloads.DownloadActivity.row(removed.url).value)
         } finally {
             ProviderBridge.install(null)
-            ReflectionHelpers.setField(SpotishitPlugins, "started", null)
+            ReflectionHelpers.setField(MusifyPlugins, "started", null)
             host.close()
             setDownloadQuality(context, StreamQuality.HIGH)
         }

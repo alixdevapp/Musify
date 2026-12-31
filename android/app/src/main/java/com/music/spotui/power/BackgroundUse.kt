@@ -39,7 +39,7 @@ import com.music.spotui.stream.Lang
  * refused; switching it off and on there sets both alike.
  */
 object BackgroundUse {
-    private const val PREFERENCES = "spotishit_background_use"
+    private const val PREFERENCES = "musify_background_use"
     private const val KEY_ASKED = "asked"
     private const val KEY_DISMISSED = "dismissed"
     private const val CHANNEL_ID = "background_use"

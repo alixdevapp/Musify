@@ -20,7 +20,7 @@ import android.app.Application;
 import android.os.Looper;
 import android.os.Message;
 
-import com.music.spotui.plugins.SpotishitPlugins;
+import com.music.spotui.plugins.MusifyPlugins;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -70,7 +70,7 @@ public class BackgroundMemoryPauseTest {
     public void playPressedJustBeforeTheExtensionWindowEndsEndsThePause() {
         wantsToPlay = false;
         BackgroundMemory.track("pause-a");
-        idleFor(SpotishitPlugins.PAUSED_IDLE_AFTER_MS - 100L);
+        idleFor(MusifyPlugins.PAUSED_IDLE_AFTER_MS - 100L);
         assertTrue(BackgroundMemory.hiddenPauseMs() > 0L);
         // Play is pressed; the next two-second sample has not run yet when the window ends.
         wantsToPlay = true;

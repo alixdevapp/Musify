@@ -23,7 +23,7 @@ import kotlinx.serialization.json.Json
 
 /** The parts of a restored backup that wait for the app to start again (`no_backup/drive-restore`). */
 internal object DriveRestore {
-    private const val TAG = "SpotishitDrive"
+    private const val TAG = "MusifyDrive"
 
     /** How often an extension that could not be installed is tried. The store may not have it any more. */
     private const val TRIES = 3

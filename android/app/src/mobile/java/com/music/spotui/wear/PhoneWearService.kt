@@ -16,7 +16,7 @@ import com.google.android.gms.wearable.WearableListenerService
 import com.music.spotui.wear.shared.WearProtocol
 
 /**
- * Receives the Spotishit watch app's commands, requests and audio channels, also when the phone
+ * Receives the Musify watch app's commands, requests and audio channels, also when the phone
  * app was not running, and hands them to [WearBridge].
  */
 class PhoneWearService : WearableListenerService() {

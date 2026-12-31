@@ -31,15 +31,15 @@ import com.music.spotui.ui.components.SaveSheet
 /** Builds the session's own buttons and names the commands they send. */
 @OptIn(UnstableApi::class)
 internal object SessionButtons {
-    const val ACTION_LIKE = "app.musicfy.player.LIKE"
-    const val ACTION_SHUFFLE = "app.musicfy.player.SHUFFLE"
-    const val ACTION_SMART_SHUFFLE = "app.musicfy.player.SMART_SHUFFLE"
+    const val ACTION_LIKE = "app.musify.player.LIKE"
+    const val ACTION_SHUFFLE = "app.musify.player.SHUFFLE"
+    const val ACTION_SMART_SHUFFLE = "app.musify.player.SMART_SHUFFLE"
     /** Car button: steps Repeat through off, list and track. */
-    const val ACTION_REPEAT = "app.musicfy.player.REPEAT"
+    const val ACTION_REPEAT = "app.musify.player.REPEAT"
     /** Car button: starts a song radio station after the current song. */
-    const val ACTION_RADIO = "app.musicfy.player.RADIO"
+    const val ACTION_RADIO = "app.musify.player.RADIO"
     /** Car button: steps Shuffle through off, shuffle and Smart Shuffle. */
-    const val ACTION_CAR_SHUFFLE = "app.musicfy.player.CAR_SHUFFLE"
+    const val ACTION_CAR_SHUFFLE = "app.musify.player.CAR_SHUFFLE"
 
     /** The like and shuffle actions shown on the notification, lock screen and connected watches. */
     fun phone(context: Context, song: SongsModel?, liked: Boolean): List<CommandButton> {
@@ -97,7 +97,7 @@ internal object SessionButtons {
      */
     fun car(song: SongsModel?, liked: Boolean, repeat: TrackRepeat, radioOn: Boolean): List<CommandButton> {
         val like = CommandButton.Builder(if (liked) CommandButton.ICON_HEART_FILLED else CommandButton.ICON_HEART_UNFILLED)
-            .setCustomIconResId(if (liked) R.drawable.spotishit_np_added else R.drawable.spotishit_np_add)
+            .setCustomIconResId(if (liked) R.drawable.musify_np_added else R.drawable.musify_np_add)
             .setDisplayName(if (liked) Lang.t("Remove from Liked Songs") else Lang.t("Add to Liked Songs"))
             .setSessionCommand(SessionCommand(ACTION_LIKE, Bundle.EMPTY))
             .setSlots(CommandButton.SLOT_BACK_SECONDARY, CommandButton.SLOT_OVERFLOW)
@@ -114,7 +114,7 @@ internal object SessionButtons {
                 when (mode) {
                     SpotifyShuffleMode.SHUFFLE -> R.drawable.car_btn_shuffle_on
                     SpotifyShuffleMode.SMART_SHUFFLE -> R.drawable.car_btn_smart_shuffle_on
-                    else -> R.drawable.spotishit_np_shuffle
+                    else -> R.drawable.musify_np_shuffle
                 },
             )
             .setDisplayName(

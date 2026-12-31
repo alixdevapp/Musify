@@ -109,7 +109,7 @@ object DownloadSources {
         val label: String get() = "$name · $format" + (checkLabel?.let { " · $it" } ?: "")
     }
 
-    private const val TAG = "SpotishitDownloads"
+    private const val TAG = "MusifyDownloads"
     private const val FILE = "downloads/sources.json"
 
     /**
@@ -117,9 +117,9 @@ object DownloadSources {
      * verify a file made from a lossy one; they are cleared when read and the files are checked again.
      */
     private const val VERSION = 2
-    private val writer = Workers.single("Spotishit-download-sources")
+    private val writer = Workers.single("Musify-download-sources")
     /** Runs the spectrum check on saved FLAC files one at a time, at low priority. */
-    private val checker = Workers.background("Spotishit-download-check")
+    private val checker = Workers.background("Musify-download-check")
     private val lock = Any()
     @Volatile private var loaded: MutableMap<String, Source>? = null
 

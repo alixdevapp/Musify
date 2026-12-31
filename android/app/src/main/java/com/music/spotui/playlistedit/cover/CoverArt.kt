@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit
  * artwork, and the colours taken from that artwork for the Background tool.
  */
 internal object CoverArt {
-    private const val TAG = "SpotishitCoverArt"
+    private const val TAG = "MusifyCoverArt"
 
     /** The longest side a placed picture is kept at, in pixels. */
     const val MAX_SIDE = 1400

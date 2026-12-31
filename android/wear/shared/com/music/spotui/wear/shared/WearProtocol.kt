@@ -23,17 +23,17 @@ package com.music.spotui.wear.shared
  *   requested byte range.
  */
 object WearProtocol {
-    const val NOW_PATH = "/spotishit/now"
-    const val COMMAND_PATH = "/spotishit/command"
-    const val REQUEST_PATH = "/spotishit/request"
-    const val REPLY_PATH = "/spotishit/reply"
-    const val STREAM_PATH = "/spotishit/stream"
+    const val NOW_PATH = "/musify/now"
+    const val COMMAND_PATH = "/musify/command"
+    const val REQUEST_PATH = "/musify/request"
+    const val REPLY_PATH = "/musify/reply"
+    const val STREAM_PATH = "/musify/stream"
 
     /** Capability the phone app declares in res/values/wear.xml, so the watch finds it. */
-    const val PHONE_CAPABILITY = "spotishit_phone"
+    const val PHONE_CAPABILITY = "musify_phone"
 
     /** Capability the watch app declares, so the phone knows a watch app is installed. */
-    const val WATCH_CAPABILITY = "spotishit_watch"
+    const val WATCH_CAPABILITY = "musify_watch"
 
     /** Fields of the now-playing data item. */
     object Now {

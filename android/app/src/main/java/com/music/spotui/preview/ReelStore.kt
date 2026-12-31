@@ -73,7 +73,7 @@ class ReelStore(context: Context) {
                 target.delete()
                 temp.renameTo(target)
             }
-        }.onFailure { Log.w("SpotishitReel", "could not save $name: ${it.message}") }
+        }.onFailure { Log.w("MusifyReel", "could not save $name: ${it.message}") }
     }
 
     companion object {

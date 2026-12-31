@@ -12,7 +12,7 @@ package com.music.spotui.downloads
 
 import android.content.Context
 import com.music.spotui.plugin.host.PluginHost
-import com.music.spotui.plugins.SpotishitPlugins
+import com.music.spotui.plugins.MusifyPlugins
 import com.music.spotui.stream.DownloadRules
 
 /**
@@ -23,7 +23,7 @@ import com.music.spotui.stream.DownloadRules
  * for 15 minutes. Playback is not affected. Off by default.
  */
 object DownloadPatience {
-    private const val PREFS = "spotishit_downloads"
+    private const val PREFS = "musify_downloads"
     private const val KEY = "wait_for_slow_extensions"
 
     /** True when downloads wait for slow extensions. */
@@ -35,7 +35,7 @@ object DownloadPatience {
     @JvmStatic
     fun set(context: Context, on: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY, on).apply()
-        apply(context, SpotishitPlugins.host)
+        apply(context, MusifyPlugins.host)
     }
 
     /** Applies the saved setting to the download limits and to [host]'s dispatcher. */

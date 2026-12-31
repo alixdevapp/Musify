@@ -31,7 +31,7 @@ import org.json.JSONObject
  * widgets update exactly when the next word, part or line starts rather than on a fixed timer.
  */
 internal object WidgetLyrics {
-    private const val TAG = "SpotishitWidgets"
+    private const val TAG = "MusifyWidgets"
 
     /**
      * A line or part is chosen this long before its start. The new line is shown at once (only

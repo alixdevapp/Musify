@@ -43,12 +43,12 @@ final class PlaybackLoginPage {
     }
     static String script(String css, String primary) {
         return "(() => {\"use strict\";if(location.protocol!==\"https:\"||location.hostname!==\"accounts.spotify.com\")return;"
-                + "const paint=()=>{let style=document.getElementById(\"spotishit-playback-login-style\");if(!style){style=document.createElement(\"style\");style.id=\"spotishit-playback-login-style\";(document.head||document.documentElement).appendChild(style);}style.textContent="
+                + "const paint=()=>{let style=document.getElementById(\"musify-playback-login-style\");if(!style){style=document.createElement(\"style\");style.id=\"musify-playback-login-style\";(document.head||document.documentElement).appendChild(style);}style.textContent="
                 + JSONObject.quote(css) + ";};paint();" + primary
-                + "const label=()=>{const card=document.getElementById(\"spotishit-onboarding\");if(!card)return;"
-                + "card.setAttribute(\"aria-label\",\"Musicfy playback account sign-in\");"
+                + "const label=()=>{const card=document.getElementById(\"musify-onboarding\");if(!card)return;"
+                + "card.setAttribute(\"aria-label\",\"Musify playback account sign-in\");"
                 + "const heading=card.querySelector(\"h1\");if(heading)heading.textContent=\"Connect your playback account\";"
-                + "const copy=card.querySelector(\".spotishit-onboarding__copy > p:last-child\");if(copy)copy.textContent=\"Sign in below for playback and downloads. Your primary account keeps your library and playlists. Your password stays on Spotify’s sign-in page.\";};"
+                + "const copy=card.querySelector(\".musify-onboarding__copy > p:last-child\");if(copy)copy.textContent=\"Sign in below for playback and downloads. Your primary account keeps your library and playlists. Your password stays on Spotify’s sign-in page.\";};"
                 + "if(document.readyState===\"loading\"){document.addEventListener(\"DOMContentLoaded\",()=>{paint();label();},{once:true});}else{label();}})();";
     }
     private static String read(Context context, String file) throws Exception {

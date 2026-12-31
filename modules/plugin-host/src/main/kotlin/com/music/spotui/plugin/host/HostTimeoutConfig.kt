@@ -12,7 +12,7 @@ package com.music.spotui.plugin.host
 
 /**
  * Per-operation IPC timeout budgets and binding lifecycle defaults matching
- * Section 7.2 of the Spotishit plugin architecture specification.
+ * Section 7.2 of the Musify plugin architecture specification.
  */
 data class HostTimeoutConfig(
     val bindConnectTimeoutMs: Long = DEFAULT_BIND_CONNECT_MS,

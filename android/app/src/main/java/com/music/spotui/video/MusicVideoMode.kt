@@ -66,7 +66,7 @@ import org.json.JSONObject
  * song: the next song plays as audio again.
  */
 object MusicVideoMode {
-    private const val TAG = "SpotishitVideo"
+    private const val TAG = "MusifyVideo"
 
     /** How long the video's streams may take to be found. */
     private const val RESOLVE_TIMEOUT_MS = 25_000L

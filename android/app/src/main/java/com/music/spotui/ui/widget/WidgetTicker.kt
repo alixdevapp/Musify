@@ -34,7 +34,7 @@ import kotlin.math.min
  * on and widgets are placed. Main thread only.
  */
 internal object WidgetTicker {
-    private const val TAG = "SpotishitWidgets"
+    private const val TAG = "MusifyWidgets"
 
     /** How often the ticker compares the widgets with the live state while nothing else needs it. */
     private const val WATCH_MS = 1_500L
@@ -63,11 +63,11 @@ internal object WidgetTicker {
      */
     private val tick = object : Runnable {
         override fun run() {
-            val app = SpotishitWidgets.appContext ?: return
+            val app = MusifyWidgets.appContext ?: return
             if (!tickerRunning) return
             WidgetPlayback.capture()
-            SpotishitWidgets.ensureLyrics(app)
-            SpotishitWidgets.check(app)
+            MusifyWidgets.ensureLyrics(app)
+            MusifyWidgets.check(app)
             val playing = WidgetPlayback.live?.playing ?: WidgetState.prefs(app).getBoolean(WidgetState.KEY_PLAYING, false)
             if (tickDueAt > 0L && Log.isLoggable(TAG, Log.DEBUG)) {
                 val late = SystemClock.uptimeMillis() - tickDueAt
@@ -75,7 +75,7 @@ internal object WidgetTicker {
             }
             // While paused nothing moves, and play, pause, snapshot and DJ changes restart the
             // ticker at once, so the comparison with the live state runs less often. While
-            // Spotishit's own screen is in front, the launcher and its widgets are covered, so no
+            // Musify's own screen is in front, the launcher and its widgets are covered, so no
             // progress or lyric moves are sent and the comparison runs at the paused rate too;
             // when the app is hidden the ticker restarts at once (see watchFront).
             val inFront = SpicyPerformance.inFront()
@@ -104,7 +104,7 @@ internal object WidgetTicker {
         val total = WidgetLayoutRules.time(WidgetPlayback.durationMs)
         var wait = Long.MAX_VALUE
         var progressShown = false
-        for ((id, entry) in SpotishitWidgets.drawn) {
+        for ((id, entry) in MusifyWidgets.drawn) {
             var views: RemoteViews? = null
             if (entry.progress) {
                 progressShown = true
@@ -125,7 +125,7 @@ internal object WidgetTicker {
                 val shownKey = entry.key
                 if (WidgetLyricsPages.show(target, entry, frame, full = false)) {
                     views = target
-                    // Timing trace, enabled with: adb shell setprop log.tag.SpotishitWidgets DEBUG
+                    // Timing trace, enabled with: adb shell setprop log.tag.MusifyWidgets DEBUG
                     if (entry.key != shownKey && Log.isLoggable(TAG, Log.DEBUG)) {
                         Log.d(TAG, "lyric key=${entry.key} position=${WidgetPlayback.positionMs} start=${frame?.startMs}")
                     }
@@ -147,10 +147,10 @@ internal object WidgetTicker {
             main.post { update(app) }
             return
         }
-        SpotishitWidgets.attach(app)
-        if (WidgetPlayback.serviceAlive && SpotishitWidgets.drawn.isNotEmpty()) watchScreen(app)
+        MusifyWidgets.attach(app)
+        if (WidgetPlayback.serviceAlive && MusifyWidgets.drawn.isNotEmpty()) watchScreen(app)
         val interactive = runCatching { app.getSystemService(PowerManager::class.java).isInteractive }.getOrDefault(true)
-        val wanted = WidgetPlayback.serviceAlive && interactive && SpotishitWidgets.drawn.isNotEmpty()
+        val wanted = WidgetPlayback.serviceAlive && interactive && MusifyWidgets.drawn.isNotEmpty()
         if (wanted) {
             // A change of state needs the next frame at once, not after the current wait.
             if (!tickerRunning) tickSecond = -1L
@@ -177,7 +177,7 @@ internal object WidgetTicker {
                     stop()
                 } else {
                     WidgetPlayback.capture()
-                    SpotishitWidgets.requestRender(app)
+                    MusifyWidgets.requestRender(app)
                 }
             }
         }

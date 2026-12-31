@@ -50,7 +50,7 @@ data class Recognized(
  * at the first match.
  */
 object Recognizer {
-    private const val TAG = "SpotishitWear"
+    private const val TAG = "MusifyWear"
     private val ATTEMPTS_MS = intArrayOf(5_000, 9_000, 12_000)
 
     sealed interface Outcome {

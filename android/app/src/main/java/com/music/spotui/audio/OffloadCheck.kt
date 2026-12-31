@@ -26,7 +26,7 @@ import androidx.media3.exoplayer.audio.ForwardingAudioOutput
 import androidx.media3.exoplayer.audio.ForwardingAudioOutputProvider
 import com.music.spotui.di.SongPlayer
 
-private const val TAG = "SpotishitAudio"
+private const val TAG = "MusifyAudio"
 
 /**
  * Checks that a song handed to the phone's audio chip (audio offload) is really played by it.
@@ -78,7 +78,7 @@ object OffloadCheck {
         // The processor may sleep as soon as the chip has its data or is paused, which would delay
         // the check and the end of the pause.
         private val awake = app.getSystemService(PowerManager::class.java)
-            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Musicfy:offload")
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Musify:offload")
             .apply { setReferenceCounted(false) }
 
         private val renew = Runnable {

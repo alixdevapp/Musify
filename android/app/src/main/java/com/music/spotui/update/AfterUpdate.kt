@@ -29,7 +29,7 @@ class AfterUpdate : BroadcastReceiver() {
         if (intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         val app = context.applicationContext
         val result = goAsync()
-        Workers.background("spotishit-after-update").execute {
+        Workers.background("musify-after-update").execute {
             try {
                 AppUpdate.clean(app)
                 Lang.init(app)

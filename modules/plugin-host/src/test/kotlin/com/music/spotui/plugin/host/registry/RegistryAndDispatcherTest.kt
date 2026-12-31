@@ -971,7 +971,7 @@ class RegistryAndDispatcherTest {
             timeoutConfig = timeoutConfig,
         )
 
-        val stagingDir = kotlin.io.path.createTempDirectory("spotishit-dl-test").toFile()
+        val stagingDir = kotlin.io.path.createTempDirectory("musify-dl-test").toFile()
         try {
             val progressSeen = mutableListOf<Long>()
             val outcome = dispatcher.startDownload(
@@ -1045,7 +1045,7 @@ class RegistryAndDispatcherTest {
             deviceConditionsProvider = conditions,
             timeoutConfig = HostTimeoutConfig(),
         )
-        val stagingDir = kotlin.io.path.createTempDirectory("spotishit-dl-identity").toFile()
+        val stagingDir = kotlin.io.path.createTempDirectory("musify-dl-identity").toFile()
         try {
             val track = TrackDescriptor("track-identity", title = "Same Song")
 
@@ -1264,7 +1264,7 @@ class RegistryAndDispatcherTest {
                             displayName = "NoteBurner",
                             versionName = "1.0.0",
                             versionCode = 1L,
-                            author = "Musicfy Contributors",
+                            author = "Musify Contributors",
                             description = "Test fixture",
                             apiVersion = PluginContract.API_VERSION,
                             minHostApiVersion = PluginContract.MIN_SUPPORTED_HOST_API_VERSION,

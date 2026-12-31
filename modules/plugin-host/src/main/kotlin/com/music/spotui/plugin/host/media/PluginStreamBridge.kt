@@ -310,7 +310,7 @@ class PluginStreamBridge(
     }
 
     companion object {
-        const val FD_URI_SCHEME: String = "spotishit-plugin-fd"
+        const val FD_URI_SCHEME: String = "musify-plugin-fd"
 
         /**
          * True when a URL stream is an HLS playlist (by its MIME type or a `.m3u8` path). Such a
@@ -363,20 +363,20 @@ class PluginStreamBridge(
          * then gives the final length. To be moved into `PluginContract.ExtraKeys` with the next
          * plugin API release.
          */
-        const val EXTRA_PROGRESSIVE_FD: String = "spotishit.progressive_fd"
+        const val EXTRA_PROGRESSIVE_FD: String = "musify.progressive_fd"
 
         /**
          * Long key in `StreamResult.extras`: the most bytes a pipe whose length is not known yet can
          * have. With it the player can seek in the song while it loads (see [LoadingStreamDataSource]).
          */
-        const val EXTRA_LENGTH_AT_MOST: String = "spotishit.length_at_most"
+        const val EXTRA_LENGTH_AT_MOST: String = "musify.length_at_most"
 
         /**
          * Long key in `StreamResult.extras`: the largest range to ask for in one request. A source
          * sets it for a server that sends an open-ended request at about playback speed, so that
          * the player can still build a buffer (see [RangedReadDataSource]).
          */
-        const val EXTRA_RANGE_BYTES: String = "spotishit.range_bytes"
+        const val EXTRA_RANGE_BYTES: String = "musify.range_bytes"
 
         /**
          * The app's HTTP client for streams with [EXTRA_RANGE_BYTES], or null for the player's own.

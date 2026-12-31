@@ -67,7 +67,7 @@ public final class SeekStyle {
 
     private SeekStyle() { }
 
-    static SharedPreferences prefs(Context c) { return c.getSharedPreferences("spotishit_seek_style", 0); }
+    static SharedPreferences prefs(Context c) { return c.getSharedPreferences("musify_seek_style", 0); }
 
     static void init(Context c) {
         if (revision == null) revision = PrimitiveSnapshotStateKt.mutableFloatStateOf(0);

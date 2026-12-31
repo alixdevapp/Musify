@@ -147,7 +147,7 @@ class CatchupStore internal constructor(private val disk: Disk) {
     /** The app's private files. */
     private class PrivateFiles(context: Context) : Disk {
         private val folder = File(context.filesDir, "spotify_catchup")
-        private val writer = Workers.single("SpotishitCatchupStore")
+        private val writer = Workers.single("MusifyCatchupStore")
 
         private fun file(name: String) = AtomicFile(File(folder, name))
 
@@ -181,7 +181,7 @@ class CatchupStore internal constructor(private val disk: Disk) {
     }
 
     companion object {
-        private const val TAG = "SpotishitCatchup"
+        private const val TAG = "MusifyCatchup"
         private const val STATE_FILE = "state.json"
         private const val DRAFT_FILE = "listen.json"
         private const val VERSION = 1

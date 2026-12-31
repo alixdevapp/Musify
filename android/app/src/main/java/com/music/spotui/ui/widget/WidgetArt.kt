@@ -51,7 +51,7 @@ internal data class CoverColors(val top: Int, val bottom: Int, val accent: Int)
  * limits the bitmap memory of one widget update to about one and a half screens.
  */
 internal object WidgetArt {
-    private const val TAG = "SpotishitWidgets"
+    private const val TAG = "MusifyWidgets"
 
     /** Edge of the stored cover of the current track. */
     const val TRACK_PX = 384

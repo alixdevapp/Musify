@@ -107,7 +107,7 @@ unitTestTasks.forEach { (projectPath, task) ->
                 stampFile = layout.buildDirectory.file("changed-tests/$taskName.txt").get().asFile,
             )
             if (testChangedRequested) {
-                inputs.property("spotishit.testSelection", "changed")
+                inputs.property("musify.testSelection", "changed")
                 doFirst(changedTests.selectAction())
             }
             if (!singleTestsRequested) doLast(changedTests.recordAction())
@@ -231,7 +231,7 @@ class ChangedTests(
         java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 
     private companion object {
-        const val NO_TEST = "spotishit.no.changed.Tests"
+        const val NO_TEST = "musify.no.changed.Tests"
         const val LISTED = 12
 
         /** Types and top-level functions a test can name; short function names match too widely. */
