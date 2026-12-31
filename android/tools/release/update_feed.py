@@ -5,7 +5,7 @@ the APKs and this file. Installed apps read it from the release that GitHub mark
 
 Run from android/:  python tools/release/update_feed.py ../out-share/musify-phone-arm64.apk
 """
-import hashlib, json, os, sys
+import hashlib, json, os, re, sys
 
 REPOSITORY = "https://github.com/alixdevapp/Musify"
 
@@ -13,6 +13,8 @@ REPOSITORY = "https://github.com/alixdevapp/Musify"
 def main(apks):
     with open("app/src/main/assets/musify-release", encoding="utf-8") as f:
         version = f.read().strip()
+    if not re.fullmatch(r"\d+(\.\d+){1,3}", version):
+        sys.exit(f"musify-release holds no version number: '{version}'")
     downloads, sums = {}, {}
     for apk in apks:
         name = os.path.basename(apk)
