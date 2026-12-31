@@ -28,9 +28,12 @@ une clé de test et ne peut pas mettre à jour une version déjà installée.
 
 1. Augmenter le numéro dans `android/app/src/main/assets/musify-release` et `versionCode` dans
    `android/app/build.gradle.kts`.
-2. Compiler l'APK, puis lancer depuis `android/` :
-   `python tools/release/update_feed.py ../out-share/musify-phone-arm64.apk`
-3. Publier l'APK et `out-share/update.json` dans une version GitHub dont l'étiquette est `v` suivi du numéro.
+2. Fusionner dans `main`, puis lancer à la main [Publish a version](.github/workflows/release.yml) dans l'onglet
+   Actions. Elle compile, signe et publie l'APK et `update.json`, que les applications installées lisent.
+
+La clé de signature est le secret `MUSIFY_KEYSTORE` du dépôt (le fichier en Base64). Pour publier sans GitHub Actions :
+`tools/release/sign.sh`, puis `tools/release/update_feed.py`, puis joindre les deux fichiers à une version dont
+l'étiquette est `v` suivi du numéro.
 
 ## Reprendre une nouvelle version du projet d'origine
 
