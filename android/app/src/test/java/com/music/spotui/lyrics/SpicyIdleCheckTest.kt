@@ -12,13 +12,16 @@ package com.music.spotui.lyrics
 
 import android.app.Application
 import android.os.Looper
+import com.music.spotui.di.SpotifyWebPlayer
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.util.ReflectionHelpers
 import java.time.Duration
 import java.util.function.BooleanSupplier
 
@@ -30,6 +33,15 @@ import java.util.function.BooleanSupplier
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class SpicyIdleCheckTest {
+
+    /** The check and the web player live as long as the process: other tests can leave a start asked for, or a check that never ran. */
+    @Before
+    fun nothingPlays() {
+        ReflectionHelpers.setField(SpotifyWebPlayer, "playbackRequestedState", false)
+        for (name in listOf("started", "ticking")) {
+            SpicyIdle::class.java.getDeclaredField(name).run { isAccessible = true; setBoolean(null, false) }
+        }
+    }
 
     @Test
     fun checkStopsOnlyWhenNothingPlaysAndNoPageIsOpenOrAskedFor() {

@@ -16,6 +16,12 @@ concurrency:
 jobs:
   test-and-lint:
     runs-on: ubuntu-latest
+    env:
+      # The runner has 16 GB. With the heaps of gradle.properties (12 GB and 6 GB) and the phone and TV
+      # tests side by side, it shuts down in the middle of the tests.
+      GRADLE_FLAGS: >-
+        --stacktrace --max-workers=2 -Pkotlin.daemon.jvmargs=-Xmx3g
+        "-Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,8 +37,12 @@ jobs:
 
       - name: Run unit tests
         working-directory: android
-        run: ./gradlew testLocalFull :app:testTvDebugUnitTest --stacktrace
+        run: eval "./gradlew testLocalFull $GRADLE_FLAGS"
+
+      - name: Run TV unit tests
+        working-directory: android
+        run: eval "./gradlew :app:testTvDebugUnitTest $GRADLE_FLAGS"
 
       - name: Run release lint
         working-directory: android
-        run: ./gradlew :app:lintVitalMobileRelease --stacktrace
+        run: eval "./gradlew :app:lintMobileRelease $GRADLE_FLAGS"

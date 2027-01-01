@@ -165,6 +165,8 @@ public final class ThemeStore {
     private static final String PALETTE_KEY = "palette";
     private static final String AMOLED_KEY = "amoled";
     private static final String SAVED_KEY = "saved";
+    /** The extension colours over which the listener picked colours, as {@link #extensionColors} writes them. */
+    private static final String OVER_KEY = "over_extension";
 
     /** The palette in use. It is replaced as a whole and never changed, as every thread reads it. */
     private static volatile int[] active = DEFAULT.clone();
@@ -199,21 +201,22 @@ public final class ThemeStore {
         } catch (Exception e) {
             colors = DEFAULT.clone();
         }
-        plain = Arrays.equals(colors, DEFAULT) && !hasExtensionColors();
-        if (extensionBackground != null) {
+        boolean extension = hasExtensionColors() && !(c != null && extensionColors().equals(pickedOver(c)));
+        plain = Arrays.equals(colors, DEFAULT) && !extension;
+        if (extension && extensionBackground != null) {
             colors = turns(colors, extensionBackground)
                     ? turned(colors, extensionBackground)
                     : withBackground(colors, extensionBackground);
         }
         // Cards on which the text could not be read keep their own colour.
-        if (extensionSurface != null
+        if (extension && extensionSurface != null
                 && contrast(colors[TEXT], extensionSurface) >= LEAST_CONTRAST) {
             colors[SURFACE] = extensionSurface;
             colors[RAISED] = shade(extensionSurface, 1);
             colors[SOFT] = shade(extensionSurface, 2);
             colors[OUTLINE] = shade(extensionSurface, 3);
         }
-        if (extensionAccent != null) {
+        if (extension && extensionAccent != null) {
             colors[ACCENT] = extensionAccent;
         }
         active = c != null && (amoled(c) || PowerMode.extreme(c)) ? black(colors) : colors;
@@ -223,7 +226,32 @@ public final class ThemeStore {
         return extensionBackground != null || extensionSurface != null || extensionAccent != null;
     }
 
-    /** Shows an extension's colours in place of the listener's; null leaves a colour as it is. */
+    /** The colours of the extension in one text, to tell them from those of another. */
+    private static String extensionColors() {
+        return extensionBackground + " " + extensionSurface + " " + extensionAccent;
+    }
+
+    /** The extension colours that the listener's own replaced, or an empty text. */
+    public static String pickedOver(Context c) {
+        return prefs(c).getString(OVER_KEY, "");
+    }
+
+    /** Puts back what {@link #pickedOver} gave. */
+    public static void pickedOver(Context c, String colors) {
+        prefs(c).edit().putString(OVER_KEY, colors).commit();
+        init(c);
+    }
+
+    /** Whether an extension's colours are shown in place of the listener's. */
+    public static boolean showsExtension(Context c) {
+        return hasExtensionColors() && !extensionColors().equals(pickedOver(c));
+    }
+
+    /**
+     * Shows an extension's colours in place of the listener's; null leaves a colour as it is.
+     * Colours picked while they are shown replace them, until the extension is switched on again
+     * or brings other colours.
+     */
     public static void setExtensionOverlay(
             Context c, Integer background, Integer surface, Integer accent) {
         extensionBackground = background;
@@ -267,6 +295,7 @@ public final class ThemeStore {
                 .edit()
                 .putString(NAME_KEY, name)
                 .putString(PALETTE_KEY, palette)
+                .putString(OVER_KEY, hasExtensionColors() ? extensionColors() : "")
                 .commit();
         init(c);
         return saved;

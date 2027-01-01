@@ -172,6 +172,12 @@ object ExtensionOverlays {
         )
     }
 
+    /** Lets the colours of [bundle] show again, when it brings any, although the listener picked others over them. */
+    fun showColoursAgain(context: Context, bundle: InstalledBundle) {
+        val ui = bundle.manifest.uiStyle ?: return
+        if (ui.accentHex != null || ui.backgroundHex != null || ui.surfaceHex != null) ThemeStore.pickedOver(context, "")
+    }
+
     @JvmStatic
     fun isHidden(partKey: String): Boolean = partKey in _state.value.hiddenParts
 

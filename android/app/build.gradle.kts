@@ -81,7 +81,7 @@ android {
         applicationId = "app.musify.player"
         minSdk = 26
         targetSdk = 34
-        versionCode = 19
+        versionCode = 20
         // The release number, as shown in Settings and in the names of the published APKs.
         versionName = file("src/main/assets/musify-release").readText().trim()
         buildConfigField("String", "SPICY_LYRICS_CLIENT_KEY", "\"$spicyLyricsClientKey\"")
@@ -335,6 +335,8 @@ tasks.named { it.startsWith("ksp") && it.endsWith("Kotlin") }.configureEach {
 tasks.withType<Test>().configureEach {
     maxParallelForks = (Runtime.getRuntime().availableProcessors() / 4).coerceIn(1, 6)
     maxHeapSize = "2g"
+    // Some tests need more background threads than the coroutine pools start on a machine with few cores.
+    jvmArgs("-XX:ActiveProcessorCount=8")
     filter {
         // Waits forever in the plain JVM runner (the store's coroutine gate never opens there);
         // it is left out until the test is rewritten.

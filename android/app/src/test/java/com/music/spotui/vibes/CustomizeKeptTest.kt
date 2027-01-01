@@ -15,6 +15,7 @@ import android.app.Application
 import android.os.Bundle
 import android.os.Parcel
 import androidx.activity.ComponentActivity
+import com.music.spotui.stream.ThemeStore
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -58,6 +59,26 @@ class CustomizeKeptTest {
         assertEquals(Part.SEEK, again.part)
         Editor(again, context).discard()
         assertEquals(own, Appearance.capture(context))
+    }
+
+    /** The colours that are in use already can be picked over those of an extension too, and Undo brings these back. */
+    @Test
+    fun `picked colours show over an extension until Undo`() {
+        val own = Appearance.grow(0xFF3366CC.toInt())
+        val sunset = 0xFFFF9E3D.toInt()
+        Appearance.applyPalette(context, "My own", own)
+        ThemeStore.setExtensionOverlay(context, null, null, sunset)
+        try {
+            val editor = Editor(EditorUi(Appearance.capture(context)), context)
+            editor.colours("My own", own)
+            assertEquals(own, ThemeStore.encode(Appearance.palette()))
+            editor.undo()
+            assertEquals(sunset, Appearance.palette()[ColourMatch.ACCENT])
+            editor.redo()
+            assertEquals(own, ThemeStore.encode(Appearance.palette()))
+        } finally {
+            ThemeStore.clearExtensionOverlay(context)
+        }
     }
 
     @Test

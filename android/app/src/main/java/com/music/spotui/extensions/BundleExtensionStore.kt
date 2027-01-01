@@ -258,6 +258,7 @@ class BundleExtensionStore(
             host.bindingManager.unbind(id)
             host.bindingManager.clearStatus(id)
             withContext(Dispatchers.IO) {
+                ExtensionOverlays.showColoursAgain(appContext, bundle)
                 host.bundleRepository.uninstall(id)
                 // Servers the listener added for the extension go with it.
                 ListenerSites.clear(appContext, id)
@@ -299,6 +300,7 @@ class BundleExtensionStore(
         if (approval != PluginApprovalState.APPROVED_ENABLED && approval != PluginApprovalState.APPROVED_DISABLED) return
         if (enabled) {
             host.trustStore.setEnabled(plugin.packageName, true)
+            host.bundleRepository.findInstalled(id)?.let { ExtensionOverlays.showColoursAgain(appContext, it) }
             LyricsSwitches.extensionChanged(id)
             publishNow()
         } else {
