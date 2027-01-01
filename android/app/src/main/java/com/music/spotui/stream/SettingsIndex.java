@@ -227,6 +227,7 @@ public final class SettingsIndex {
         b.row("Cool down when the phone is hot", PLAYBACK, "thermal heat hot overheating temperature warm throttle battery", playback);
         b.row("Autoplay similar songs", PLAYBACK, "radio keep playing end of list recommendations", playback);
         b.row("Play alongside other audio", PLAYBACK, "mix audio focus duck other apps pause interrupt", playback);
+        b.row("Resume in the car", PLAYBACK, "android auto automatic continue connect vehicle drive start", playback);
         b.page("Podcasts", PODCASTS, "podcast episodes shows podcast speed settings");
         b.row("Podcast speed", PODCASTS, "episode speed faster slower talk", "Podcasts");
         b.row("Headset and car buttons skip", PODCASTS, "skip 15 seconds forward back rewind headphones bluetooth car", "Podcasts");
