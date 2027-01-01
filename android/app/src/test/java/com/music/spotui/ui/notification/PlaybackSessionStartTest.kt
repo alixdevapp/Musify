@@ -61,6 +61,26 @@ class PlaybackSessionStartTest {
         assertFalse(sessionShowsStart(false, Player.STATE_READY, playerPlayWhenReady = false, holdsEarlierSong = true))
     }
 
+    private fun stored(
+        inCar: Boolean = true,
+        otherOutput: Boolean = false,
+        starts: Boolean = false,
+        title: String = "Song",
+        playerIsEmpty: Boolean = true,
+        holdsStoredSong: Boolean = true,
+    ) = sessionShowsStored(inCar, otherOutput, starts, title, playerIsEmpty, holdsStoredSong)
+
+    @Test
+    fun aCarShowsTheStoredSongUntilSomethingStarts() {
+        assertTrue(stored())
+        assertFalse("the phone shows no controls for a song that is only stored", stored(inCar = false))
+        assertFalse("another output reports its own song", stored(otherOutput = true))
+        assertFalse("Play was pressed", stored(starts = true))
+        assertFalse("nothing is stored", stored(title = ""))
+        assertFalse("the player holds a song", stored(playerIsEmpty = false))
+        assertFalse(stored(holdsStoredSong = false))
+    }
+
     @Test
     fun theSongBeingStartedIsTheOnlyItem() {
         val item = MediaItem.Builder().setMediaId("41").build()

@@ -81,7 +81,7 @@ android {
         applicationId = "app.musify.player"
         minSdk = 26
         targetSdk = 34
-        versionCode = 21
+        versionCode = 22
         // The release number, as shown in Settings and in the names of the published APKs.
         versionName = file("src/main/assets/musify-release").readText().trim()
         buildConfigField("String", "SPICY_LYRICS_CLIENT_KEY", "\"$spicyLyricsClientKey\"")
