@@ -167,6 +167,19 @@ internal fun sessionShowsStart(
 ): Boolean = awaitingStart &&
     (playerState == Player.STATE_IDLE || (!playerPlayWhenReady && holdsEarlierSong))
 
+/**
+ * Whether the session reports the stored song, which the player has not loaded, as paused: only
+ * while a car shows the session, and until Play or another choice starts a song on this phone.
+ */
+internal fun sessionShowsStored(
+    inCar: Boolean,
+    otherOutput: Boolean,
+    starts: Boolean,
+    title: String,
+    playerIsEmpty: Boolean,
+    holdsStoredSong: Boolean,
+): Boolean = inCar && !otherOutput && !starts && title.isNotBlank() && playerIsEmpty && holdsStoredSong
+
 /** A timeline of the one song [item] that is being started; [durationMs] is its length when known. */
 @OptIn(UnstableApi::class)
 internal fun startingSongTimeline(item: MediaItem, songId: Int, durationMs: Long): CarQueue.QueueTimeline {
