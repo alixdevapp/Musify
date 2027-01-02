@@ -37,7 +37,7 @@ import org.robolectric.util.ReflectionHelpers
 @Config(sdk = [34], application = android.app.Application::class)
 class CarStoredSongTest {
     private val state = CurrentSongState()
-    private val song = SongsModel(41, "Song", "Album", "Singer", "", "stored song", durationMs = 200_000)
+    private val song = SongsModel(41, "Song", "Album", "Singer", "cover", "stored song", durationMs = 200_000)
     private lateinit var exo: ExoPlayer
     private lateinit var service: PlaybackService
     private lateinit var session: Player
@@ -50,7 +50,7 @@ class CarStoredSongTest {
         ReflectionHelpers.setField(SongPlayer, "appCtx", RuntimeEnvironment.getApplication())
         SongPlayer.bindState(state)
         state.restoreQueue(listOf(song), null, false, TrackRepeat.OFF, fromSavedSession = true)
-        state.updateSongState("", song.title, song.singer, false, song.id, 0, song.album)
+        state.updateSongState("cover", song.title, song.singer, false, song.id, 0, song.album)
         SongPlayer.setRestorePoint(song.url, 65_000L)
         service = Robolectric.buildService(PlaybackService::class.java).get().apply { currentSongState = state }
         session = PlaybackService::class.java.getDeclaredMethod("wrap", Player::class.java).apply { isAccessible = true }

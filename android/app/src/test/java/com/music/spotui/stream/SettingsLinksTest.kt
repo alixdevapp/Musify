@@ -74,6 +74,8 @@ class SettingsLinksTest {
     @Test
     fun theComputerRowNeedsALinkedComputer() {
         val context = RuntimeEnvironment.getApplication()
+        // Another test may have left a linked computer in this process.
+        DeskStore.all(context).forEach { DeskStore.remove(context, it.pairId) }
         assertNull(find(settings(SavedStateHandle()), "Computer"))
         DeskStore.put(context, LinkedDesk(pairId = "pair", deskId = "desk", name = "PC", key = ""))
         try {

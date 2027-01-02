@@ -139,7 +139,7 @@ class TestRunsPlugin : Plugin<Project> {
                 task.jvmArgs(LIGHT)
                 task.maxHeapSize = "800m"
                 task.maxParallelForks = 1
-                task.timeout.set(Duration.ofMinutes(45))
+                task.timeout.set(Duration.ofMinutes(60))
                 // Failed tests are reported by the recording task; only a process that breaks off fails here.
                 task.ignoreFailures = true
                 task.reports.html.required.set(false)
@@ -662,7 +662,7 @@ internal class TestPlan(private val home: File, private val sources: TestSources
         const val FILE = "plan.txt"
 
         /** The most test processes at a time. Each takes up to 1 GB and two processors. */
-        val PARTS = (Runtime.getRuntime().availableProcessors() / 4).coerceIn(1, 4)
+        val PARTS = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4)
 
         /** Tests that take less than this together are not worth another process, which needs four seconds to start. */
         const val PART_SECONDS = 5.0

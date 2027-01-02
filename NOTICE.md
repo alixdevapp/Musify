@@ -1,6 +1,6 @@
 # Notice
 
-Musify is a modified version of Spotishit 2.3.0 (https://github.com/obeliskbots/spotishit), changed from 31 December 2026 on: name, logo, colours, application id, bottom bar, About page, update check and window, and removal of the cards that invite to follow the original project, of the installed-extensions report and of the unused audiokit.cn stream code. It is distributed under the same licence, the GNU Affero General Public License version 3. The notice of the original project follows.
+Musify is a modified version of Spotishit 2.4.1 (https://github.com/obeliskbots/spotishit), changed from 31 December 2026 on: name, logo, colours, application id, bottom bar, About page, update check and window, and removal of the cards that invite to follow the original project, of the installed-extensions report and of the unused audiokit.cn stream code. It is distributed under the same licence, the GNU Affero General Public License version 3. The notice of the original project follows.
 
 Spotishit is an open-source music player framework for Android. It provides a user interface, a local playback engine, an audio processing pipeline, library and settings management, and a host for independently developed plugins.
 
