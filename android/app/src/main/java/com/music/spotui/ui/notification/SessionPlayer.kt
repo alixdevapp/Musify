@@ -224,12 +224,26 @@ internal class SessionPlayer(base: Player, private val service: PlaybackService)
      * would not play.
      */
     private fun startingTimeline(): CarQueue.QueueTimeline? {
-        if (!SongPlayer.awaitsSong || state.title.value.isBlank()) return null
+        if (state.title.value.isBlank() || !(SongPlayer.awaitsSong || waitsInCar())) return null
         if (!super.getCurrentTimeline().isEmpty) return null
         val songId = state.songId.value
         val item = MediaItem.Builder().setMediaId(songId.toString()).setMediaMetadata(getMediaMetadata()).build()
         return startingSongTimeline(item, songId, getDuration())
     }
+
+    /**
+     * Whether the last song, restored but not loaded, waits for Play while a car is connected. The
+     * session then reports it as its only item, paused where it stopped (see
+     * [SongPlayer.showsPreviousSong]). A car shows nothing for a session without an item.
+     */
+    private fun waitsInCar(): Boolean = sessionShowsStored(
+        inCar = service.carActive,
+        otherOutput = service.showingWeb || SpeakerCast.active,
+        starts = SongPlayer.awaitsSong,
+        title = state.title.value,
+        playerIsEmpty = super.getCurrentTimeline().isEmpty,
+        holdsStoredSong = SongPlayer.showsPreviousSong(),
+    )
 
     /** The timeline the session reports in place of the player's own, or null. */
     private fun sessionTimeline(): CarQueue.QueueTimeline? = carQueueTimeline() ?: startingTimeline()
@@ -538,7 +552,11 @@ internal class SessionPlayer(base: Player, private val service: PlaybackService)
         if (SpeakerCast.active) {
             return if (SpeakerCast.isBuffering()) Player.STATE_BUFFERING else Player.STATE_READY
         }
-        return if (showsStart()) Player.STATE_BUFFERING else super.getPlaybackState()
+        return when {
+            showsStart() -> Player.STATE_BUFFERING
+            waitsInCar() -> Player.STATE_READY
+            else -> super.getPlaybackState()
+        }
     }
 
     override fun getPlayWhenReady(): Boolean {
