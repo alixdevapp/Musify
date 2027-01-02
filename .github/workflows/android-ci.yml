@@ -35,6 +35,33 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      # Robolectric's Android jars (550 MB). Without them every test process downloads them itself, and Maven
+      # Central then refuses some of the downloads; Google's copy of it is asked first. android/build.gradle.kts names the same versions.
+      - name: Keep the Android jars of the tests
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented
+          key: robolectric-jars-4.14.1
+
+      - name: Download the Android jars of the tests
+        run: |
+          cd ~ && mkdir -p .m2/repository/org/robolectric/android-all-instrumented
+          cd .m2/repository/org/robolectric/android-all-instrumented
+          while read -r sum version; do
+            jar="$version/android-all-instrumented-$version.jar"
+            echo "$sum  $jar" | sha256sum --check --status 2>/dev/null && continue
+            mkdir -p "$version"
+            for from in https://maven-central.storage-download.googleapis.com/maven2 https://repo1.maven.org/maven2; do
+              curl -fsSL --retry 3 --retry-max-time 60 -o "$jar" "$from/org/robolectric/android-all-instrumented/$jar" && break
+            done
+            echo "$sum  $jar" | sha256sum --check
+          done <<'JARS'
+          712196356bf61fbcb186f41135c33e6d3416be31543d7be120a33bc898cc1208 8.0.0_r4-robolectric-r1-i7
+          dbb1c88987b54cef3132695a1b4d2f4851ba06286a6fa7d15772f98fd1f0cdf7 9-robolectric-4913185-2-i7
+          3fdac2d463f431c6b8d83b9d0ca739e795de75fffedee648c6761bd4bd864701 14-robolectric-10818077-i7
+          33c2d7cc4186d4605269d5d411fa1818972c5b30a9f70bfbbd3d430b076af52f 15-robolectric-12650502-i7
+          JARS
+
       # The runner has 16 GB. Gradle, the Kotlin compiler and the test processes together need more, and
       # GitHub then ends the job without a message. So compiling and testing take turns.
       - name: Compile the app and its tests
