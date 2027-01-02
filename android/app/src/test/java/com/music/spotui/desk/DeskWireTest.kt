@@ -57,7 +57,7 @@ class DeskWireTest {
 
     @Test
     fun aMessageInPiecesIsPutTogetherWithAPingInBetween() {
-        val wire = wire(frame(1, "Spo".toByteArray(), last = false), frame(9, byteArrayOf(5, 6)), frame(0, "ti".toByteArray(), last = false), frame(0, "shit".toByteArray()))
+        val wire = wire(frame(1, "Mu".toByteArray(), last = false), frame(9, byteArrayOf(5, 6)), frame(0, "si".toByteArray(), last = false), frame(0, "fy".toByteArray()))
         assertEquals("Musify", wire.read()?.text)
         assertArrayEquals(byteArrayOf(0x8a.toByte(), 2, 5, 6), sent.toByteArray())
         assertNull(wire.read())

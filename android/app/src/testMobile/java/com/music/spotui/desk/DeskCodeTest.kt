@@ -35,7 +35,7 @@ class DeskCodeTest {
         assertArrayEquals(secret, code.secret)
         assertEquals("Büro PC", code.name)
         assertEquals("", DeskCode.parse(text)!!.name)
-        assertEquals("Büro PC", DeskCode.parse(" MUSIFY://PC-LINK?s=${DeskCrypto.encode(secret)}&name=B%C3%BCro%20PC\n")!!.name)
+        assertEquals("Büro PC", DeskCode.parse(" SPOTISHIT://PC-LINK?s=${DeskCrypto.encode(secret)}&name=B%C3%BCro%20PC\n")!!.name)
     }
 
     @Test

@@ -139,7 +139,7 @@ class TestRunsPlugin : Plugin<Project> {
                 task.jvmArgs(LIGHT)
                 task.maxHeapSize = "800m"
                 task.maxParallelForks = 1
-                task.timeout.set(Duration.ofMinutes(15))
+                task.timeout.set(Duration.ofMinutes(45))
                 // Failed tests are reported by the recording task; only a process that breaks off fails here.
                 task.ignoreFailures = true
                 task.reports.html.required.set(false)

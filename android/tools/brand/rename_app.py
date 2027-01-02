@@ -29,7 +29,7 @@ KEEP = re.compile(r"""(?x)
   | "spotishit",\ ignoreCase\ =\ true\)\ &&\s+data\.host\.equals\("extension"
   | spotishit-link-                                                     # the link with a computer
   | spotishit:(?:downloaded|drive|cached|dj|smart-) | SMART_ADDRESS\ =\ "spotishit:" | startsWith\("spotishit:"\)
-  | spotishit://(?:pc-link|join) | "spotishit"\ android:host="(?:pc-link|join)"
+  | (?i:spotishit://pc-link) | spotishit://join | "spotishit"\ android:host="(?:pc-link|join)"
   | "spotishit",\ ignoreCase\ =\ true\)\ \|\|\ !uri\.host\.equals\("pc-link"
   | ^\ \ "Open\ Spotishit\ on\ your\ computer[^\n]* | Open\ Spotishit\ on\ your\ computer
   | /spotishit/join | scheme\ ==\ "spotishit"                            # invitations of Listen together

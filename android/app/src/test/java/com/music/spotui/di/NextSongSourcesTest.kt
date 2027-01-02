@@ -108,6 +108,8 @@ class NextSongSourcesTest {
     /** With a refused licence no song of Direct is coming, so the sources behind it are asked as well. */
     @Test
     fun sourcesBehindDirectAreAskedWhileDirectIsDeclined() {
+        // A refusal counts only on a phone on which Direct never started a song.
+        app.getSharedPreferences("musify_direct_device", 0).edit().putBoolean("succeeded", false).commit()
         DirectDeviceVerdict.noteRefusal(app, "track", "license HTTP 403")
         assertEquals(listOf(LOSSLESS, COMPRESSED), next())
     }
