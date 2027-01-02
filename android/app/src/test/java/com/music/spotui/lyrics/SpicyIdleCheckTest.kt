@@ -12,6 +12,7 @@ package com.music.spotui.lyrics
 
 import android.app.Application
 import android.os.Looper
+import com.music.spotui.di.SongPlayer
 import com.music.spotui.di.SpotifyWebPlayer
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -23,6 +24,8 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 import java.time.Duration
+import java.util.ArrayDeque
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.function.BooleanSupplier
 
 /**
@@ -34,14 +37,29 @@ import java.util.function.BooleanSupplier
 @Config(sdk = [34], application = Application::class)
 class SpicyIdleCheckTest {
 
-    /** The check and the web player live as long as the process: other tests can leave a start asked for, or a check that never ran. */
+    /**
+     * Everything the rule looks at is static and may hold what an earlier test class of the same process
+     * left there: a player that plays, or a scheduled check whose message went with that test's queue.
+     */
     @Before
-    fun nothingPlays() {
-        ReflectionHelpers.setField(SpotifyWebPlayer, "playbackRequestedState", false)
-        for (name in listOf("started", "ticking")) {
-            SpicyIdle::class.java.getDeclaredField(name).run { isAccessible = true; setBoolean(null, false) }
-        }
+    fun nothingPlaysAndNoPageIsOpen() {
+        put(SongPlayer::class.java, "player" to null, "boundState" to null, "awaitingStart" to false)
+        put(
+            SpotifyWebPlayer::class.java,
+            "ownsPlaybackState" to false, "rawBrowserPlaying" to false, "playbackRequestedState" to false,
+            "browserVisible" to false, "browserShownForLogin" to false, "geckoSession" to null,
+            "pendingResumeSeekArmed" to false, "shuffleTransportTransitionPending" to false, "pendingCommand" to null,
+        )
+        put(SpicyIdle::class.java, "started" to false, "ticking" to false, "closed" to true, "waking" to false)
+        (read("requests") as AtomicInteger).set(0)
+        (read("queue") as ArrayDeque<*>).clear()
     }
+
+    private fun put(owner: Class<*>, vararg values: Pair<String, Any?>) {
+        for ((name, value) in values) owner.getDeclaredField(name).apply { isAccessible = true }.set(null, value)
+    }
+
+    private fun read(name: String): Any? = SpicyIdle::class.java.getDeclaredField(name).run { isAccessible = true; get(null) }
 
     @Test
     fun checkStopsOnlyWhenNothingPlaysAndNoPageIsOpenOrAskedFor() {
@@ -52,7 +70,7 @@ class SpicyIdleCheckTest {
         assertTrue(SpicyIdle.keepChecking(true, true, true))
     }
 
-    private fun ticking(): Boolean = SpicyIdle::class.java.getDeclaredField("ticking").run { isAccessible = true; getBoolean(null) }
+    private fun ticking(): Boolean = read("ticking") as Boolean
 
     /** With nothing playing and no page, the check runs once and is not scheduled again until playback changes. */
     @Test

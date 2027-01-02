@@ -15,4 +15,5 @@ mod limits;
 mod persistence;
 mod playback;
 mod rooms;
+mod sounds;
 mod websocket;

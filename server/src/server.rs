@@ -3,6 +3,7 @@ use crate::{
     config::*,
     limits::Sources,
     policy::UaPolicy,
+    sounds::Sounds,
     state::{RoomInner, TrackRecord},
     store::Store,
     wire::{self, CodecError, DecodedRequest, pb},
@@ -199,6 +200,7 @@ pub struct Server {
     next_id: AtomicU64,
     shutdown: watch::Sender<bool>,
     pub(crate) http_connections: Semaphore,
+    pub(crate) sounds: Sounds,
     /// Unread bytes of all clients.
     pub unread: Arc<AtomicUsize>,
     /// Codes of rooms that changed or disappeared since the last flush.
@@ -221,6 +223,7 @@ impl Server {
             next_id: AtomicU64::new(1),
             shutdown: watch::Sender::new(false),
             http_connections: Semaphore::new(MAX_HTTP_CONNECTIONS),
+            sounds: Sounds::default(),
             unread: Arc::default(),
             dirty_rooms: Mutex::default(),
             flush_gate: AsyncMutex::default(),
@@ -327,9 +330,9 @@ impl Server {
             MSG_TYPE_REJECT_SUGGESTION => self.reject_suggestion(client, &request).await,
             MSG_TYPE_ROOM_SETTINGS => self.room_settings(client, &request).await,
             MSG_TYPE_GUEST_ACTION => self.guest_action(client, &request).await,
-            MSG_TYPE_CLIENT_CAPABILITIES => {
-                negotiate(client, &request, &mut context, self.config.min_protocol)
-            }
+            MSG_TYPE_PREVIEW_ROOM => self.preview_room(client, &request, &mut context),
+            MSG_TYPE_OFFER_SOUND => self.offer_sound(client, &request, &mut context).await,
+            MSG_TYPE_CLIENT_CAPABILITIES => negotiate(client, &request, &mut context, &self.config),
             other => Err(error(
                 "unknown_message_type",
                 format!("Unknown message type: {other}"),
@@ -423,7 +426,7 @@ fn negotiate(
     client: &Client,
     request: &DecodedRequest,
     context: &mut RequestContext,
-    min_protocol: i32,
+    config: &Config,
 ) -> AppResult {
     let p: pb::ClientCapabilities = request
         .decode_bounded(4, MAX_CLIENT_FEATURES)
@@ -431,7 +434,7 @@ fn negotiate(
     if !p.supports_protobuf {
         return Err(error("unsupported_client", "Protobuf support is required"));
     }
-    if p.protocol < min_protocol {
+    if p.protocol < config.min_protocol {
         return Err(too_old());
     }
     if client.room().is_some() || client.pending_room().is_some() {
@@ -442,6 +445,7 @@ fn negotiate(
     }
     let features = SERVER_FEATURES
         .into_iter()
+        .filter(|feature| *feature != FEATURE_SOUND || config.sound_memory > 0)
         .filter(|feature| p.features.iter().any(|name| name == feature))
         .collect::<Vec<_>>();
     client

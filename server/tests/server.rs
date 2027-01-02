@@ -77,7 +77,10 @@ async fn a_restart_is_announced_and_every_socket_closes_with_1012() {
     capable
         .send(binary(
             "create_room",
-            &pb::CreateRoomPayload { username },
+            &pb::CreateRoomPayload {
+                username,
+                ..Default::default()
+            },
             8,
         ))
         .await
@@ -143,7 +146,10 @@ async fn control_frames_interleave_with_a_fragmented_queue() {
     socket
         .send(binary(
             "create_room",
-            &pb::CreateRoomPayload { username },
+            &pb::CreateRoomPayload {
+                username,
+                ..Default::default()
+            },
             0,
         ))
         .await

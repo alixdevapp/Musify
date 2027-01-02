@@ -362,7 +362,16 @@ async fn room_creation_budget_is_shared_by_source_across_connections() {
     }
     let c = client_from(&s, "creator", UaTier::Allow, source);
     let username = "Creator".into();
-    send(&s, &c, "create_room", pb::CreateRoomPayload { username }).await;
+    send(
+        &s,
+        &c,
+        "create_room",
+        pb::CreateRoomPayload {
+            username,
+            ..Default::default()
+        },
+    )
+    .await;
     error(
         &c,
         "rate_limited",

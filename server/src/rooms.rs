@@ -4,16 +4,19 @@ use crate::{
     lifecycle::{assign_host, deliver_host, pick_deputy},
     playback::{PlaybackEvent, may_send_queue},
     server::{
-        AppResult, Registry, RequestContext, Room, Server, current_room, decode, error,
+        AppError, AppResult, Registry, RequestContext, Room, Server, current_room, decode, error,
         generate_id, generate_room_code, generate_token, host_ready, require_host,
         require_may_host, require_owner, required,
     },
     state::{Member, Notice, RoomInner, RoomState, Seat, Suggestion, TrackRecord, queue_bytes},
-    validation::{clean_name, sanitize_string, sanitize_track},
+    validation::{allowed_picture, clean_name, sanitize_string, sanitize_track},
     wire::{self, DecodedRequest, pb},
 };
 use std::{sync::Arc, time::Instant};
 
+fn room_not_found() -> AppError {
+    error("room_not_found", "Room not found")
+}
 fn required_name(username: &str) -> AppResult<String> {
     required(username, "missing_username", "Username is required")?;
     let username = clean_name(username);
@@ -39,6 +42,7 @@ impl Server {
         require_may_host(client)?;
         let p: pb::CreateRoomPayload = decode(request, "Invalid create room payload")?;
         let username = required_name(&p.username)?;
+        let picture = allowed_picture(p.picture);
         let mut registry = self.registry.write();
         client.require_unaffiliated(
             "Leave the current room before creating another",
@@ -86,12 +90,15 @@ impl Server {
         let room = Room::new(
             room_code.clone(),
             RoomInner {
-                members: vec![Member::new(
-                    user_id.clone(),
-                    username.clone(),
-                    session_token.clone(),
-                    Seat::Online(client.clone()),
-                )],
+                members: vec![Member {
+                    picture,
+                    ..Member::new(
+                        user_id.clone(),
+                        username.clone(),
+                        session_token.clone(),
+                        Seat::Online(client.clone()),
+                    )
+                }],
                 host_id: user_id.clone(),
                 creator: Some(client.source),
                 active_at: self.now_ms(),
@@ -120,6 +127,52 @@ impl Server {
         Ok(())
     }
 
+    /// The room that an invitation leads to.
+    fn room_of_code(&self, client: &Client, code: &str) -> AppResult<Arc<Room>> {
+        required(code, "missing_room_code", "Room code is required")?;
+        let code = sanitize_string(code, MAX_ROOM_CODE_LENGTH).to_ascii_uppercase();
+        required(&code, "invalid_room_code", "Room code is invalid")?;
+        let now = Instant::now();
+        let mut registry = self.registry.write();
+        // Right codes are refused too, otherwise the answer would still tell them apart.
+        if let Some(wait) = registry.wrong_codes.wait(client.source, now) {
+            return Err(error("too_many_codes", "Too many wrong codes").after(wait));
+        }
+        let Some(room) = registry.rooms.get(&code).cloned() else {
+            let _ = registry.wrong_codes.count(client.source, now);
+            return Err(room_not_found());
+        };
+        Ok(room)
+    }
+
+    /// Whose room it is and how many are in it. Whoever has the code could go in and see that too.
+    pub(crate) fn preview_room(
+        &self,
+        client: &Arc<Client>,
+        request: &DecodedRequest,
+        context: &mut RequestContext,
+    ) -> AppResult {
+        let p: pb::PreviewRoomPayload = decode(request, "Invalid preview room payload")?;
+        let room = self.room_of_code(client, &p.room_code)?;
+        let inner = room.inner.read();
+        let owner = match inner.owner_id.as_str() {
+            "" => &inner.host_id,
+            owner => owner,
+        };
+        let Some(host) = inner.member(owner) else {
+            return Err(error("room_invalid", "Room is no longer valid"));
+        };
+        let preview = pb::RoomPreviewPayload {
+            room_code: room.code.clone(),
+            host_name: host.username.clone(),
+            host_picture: host.picture.clone(),
+            people: inner.members.len() as i32,
+        };
+        drop(inner);
+        context.reply(client, MSG_TYPE_ROOM_PREVIEW, &preview);
+        Ok(())
+    }
+
     pub(crate) async fn join_room(
         &self,
         client: &Arc<Client>,
@@ -131,29 +184,13 @@ impl Server {
             "Leave the current room before joining another",
             "You already have a pending join request",
         )?;
-        required(&p.room_code, "missing_room_code", "Room code is required")?;
-        let code = sanitize_string(&p.room_code, MAX_ROOM_CODE_LENGTH).to_ascii_uppercase();
-        required(&code, "invalid_room_code", "Room code is invalid")?;
-        let not_found = || error("room_not_found", "Room not found");
-        let room = {
-            let now = Instant::now();
-            let mut registry = self.registry.write();
-            // Right codes are refused too, otherwise the answer would still tell them apart.
-            if let Some(wait) = registry.wrong_codes.wait(client.source, now) {
-                return Err(error("too_many_codes", "Too many wrong codes").after(wait));
-            }
-            let Some(room) = registry.rooms.get(&code).cloned() else {
-                let _ = registry.wrong_codes.count(client.source, now);
-                return Err(not_found());
-            };
-            room
-        };
+        let room = self.room_of_code(client, &p.room_code)?;
         let _gate = room.sync_gate.lock().await;
         // Before the room, as everywhere: in the other order this and a save could wait for each
         // other for ever.
         let mut registry = self.registry.write();
         if !registry.registered(&room) {
-            return Err(not_found());
+            return Err(room_not_found());
         }
         let mut inner = room.inner.write();
         if inner.members.len() >= MAX_CLIENTS_PER_ROOM {
@@ -175,7 +212,7 @@ impl Server {
             .count(client.source, Instant::now())
             .map_err(|wait| error("rate_limited", "Too many join requests").after(wait))?;
         let user_id = client.fresh_id();
-        client.set_pending(&room, username);
+        client.set_pending(&room, username, allowed_picture(p.picture));
         inner.pending_joins.insert(user_id.clone(), client.clone());
         // An absent host gets the request when it returns or is replaced.
         if let Some(host) = inner.host() {
@@ -213,6 +250,7 @@ impl Server {
             }
             inner.pending_joins.remove(&p.user_id);
             let username = joining.username();
+            let picture = joining.picture();
             joining.set_member(&room, &p.user_id, &username);
             broadcast(
                 inner.online(),
@@ -220,14 +258,18 @@ impl Server {
                 &pb::UserJoinedPayload {
                     user_id: p.user_id.clone(),
                     username: username.clone(),
+                    picture: picture.clone(),
                 },
             );
-            inner.members.push(Member::new(
-                p.user_id.clone(),
-                username,
-                session_token.clone(),
-                Seat::Online(joining.clone()),
-            ));
+            inner.members.push(Member {
+                picture,
+                ..Member::new(
+                    p.user_id.clone(),
+                    username,
+                    session_token.clone(),
+                    Seat::Online(joining.clone()),
+                )
+            });
             inner.active_at = self.now_ms();
             inner.had_company |= inner
                 .creator
@@ -632,6 +674,7 @@ impl Server {
     ) {
         registry.rooms.remove(&room.code);
         self.mark_dirty(room);
+        inner.sounds.clear();
         let kicked = pb::KickedPayload {
             reason: reason.into(),
             code: code.into(),
@@ -702,6 +745,7 @@ pub(crate) fn send_join_request(
             user_id: user_id.into(),
             username: applicant.username(),
             removed_before: inner.removed.contains(&applicant.source),
+            picture: applicant.picture(),
         },
         0,
     );

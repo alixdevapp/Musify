@@ -32,6 +32,7 @@ struct Identity {
     /// Whether a host has seen this ID.
     used: bool,
     username: String,
+    picture: String,
     affiliation: Affiliation,
 }
 
@@ -122,6 +123,7 @@ impl Client {
                 id,
                 used: false,
                 username: String::new(),
+                picture: String::new(),
                 affiliation: Affiliation::None,
             }),
             outbound: Mutex::default(),
@@ -142,6 +144,9 @@ impl Client {
     }
     pub fn username(&self) -> String {
         self.identity.lock().username.clone()
+    }
+    pub(crate) fn picture(&self) -> String {
+        self.identity.lock().picture.clone()
     }
     pub fn room(&self) -> Option<Arc<Room>> {
         match &self.identity.lock().affiliation {
@@ -174,18 +179,18 @@ impl Client {
         }
         identity.id.clone()
     }
-    pub(crate) fn set_pending(&self, room: &Arc<Room>, username: String) {
+    pub(crate) fn set_pending(&self, room: &Arc<Room>, username: String, picture: String) {
         let mut identity = self.identity.lock();
         identity.username = username;
+        identity.picture = picture;
         identity.affiliation = Affiliation::Pending(Arc::downgrade(room));
     }
     pub(crate) fn set_member(&self, room: &Arc<Room>, id: &str, username: &str) {
-        *self.identity.lock() = Identity {
-            id: id.into(),
-            used: true,
-            username: username.into(),
-            affiliation: Affiliation::Member(Arc::downgrade(room)),
-        };
+        let mut identity = self.identity.lock();
+        identity.id = id.into();
+        identity.used = true;
+        identity.username = username.into();
+        identity.affiliation = Affiliation::Member(Arc::downgrade(room));
     }
     pub(crate) fn clear_affiliation(&self) {
         self.identity.lock().affiliation = Affiliation::None;

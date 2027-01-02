@@ -49,6 +49,8 @@ struct SessionRecord {
     /// Missing while the member is connected.
     #[prost(message, optional, tag = "6")]
     disconnected_at: Option<Stamp>,
+    #[prost(string, tag = "100")]
+    picture: String,
 }
 #[derive(Clone, PartialEq, Message)]
 struct StateRecord {
@@ -139,6 +141,7 @@ impl RoomRecord {
                     user_id: member.id.clone(),
                     username: member.username.clone(),
                     disconnected_at: member.away_since().map(Stamp::from_ms),
+                    picture: member.picture.clone(),
                 })
                 .collect(),
             settings: Some(inner.settings),
@@ -171,6 +174,7 @@ impl RoomRecord {
                 let since = away_since(session.disconnected_at.map(|stamp| stamp.ms()));
                 Member {
                     notices: notices.remove(&session.user_id).unwrap_or_default(),
+                    picture: session.picture,
                     ..Member::new(
                         session.user_id,
                         session.username,

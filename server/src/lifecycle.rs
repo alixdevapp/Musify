@@ -32,6 +32,9 @@ pub(crate) fn assign_host(inner: &mut RoomInner, id: String) -> bool {
     inner.last_host_sequence = 0;
     let changed = inner.host_id != id;
     inner.host_id = id;
+    if changed {
+        inner.drop_unfinished_sounds();
+    }
     changed
 }
 /// Announces a changed host, then hands it every request that waits for a decision.

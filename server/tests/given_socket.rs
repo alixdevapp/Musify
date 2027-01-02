@@ -162,7 +162,14 @@ async fn the_rooms_are_saved_before_people_are_waited_for() {
         .unwrap()
         .0;
     let username = "Host".into();
-    let create = common::binary("create_room", &pb::CreateRoomPayload { username }, 1);
+    let create = common::binary(
+        "create_room",
+        &pb::CreateRoomPayload {
+            username,
+            ..Default::default()
+        },
+        1,
+    );
     host.send(create).await.unwrap();
     let made = common::next_message(&mut host).await;
     assert_eq!(made.msg_type, "room_created");

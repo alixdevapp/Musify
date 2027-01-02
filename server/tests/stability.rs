@@ -301,7 +301,16 @@ async fn a_forgotten_room_gives_way_but_never_one_with_company() {
     assert_eq!(gone.collect::<Vec<_>>(), [8]);
     let late = client_from(&s, "late", UaTier::Allow, address(1001));
     let username = "x".into();
-    send(&s, &late, "create_room", pb::CreateRoomPayload { username }).await;
+    send(
+        &s,
+        &late,
+        "create_room",
+        pb::CreateRoomPayload {
+            username,
+            ..Default::default()
+        },
+    )
+    .await;
     assert_eq!(refusal(&late).code, "room_limit_reached");
 }
 

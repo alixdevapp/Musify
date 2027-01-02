@@ -228,12 +228,17 @@ mod tests {
                 username: "Alice".into(),
                 is_host: true,
                 is_connected: true,
+                picture: "https://example.test/p.jpg".into(),
             }],
             settings: Some(pb::RoomSettings {
                 guests_control: true,
                 open_door: false,
             }),
             owner_id: "owner".into(),
+            sounds: vec![pb::SharedSound {
+                track_id: "a".into(),
+                ..Default::default()
+            }],
             ..Default::default()
         };
         let expected = pb::RoomState {

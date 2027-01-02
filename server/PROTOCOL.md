@@ -2,7 +2,7 @@
 
 Three files describe everything that an app needs: `proto/listentogether.proto` (the fields), this file (who sends what, when, and what comes back) and `fixtures/fixtures.json` (examples as JSON and as bytes, used as tests by the server and both apps).
 
-**In short:** one WebSocket for each app. One participant is the *host*: their player decides, and the server passes its reports on to everyone. Everyone plays the songs from their own sources. No sound, account or login ever passes through the server.
+**In short:** one WebSocket for each app. One participant is the *host*: their player decides, and the server passes its reports on to everyone. The host's app can share the file that it plays, and then everyone hears that same recording ([6.5](#65-shared-sound)); otherwise everyone plays the songs from their own sources. No account or login ever passes through the server, and nothing of the sound is written to a disk.
 
 - [1. Connection](#1-connection)
 - [2. Messages and bytes](#2-messages-and-bytes)
@@ -85,8 +85,10 @@ The first message of every connection is `client_capabilities`; the server answe
 | `guest_actions` | Guests can control and remove their own songs | A guest's app without it hides the buttons. If the **host's** app lacks it, the server answers `not_supported`. |
 | `room_settings` | Changed settings arrive | This app gets no `room_settings`; it sees the settings in `RoomState` when it enters |
 | `end_room` | "End room" ends it for everyone | The app offers only "Leave" |
+| `sound` | The host shares the files that it plays, see [6.5](#65-shared-sound). Not in the answer when the server has no memory for it (`SOUND_MEMORY_MB=0`). | Everyone plays from their own sources |
+| `room_preview` | An invitation can show whose room it is | The app asks "Join a Jam?" without a name |
 
-The additions `owner_id`, `temporary`, `removed_before`, `code`, `retry_after_ms`, `isrc`, `explicit` and `added_by` need no feature: an app that does not know them skips them, and one that does not get them sees the default value.
+The additions `owner_id`, `temporary`, `removed_before`, `picture`, `code`, `retry_after_ms`, `isrc`, `explicit` and `added_by` need no feature: an app that does not know them skips them, and one that does not get them sees the default value.
 
 ## 4. Who may send what
 
@@ -98,6 +100,7 @@ The additions `owner_id`, `temporary`, `removed_before`, `code`, `retry_after_ms
 | --- | --- | --- | --- |
 | `client_capabilities` | First | `server_capabilities` | – |
 | `create_room` | In no room | `room_created` | – |
+| `preview_room` | Somebody opened an invitation. Nobody in the room hears of it. | `room_preview`: `host_name`, `host_picture`, `people`. Wrong codes count as with `join_room`. | – |
 | `join_room` | In no room | `ack`, later `join_approved` or `join_rejected` | Host: `join_request` |
 | `reconnect` | In no room, new connection | `reconnected` | All others: `user_reconnected`; perhaps `host_changed` |
 | `leave_room` | Any time. Also withdraws a join request. | `ack` | All others: `user_left`; perhaps `host_changed` |
@@ -123,6 +126,7 @@ The additions `owner_id`, `temporary`, `removed_before`, `code`, `retry_after_ms
 | `approve_suggestion` | After `suggestion_received` | `ack` | The guest: `suggestion_approved`. Without `placed` also everyone: `sync_playback` with `queue_add`. |
 | `reject_suggestion` | After `suggestion_received` | `ack` | The guest: `suggestion_rejected` |
 | `room_settings` | A switch was changed. Always both switches. | `ack` | **Everyone, also the host:** `room_settings` |
+| `offer_sound` | The host's app knows which file it plays for a song, or that it cannot share it. Feature `sound`. | `sound_offered` | **Everyone with the feature, also the host:** `sounds` |
 | `transfer_host` | – | `ack` | Everyone: `host_changed` |
 | `leave_room` with `end_for_all` | "End room" | `ack` | Everyone, also the host: `kicked`, code `ended`. People waiting to be let in: `join_rejected`, code `ended`. |
 
@@ -142,7 +146,7 @@ The additions `owner_id`, `temporary`, `removed_before`, `code`, `retry_after_ms
 | --- | --- |
 | → | `client_capabilities` |
 | ← | `server_capabilities` |
-| → | `create_room` with the chosen name |
+| → | `create_room` with the name and picture of the person's profile |
 | ← | `room_created`: `room_code` for the invitation, `user_id` of the host, `session_token` |
 | → | `playback_action` `change_track` with the current song and the queue, then `play` if it plays |
 | ← | `sync_playback` for each of the two, then its `ack` |
@@ -155,14 +159,15 @@ The additions `owner_id`, `temporary`, `removed_before`, `code`, `retry_after_ms
 
 | Guest | Host |
 | --- | --- |
-| → `join_room` with code and name | |
-| | ← `join_request`: `user_id`, `username`, `removed_before` |
+| → `join_room` with code, name and picture | |
+| | ← `join_request`: `user_id`, `username`, `removed_before`, `picture` |
 | ← `ack` | |
 | (waits) | → `approve_join` |
 | ← `join_approved`: room code, own `user_id`, `session_token`, `state` | ← `user_joined` (all members get it) |
 | | ← `ack` |
 
-- `state` holds everything: people, current song, playing or paused, position, queue, settings.
+- `state` holds everything: people, current song, playing or paused, position, queue, settings, shared sound.
+- `user_joined` names the picture too. A person without a usable picture has none, and the app shows the first letters of the name.
 - Declined: ← `join_rejected`. Its `code` is `declined` (by the host), `ended` (the host has ended the room) or `closed` (the room is over for another reason). The connection stays and can be used again.
 - **Cancel** is `leave_room`. The host gets no message; accepting then gives `join_request_not_found`, or `user_disconnected` if the person has just gone. The host's app simply takes the question away.
 - If the host is away, the request waits and is delivered when they return or another host is chosen.
@@ -276,7 +281,7 @@ An id has at most 200 bytes and no control or invisible characters. Songs with a
 - `track_id` must be the current song, otherwise `stale_track`.
 - **A new song is two messages:** `change_track`, directly followed by `play`. A guest that already plays this song (gapless) does not stop at the first one: it waits for the next message for up to 500 ms.
 - The queue holds the **following** songs, without the current one: the next 200, renewed when fewer than 100 are left.
-- **When to report:** when song, playing or position changes by a press; when the position is more than 40 ms from what the last report predicts; otherwise every 30 s.
+- **When to report:** when song, playing or position changes by a press; when the position is more than 15 ms from what the last report predicts, seen twice in a row; otherwise every 30 s.
 
 ### 6.3 What arrives
 
@@ -292,7 +297,7 @@ A message with a smaller `revision` than one that was already applied is skipped
 
 ### 6.4 Clock and distance
 
-`ping` every 2 s for the first five, then every 30 s. `client_time` is the app's running time (never the wall clock), `sequence` counts up. From the answer, with `received` read from the same running time:
+`ping` eight times 250 ms apart, then every 15 s, so that one answer out of eight is soon a quick one and two slightly different clocks stay together. `client_time` is the app's running time (never the wall clock), `sequence` counts up. From the answer, with `received` read from the same running time:
 
 ```
 round trip = (received - client_time) - (server_send_time - server_receive_time)
@@ -306,6 +311,31 @@ A guest may add its own position (`has_position`, `track_id`, `position`, `posit
 
 `state_hash` (with `has_state_hash`) is the CRC-32 (IEEE) of the id of the current song (or nothing) and a line feed, followed by each id of the queue with a line feed. If the server has another one, `pong.state_mismatch` is true and a `sync_state` follows, at most once in 5 s. The app leaves the number out for 2 s after something has changed, because a change on its way would look like a mistake.
 
+### 6.5 Shared sound
+
+Two apps with other sources play other recordings of a song: another length, another beginning, another loudness. So the host's app shares the **file** that it plays, and the guests' apps play the same one by the same clock. The position, the queue and everything else stay as they are.
+
+| Host | Guest |
+| --- | --- |
+| → `offer_sound`: `track_id`, `size` in bytes, `mime` | |
+| ← `sound_offered`: `track_id`, `sound_id`, `key` | ← `sounds`: every shared song with `track_id`, `sound_id`, `size`, `mime` |
+| `POST /sound/<sound_id>/<piece>/<key>` for each piece, as soon as the app has it | `GET /sound/<sound_id>/<piece>` for the pieces that the player needs |
+
+- The address is that of the server with `https` in place of `wss`. The requests need no header. The long random texts are the permission: an app shows them nowhere, and sends `key` to nobody else.
+- **Pieces** have 262,144 bytes and are numbered from 0; only the last one is shorter. They may come in any order. The host sends the first one, then those from the place that plays on, then the rest.
+- The host offers the song that plays and the next one. `track_id` is compared without `#` and what follows.
+- `size` 0 says: this one cannot be shared. In `sounds` it has an empty `sound_id`, and guests go to their own sources at once. They do the same when nothing is said about a song for 3 s, when a piece answers 404, and when their player has stood still for 5 s. A protected stream is never shared.
+- A new offer for the same song takes the place of the old one, for example when the host's app had to change the source.
+- `sounds` always holds all songs of the room. The server keeps three, and forgets a song that is not finished when another person leads.
+
+| Answer | `GET` | `POST` |
+| --- | --- | --- |
+| 200 | The piece | It is there |
+| 204 | The host's app has not sent it within 20 s. Ask again. | – |
+| 400 | – | The length is wrong, or it took longer than 60 s |
+| 404 | There is no such sound, or no longer | The same, or the wrong key |
+| 503 | The server sends as much as it may. Ask again in a second. | – |
+
 ## 7. Texts and pictures
 
 The server cleans every text before it passes it on, and **the app cleans it again** before showing it. `simulator/rules.mjs` is a short model, and the examples hold inputs and results.
@@ -318,7 +348,7 @@ The server cleans every text before it passes it on, and **the app cleans it aga
 
 A name that is empty afterwards is refused with `invalid_username`. Two people may have the same name; only `user_id` tells them apart. A name is never put into a translated sentence without isolating its direction, and never treated as HTML or as a link.
 
-**Pictures** (`thumbnail`) are only passed on if they match `^https://i\.scdn\.co/image/[0-9a-f]{32,64}$`; everything else becomes empty. The app checks the same before loading, because a host could otherwise learn the addresses of the guests, and does not follow a redirect to another host. Without a picture the app takes the one of its own match.
+**Pictures** (`thumbnail` of a song, `picture` of a person) are only passed on if they match `^https://i\.scdn\.co/image/[0-9a-f]{32,64}$`; everything else becomes empty. The app checks the same before loading, because a host could otherwise learn the addresses of the guests, and does not follow a redirect to another host. Without a picture the app takes the one of its own match.
 
 `isrc` is passed on if it has 12 capital letters and digits, `explicit` if it is 1 or 2, `added_by` if it looks like a `user_id`.
 
@@ -343,6 +373,8 @@ A name that is empty afterwards is refused with `invalid_username`. Two people m
 | `request_sync` | Once in 5 s | `sync_rate_limited` |
 | `reconnect` for one seat | 20 a minute | `rate_limited` |
 | A room in which nobody does anything | 12 hours | `kicked` with code `closed` |
+| Shared sound | 80 MiB for a song, 3 songs in a room, 320 MiB in all rooms, half of that for one address | `sound_refused`, `sound_busy`; everyone is told that the song is not shared |
+| What all guests together may fetch | 256 MiB at once, 4 MiB a second in the long run. New songs are refused earlier. | 503; `sound_busy` |
 
 An address is a whole IPv4 address, or the first 64 bits of an IPv6 address (48 where rooms or connections are given up). People behind one connection count together.
 
@@ -389,6 +421,7 @@ An address is a whole IPv4 address, or the first 64 bits of an IPv6 address (48 
 | `not_supported` | The host's app cannot do this | Hides the button |
 | `host_unavailable` | The host is away at this moment | Nothing; the button can be pressed again |
 | `not_guest` | The host sent `guest_action` | Uses `playback_action` |
+| `sound_refused`, `sound_busy` | The file is too large or of an unknown kind; there is no room for it at the moment | Nothing; the guests use their own sources |
 
 ## 10. The examples
 

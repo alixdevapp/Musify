@@ -3,7 +3,9 @@
 Musify is a modified version of Spotishit (AGPL-3.0). What keeps the old name:
   - copyright headers, licence files and NOTICE.md, which the licence protects;
   - web addresses of the original project, such as its extension store;
-  - what extensions rely on: the plugin API library and the keys, actions and link of extensions.
+  - what extensions rely on: the plugin API library and the keys, actions and link of extensions;
+  - what other Spotishit programs rely on: the link with its extension on a computer, and the
+    invitations of "Listen together".
 Run it again after merging a newer Spotishit release.
 
 Run from android/:  python tools/brand/rename_app.py
@@ -25,6 +27,12 @@ KEEP = re.compile(r"""(?x)
   | spotishit://extension | vnd\.spotishit\.extension
   | "spotishit"\ android:host="extension"
   | "spotishit",\ ignoreCase\ =\ true\)\ &&\s+data\.host\.equals\("extension"
+  | spotishit-link-                                                     # the link with a computer
+  | spotishit:(?:downloaded|drive|cached|dj|smart-) | SMART_ADDRESS\ =\ "spotishit:" | startsWith\("spotishit:"\)
+  | (?i:spotishit://pc-link) | spotishit://join | "spotishit"\ android:host="(?:pc-link|join)"
+  | "spotishit",\ ignoreCase\ =\ true\)\ \|\|\ !uri\.host\.equals\("pc-link"
+  | ^\ \ "Open\ Spotishit\ on\ your\ computer[^\n]* | Open\ Spotishit\ on\ your\ computer
+  | /spotishit/join | scheme\ ==\ "spotishit"                            # invitations of Listen together
   | Spotishit-Extension(?:Host|Store) | "spotishit-"\ \+\ BuildConfig
 """, re.S | re.M)
 WORDS = [("com.music.spotishit", "app.musify.player"), ("Spotishit", "Musify"), ("spotishit", "musify"), ("SPOTISHIT", "MUSIFY")]

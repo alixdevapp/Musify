@@ -114,6 +114,28 @@ pub(crate) const QUEUE_BYTES: Allowance = Allowance {
 pub const MAX_DECODED_PAYLOAD_SIZE: usize = 256 * 1024;
 pub const MAX_GUEST_PAYLOAD_SIZE: usize = 32 * 1024;
 pub const MAX_CLIENT_FEATURES: usize = 32;
+/// Sound goes in pieces of this size, only the last one is shorter. The apps count with it too.
+pub const SOUND_PIECE_BYTES: usize = 256 * 1024;
+/// A song of five minutes without loss needs about 35 MB.
+pub const MAX_SOUND_BYTES: usize = 80 * 1024 * 1024;
+/// The song that plays, the next one, and the last one for those who are a little behind.
+pub const MAX_SOUNDS_PER_ROOM: usize = 3;
+/// Memory for the sound of all rooms. Without room for one, its guests use their own sources.
+pub const SOUND_MEMORY: usize = 320 * 1024 * 1024;
+pub const SOUND_WAIT: Duration = Duration::from_secs(20);
+pub const SOUND_LOOK_INTERVAL: Duration = Duration::from_secs(2);
+pub const SOUND_UPLOAD_TIMEOUT: Duration = Duration::from_secs(60);
+pub const MAX_WAITING_FOR_SOUND: usize = 300;
+/// What all guests together may fetch, so that the connection of the server stays free for the
+/// messages. New songs are refused long before the ones that play are.
+pub(crate) const SOUND_BYTES: Allowance = Allowance {
+    at_once: 256 * 1024 * 1024,
+    per_second: 4 * 1024 * 1024,
+};
+pub(crate) const SOUND_OFFERS: Allowance = Allowance {
+    at_once: 96 * 1024 * 1024,
+    ..SOUND_BYTES
+};
 pub const SEND_QUEUE_CAPACITY: usize = 512;
 /// With this many unread messages the host gets no more requests of guests and strangers, so that
 /// they cannot push the host out.
@@ -197,6 +219,11 @@ pub const MSG_TYPE_SERVER_RESTARTING: &str = "server_restarting";
 pub const MSG_TYPE_SUGGESTION_SUBMITTED: &str = "suggestion_submitted";
 pub const MSG_TYPE_ROOM_SETTINGS: &str = "room_settings";
 pub const MSG_TYPE_GUEST_ACTION: &str = "guest_action";
+pub const MSG_TYPE_PREVIEW_ROOM: &str = "preview_room";
+pub const MSG_TYPE_ROOM_PREVIEW: &str = "room_preview";
+pub const MSG_TYPE_OFFER_SOUND: &str = "offer_sound";
+pub const MSG_TYPE_SOUND_OFFERED: &str = "sound_offered";
+pub const MSG_TYPE_SOUNDS: &str = "sounds";
 pub const FEATURE_REQUEST_ID: &str = "request_id";
 pub const FEATURE_ORIGIN_TAG: &str = "origin_tag";
 pub const FEATURE_DRIFT_REPORT: &str = "drift_report";
@@ -210,6 +237,8 @@ pub const FEATURE_UPDATE_TRACK: &str = "update_track";
 pub const FEATURE_GUEST_ACTIONS: &str = "guest_actions";
 pub const FEATURE_ROOM_SETTINGS: &str = "room_settings";
 pub const FEATURE_END_ROOM: &str = "end_room";
+pub const FEATURE_SOUND: &str = "sound";
+pub const FEATURE_ROOM_PREVIEW: &str = "room_preview";
 pub const ACTION_PLAY: &str = "play";
 pub const ACTION_PAUSE: &str = "pause";
 pub const ACTION_SEEK: &str = "seek";
@@ -226,7 +255,7 @@ pub const ACTION_QUEUE_CLEAR: &str = "queue_clear";
 pub const ACTION_SYNC_QUEUE: &str = "sync_queue";
 pub const ACTION_SET_VOLUME: &str = "set_volume";
 pub const ACTION_UPDATE_TRACK: &str = "update_track";
-pub const SERVER_FEATURES: [&str; 13] = [
+pub const SERVER_FEATURES: [&str; 15] = [
     FEATURE_REQUEST_ID,
     FEATURE_ORIGIN_TAG,
     FEATURE_DRIFT_REPORT,
@@ -240,6 +269,8 @@ pub const SERVER_FEATURES: [&str; 13] = [
     FEATURE_GUEST_ACTIONS,
     FEATURE_ROOM_SETTINGS,
     FEATURE_END_ROOM,
+    FEATURE_SOUND,
+    FEATURE_ROOM_PREVIEW,
 ];
 
 #[derive(Clone, Debug)]
@@ -251,6 +282,8 @@ pub struct Config {
     pub ua_policy_file: PathBuf,
     /// The oldest version of the protocol that is served. 0 also serves clients without a version.
     pub min_protocol: i32,
+    /// Bytes for the sound of all rooms. 0 switches the feature off.
+    pub sound_memory: usize,
     pub header_timeout: Duration,
     pub ping_interval: Duration,
 }
@@ -294,6 +327,13 @@ impl Config {
                     .parse()
                     .map_err(|e| ConfigError(format!("invalid MIN_PROTOCOL {version:?}: {e}")))?,
                 None => 0,
+            },
+            sound_memory: match non_empty("SOUND_MEMORY_MB") {
+                Some(size) => size
+                    .parse::<usize>()
+                    .map_err(|e| ConfigError(format!("invalid SOUND_MEMORY_MB {size:?}: {e}")))?
+                    .saturating_mul(1024 * 1024),
+                None => SOUND_MEMORY,
             },
             header_timeout: HEADER_TIMEOUT,
             ping_interval: PING_INTERVAL,

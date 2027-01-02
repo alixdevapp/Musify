@@ -132,7 +132,10 @@ pub async fn create(s: &Server, host: &Arc<Client>) -> pb::RoomCreatedPayload {
         s,
         host,
         MSG_TYPE_CREATE_ROOM,
-        pb::CreateRoomPayload { username },
+        pb::CreateRoomPayload {
+            username,
+            ..Default::default()
+        },
     )
     .await;
     typed(host, MSG_TYPE_ROOM_CREATED)
@@ -141,6 +144,7 @@ pub async fn ask_to_join(s: &Server, guest: &Arc<Client>, room: &Room) {
     let p = pb::JoinRoomPayload {
         room_code: room.code.to_lowercase(),
         username: " Guest ".into(),
+        ..Default::default()
     };
     send(s, guest, MSG_TYPE_JOIN_ROOM, p).await;
 }

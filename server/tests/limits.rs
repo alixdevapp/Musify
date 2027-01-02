@@ -42,6 +42,7 @@ async fn try_code(s: &Server, c: &Arc<Client>, room_code: &str) -> pb::ErrorPayl
     let p = pb::JoinRoomPayload {
         room_code: room_code.into(),
         username: "x".into(),
+        ..Default::default()
     };
     send(s, c, "join_room", p).await;
     refusal(c)
@@ -103,6 +104,7 @@ async fn remembering_addresses_has_an_end() {
             pb::JoinRoomPayload {
                 room_code: "AAAAAAAA".into(),
                 username: "x".into(),
+                ..Default::default()
             },
         )
         .await;
@@ -142,6 +144,7 @@ async fn one_address_cannot_fill_the_server_with_rooms() {
             "create_room",
             pb::CreateRoomPayload {
                 username: "x".into(),
+                ..Default::default()
             },
         )
         .await;
@@ -177,6 +180,7 @@ async fn the_server_has_room_for_300_rooms() {
         "create_room",
         pb::CreateRoomPayload {
             username: "x".into(),
+            ..Default::default()
         },
     )
     .await;
@@ -313,6 +317,7 @@ async fn a_token_gives_one_seat_and_the_older_connection_learns_why_it_ends() {
             "create_room",
             &pb::CreateRoomPayload {
                 username: "Anna".into(),
+                ..Default::default()
             },
             1,
         ))
@@ -415,6 +420,7 @@ async fn an_unfinished_message_cannot_hold_much_memory() {
             "create_room",
             &pb::CreateRoomPayload {
                 username: "Anna".into(),
+                ..Default::default()
             },
             1,
         ))
@@ -591,6 +597,7 @@ async fn names_and_titles_arrive_clean_everywhere() {
         pb::JoinRoomPayload {
             room_code: f.room.code.clone(),
             username: evil.into(),
+            ..Default::default()
         },
     )
     .await;
@@ -681,6 +688,7 @@ async fn names_that_are_only_spaces_and_shapes_nobody_sees_are_refused() {
             "create_room",
             pb::CreateRoomPayload {
                 username: username.into(),
+                ..Default::default()
             },
         )
         .await;
@@ -831,6 +839,7 @@ async fn random_bytes_and_messages_in_the_wrong_order_never_end_the_server() {
         let mut payload = match random() % 4 {
             0 => pb::CreateRoomPayload {
                 username: "Anna".into(),
+                ..Default::default()
             }
             .encode_to_vec(),
             1 => pb::PlaybackActionPayload {
@@ -849,6 +858,7 @@ async fn random_bytes_and_messages_in_the_wrong_order_never_end_the_server() {
                     .cloned()
                     .unwrap_or_default(),
                 username: "Bo".into(),
+                ..Default::default()
             }
             .encode_to_vec(),
             _ => (0..random() % 40).map(|_| random() as u8).collect(),

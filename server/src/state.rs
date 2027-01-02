@@ -3,6 +3,7 @@ use crate::{
     config::*,
     limits::{Spent, Used},
     server::{AppResult, error},
+    sounds::Shared,
     validation::sanitize_track,
     wire::pb,
 };
@@ -176,6 +177,8 @@ pub enum Seat {
 pub struct Member {
     pub id: String,
     pub username: String,
+    /// Address of the profile picture, or empty.
+    pub picture: String,
     pub token: String,
     pub seat: Seat,
     pub notices: Vec<Notice>,
@@ -192,6 +195,7 @@ impl Member {
         Self {
             id,
             username,
+            picture: String::new(),
             token,
             seat,
             notices: Vec::new(),
@@ -238,6 +242,8 @@ pub struct RoomInner {
     pub last_host_sequence: u64,
     /// Revision of the latest `change_track`.
     pub track_revision: u64,
+    /// What the host shares of the latest songs. Never saved.
+    pub sounds: Vec<Shared>,
 }
 impl RoomInner {
     pub fn member(&self, id: &str) -> Option<&Member> {
@@ -283,6 +289,7 @@ impl RoomInner {
                 username: member.username.clone(),
                 is_host: member.id == self.host_id,
                 is_connected: member.client().is_some(),
+                picture: member.picture.clone(),
             })
             .collect()
     }

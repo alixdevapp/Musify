@@ -42,11 +42,13 @@ data class CatalogPublisher(
 )
 
 /**
- * Revoked signing keys and bundle SHA-256 hashes declared under `revoked` in a v2 catalog.
+ * Revoked signing keys, bundle SHA-256 hashes and extension ids declared under `revoked` in a v2
+ * catalog. The ids are for extensions of other developers, which the catalog itself does not list.
  */
 data class CatalogRevocations(
     val keys: Set<String> = emptySet(),
     val bundles: Set<String> = emptySet(),
+    val ids: Set<String> = emptySet(),
 )
 
 /**
@@ -432,7 +434,7 @@ object ExtensionCatalogClient {
             .map { it.lowercase(Locale.ROOT) }
             .filter { it.isNotEmpty() }
             .toSet()
-        return CatalogRevocations(keys = keys, bundles = bundles)
+        return CatalogRevocations(keys, bundles, ids = readStringList(obj.optJSONArray("ids")).toSet())
     }
 
     private fun readStringList(array: JSONArray?): List<String> {
