@@ -614,6 +614,7 @@ async fn old_apps_are_told_to_update() {
         "create_room",
         pb::CreateRoomPayload {
             username: "A".into(),
+            ..Default::default()
         },
     )
     .await;

@@ -151,7 +151,10 @@ async fn full_rooms_in_which_nobody_reads() {
     for room in 1..=ROOMS {
         let mut host = program.connect(room).await;
         let username = "Host".into();
-        let create = pb::CreateRoomPayload { username };
+        let create = pb::CreateRoomPayload {
+            username,
+            ..Default::default()
+        };
         host.send(binary("create_room", &create, 1)).await.unwrap();
         let made: pb::RoomCreatedPayload = answer(&mut host, "room_created")
             .await
@@ -162,6 +165,7 @@ async fn full_rooms_in_which_nobody_reads() {
             let join = pb::JoinRoomPayload {
                 room_code: made.room_code.clone(),
                 username: "Guest".into(),
+                ..Default::default()
             };
             guest.send(binary("join_room", &join, 1)).await.unwrap();
             let asks: pb::JoinRequestPayload = answer(&mut host, "join_request")

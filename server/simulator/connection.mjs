@@ -17,7 +17,7 @@ import { pack, unpack } from "./wire.mjs";
 
 export const FEATURES = [
   "request_id", "origin_tag", "drift_report", "desync_canary", "server_restarting", "suggestion_ack", "replace_queue",
-  "host_sequence", "track_revision", "update_track", "guest_actions", "room_settings", "end_room",
+  "host_sequence", "track_revision", "update_track", "guest_actions", "room_settings", "end_room", "sound", "room_preview",
 ];
 export const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 let lastRequest = 0;

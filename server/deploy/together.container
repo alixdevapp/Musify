@@ -31,9 +31,10 @@ DropCapability=all
 NoNewPrivileges=true
 PidsLimit=64
 # The largest load that strangers can make needs about 250 MB with the database, which lies in
-# memory, and the buffers of the connections. The same number twice means: nothing is swapped to a
-# disk. Quadlet knows a key of its own for the first only since Podman 5.6.
-PodmanArgs=--memory=512m --memory-swap=512m --cpus=1
+# memory, and the buffers of the connections, and 320 MB for shared sound (SOUND_MEMORY_MB, 0
+# switches that off). The same number twice means: nothing is swapped to a disk. Quadlet knows a key
+# of its own for the first only since Podman 5.6.
+PodmanArgs=--memory=1g --memory-swap=1g --cpus=1
 Ulimit=nofile=4096:4096
 # No picture of the memory on a disk after a fault. The program asks for the same.
 Ulimit=core=0:0

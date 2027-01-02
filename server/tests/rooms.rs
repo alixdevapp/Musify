@@ -110,6 +110,7 @@ async fn room_validation_affiliation_and_pending_error_precedence() {
         "create_room",
         pb::CreateRoomPayload {
             username: "\0\u{1} ".into(),
+            ..Default::default()
         },
     )
     .await;
@@ -126,6 +127,7 @@ async fn room_validation_affiliation_and_pending_error_precedence() {
         "create_room",
         pb::CreateRoomPayload {
             username: "Other".into(),
+            ..Default::default()
         },
     )
     .await;
@@ -141,6 +143,7 @@ async fn room_validation_affiliation_and_pending_error_precedence() {
         pb::JoinRoomPayload {
             username: "Other".into(),
             room_code: created.room_code.clone(),
+            ..Default::default()
         },
     )
     .await;
@@ -187,6 +190,7 @@ async fn room_validation_affiliation_and_pending_error_precedence() {
             pb::JoinRoomPayload {
                 username: name.into(),
                 room_code: code.into(),
+                ..Default::default()
             },
         )
         .await;
@@ -200,6 +204,7 @@ async fn room_validation_affiliation_and_pending_error_precedence() {
         pb::JoinRoomPayload {
             username: "Guest".into(),
             room_code: created.room_code.clone(),
+            ..Default::default()
         },
     )
     .await;
@@ -211,6 +216,7 @@ async fn room_validation_affiliation_and_pending_error_precedence() {
         pb::JoinRoomPayload {
             username: "Guest".into(),
             room_code: created.room_code,
+            ..Default::default()
         },
     )
     .await;
@@ -225,6 +231,7 @@ async fn room_validation_affiliation_and_pending_error_precedence() {
         "create_room",
         pb::CreateRoomPayload {
             username: "Guest".into(),
+            ..Default::default()
         },
     )
     .await;
@@ -440,6 +447,7 @@ async fn moderation_truncates_utf8_and_applies_sanitized_defaults() {
             pb::JoinRoomPayload {
                 room_code: room.code.clone(),
                 username: "Pending".into(),
+                ..Default::default()
             },
         )
         .await;
@@ -1259,6 +1267,7 @@ async fn room_capacity_error_does_not_create_membership_or_token() {
         "create_room",
         pb::CreateRoomPayload {
             username: "Candidate".into(),
+            ..Default::default()
         },
     )
     .await;
@@ -1748,6 +1757,7 @@ async fn concurrent_room_creation_claims_one_affiliation_and_leaves_one_room() {
                 "create_room",
                 pb::CreateRoomPayload {
                     username: "Candidate".into(),
+                    ..Default::default()
                 },
             )
             .await;
@@ -1781,4 +1791,36 @@ async fn concurrent_room_creation_claims_one_affiliation_and_leaves_one_room() {
     assert_eq!((created, rejected), (1, 7));
     assert_eq!(s.registry.read().rooms.len(), 1);
     assert_eq!(s.registry.read().tokens.len(), 1);
+}
+
+#[tokio::test]
+async fn an_invitation_shows_whose_room_it_is_and_wrong_codes_count() {
+    let s = server();
+    let (host, stranger) = (
+        client(&s, "host", UaTier::Allow),
+        client(&s, "stranger", UaTier::Allow),
+    );
+    create(&s, &host).await;
+    drain(&host);
+    let code = host.room().unwrap().code.clone();
+    let look = |room_code: &str| pb::PreviewRoomPayload {
+        room_code: room_code.into(),
+    };
+    send(
+        &s,
+        &stranger,
+        MSG_TYPE_PREVIEW_ROOM,
+        look(&code.to_lowercase()),
+    )
+    .await;
+    let seen: pb::RoomPreviewPayload = typed(&stranger, MSG_TYPE_ROOM_PREVIEW);
+    assert_eq!((seen.room_code, seen.people), (code, 1));
+    assert!(!seen.host_name.is_empty());
+    assert!(drain(&host).is_empty() && stranger.room().is_none());
+    for _ in 0..10 {
+        send(&s, &stranger, MSG_TYPE_PREVIEW_ROOM, look("AAAAAAAA")).await;
+        error(&stranger, "room_not_found", "Room not found");
+    }
+    send(&s, &stranger, MSG_TYPE_PREVIEW_ROOM, look("AAAAAAAA")).await;
+    error(&stranger, "too_many_codes", "Too many wrong codes");
 }

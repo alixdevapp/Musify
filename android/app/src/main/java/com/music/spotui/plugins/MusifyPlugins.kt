@@ -427,7 +427,7 @@ object MusifyPlugins {
                 }
             }
         }
-        ProviderBridge.install(PluginProviderBridge(created))
+        ProviderBridge.install(PluginProviderBridge(created).apply { wakeObservers() })
     }
 
     /**

@@ -28,15 +28,17 @@ const ANNA = "user_0123456789abcdef";
 const BO = "user_fedcba9876543210";
 const SUGGESTION = "sug_00112233445566aa";
 const TOKEN = "5a".repeat(32);
+const SOUND = "c3".repeat(32);
 const CODE = "K7QM2XWP";
 const T = 1798632000000;
 const picture = (n) => "https://i.scdn.co/image/ab67616d0000b273" + n.toString(16).padStart(24, "0");
 const song = { id: A, title: "Never Gonna Give You Up", artist: "Rick Astley", album: "Whenever You Need Somebody", duration: 213573, thumbnail: picture(1), isrc: "GBARL9300135", explicit: 1 };
 const added = { id: X, title: "雪の華 (Live) 😀", artist: "中島美嘉", duration: 345000, suggested_by: "Bo", added_by: BO };
 const second = { ...song, id: A + "#2" };
-const users = [{ user_id: ANNA, username: "Anna", is_host: true, is_connected: true }, { user_id: BO, username: "Bo" }];
-const room = { room_code: CODE, host_id: ANNA, users, current_track: song, is_playing: true, position: 61250, last_update: T, volume: 1, queue: [added, second], revision: 9, queue_title: "Liked Songs", settings: { guests_control: true } };
-const FEATURES = ["request_id", "origin_tag", "drift_report", "desync_canary", "server_restarting", "suggestion_ack", "replace_queue", "host_sequence", "track_revision", "update_track", "guest_actions", "room_settings", "end_room"];
+const users = [{ user_id: ANNA, username: "Anna", is_host: true, is_connected: true, picture: picture(7) }, { user_id: BO, username: "Bo" }];
+const sounds = [{ track_id: A, sound_id: SOUND, size: 31457283, mime: "audio/flac" }, { track_id: B }];
+const room = { room_code: CODE, host_id: ANNA, users, current_track: song, is_playing: true, position: 61250, last_update: T, volume: 1, queue: [added, second], revision: 9, queue_title: "Liked Songs", settings: { guests_control: true }, sounds };
+const FEATURES = ["request_id", "origin_tag", "drift_report", "desync_canary", "server_restarting", "suggestion_ack", "replace_queue", "host_sequence", "track_revision", "update_track", "guest_actions", "room_settings", "end_room", "sound", "room_preview"];
 const manySongs = Array.from({ length: 200 }, (_, i) => ({ id: "spotify:track:" + String(i).padStart(22, "0"), title: `A song with a usual title ${i}`, artist: "Some Artist, Another Artist", album: "An album with a usual name", duration: 200000 + i, thumbnail: picture(i), isrc: "USRC1" + String(1700000 + i), explicit: i % 3 }));
 const manyUsers = Array.from({ length: 100 }, (_, i) => ({ user_id: "user_" + i.toString(16).padStart(16, "0"), username: `${"Ж".repeat(27)}${String(i).padStart(3, "0")}`, is_host: i === 0, is_connected: i % 2 === 0 }));
 
@@ -46,18 +48,20 @@ const LIST = [
   ["say what the app can do", app, "client_capabilities", { supports_protobuf: true, supports_compression: true, client_version: "spotishit 2.4.0", features: FEATURES, protocol: 1 }, 1],
   ["say it on a television", app, "client_capabilities", { supports_protobuf: true, client_version: "spotishit-tv 2.4.0", features: ["request_id"], protocol: 1, guest_only: true }, 1],
   ["what the server can do", server, "server_capabilities", { supports_protobuf: true, supports_compression: true, server_version: "2", features: FEATURES, can_host: true }, 1],
-  ["make a room", app, "create_room", { username: "Anna" }, 2],
+  ["make a room", app, "create_room", { username: "Anna", picture: picture(7) }, 2],
   ["the room is made", server, "room_created", { room_code: CODE, user_id: ANNA, session_token: TOKEN }, 2],
-  ["ask to join", app, "join_room", { room_code: CODE, username: "Bo" }, 3],
+  ["whose room is this?", app, "preview_room", { room_code: CODE }, 38],
+  ["it is hers", server, "room_preview", { room_code: CODE, host_name: "Anna", host_picture: picture(7), people: 2 }, 38],
+  ["ask to join", app, "join_room", { room_code: CODE, username: "Bo", picture: picture(8) }, 3],
   ["done", server, "ack", {}, 3],
-  ["somebody asks to join", server, "join_request", { user_id: BO, username: "Bo" }, 0],
+  ["somebody asks to join", server, "join_request", { user_id: BO, username: "Bo", picture: picture(8) }, 0],
   ["somebody who was removed asks again", server, "join_request", { user_id: BO, username: "Bo", removed_before: true }, 0],
   ["accept", app, "approve_join", { user_id: BO }, 4],
   ["decline", app, "reject_join", { user_id: BO }, 5],
   ["accepted, with the room", server, "join_approved", { room_code: CODE, user_id: BO, session_token: TOKEN, state: room }, 0],
   ["accepted into a new room without songs", server, "join_approved", { room_code: CODE, user_id: BO, session_token: TOKEN, state: { room_code: CODE, host_id: ANNA, users, last_update: T, volume: 1, settings: {} } }, 0],
   ["declined", server, "join_rejected", { reason: "Join request rejected by host", code: "declined" }, 0],
-  ["somebody has joined", server, "user_joined", { user_id: BO, username: "Bo" }, 0],
+  ["somebody has joined", server, "user_joined", { user_id: BO, username: "Bo", picture: picture(8) }, 0],
   ["host: new song and queue", app, "playback_action", { action: "change_track", track_id: A, track_info: song, queue: [added, second], queue_title: "Liked Songs", replace_queue: true, host_sequence: 1 }, 6],
   ["host: plays", app, "playback_action", { action: "play", track_id: A, position: 61250, captured_at_server_time: T, host_sequence: 7 }, 7],
   ["host: paused", app, "playback_action", { action: "pause", track_id: A, position: 61250, captured_at_server_time: T, host_sequence: 8 }, 8],
@@ -97,6 +101,11 @@ const LIST = [
   ["guest: move to the end", app, "guest_action", { action: "move", track_id: B }, 30],
   ["guest: remove my song", app, "guest_action", { action: "remove", track_id: X }, 31],
   ["host: a guest wants to remove a song", server, "guest_action", { action: "remove", track_id: X, user_id: BO, username: "Bo" }, 0],
+  ["host: this is the file", app, "offer_sound", { track_id: A, size: 31457283, mime: "audio/flac" }, 36],
+  ["host: this one cannot be shared", app, "offer_sound", { track_id: B }, 37],
+  ["the key for its pieces", server, "sound_offered", { track_id: A, sound_id: SOUND, key: TOKEN }, 36],
+  ["what is shared", server, "sounds", { sounds }, 0],
+  ["nothing is shared any more", server, "sounds", {}, 0],
   ["hand the room over", app, "transfer_host", { new_host_id: BO }, 32],
   ["another host", server, "host_changed", { new_host_id: BO, new_host_name: "Bo" }, 0],
   ["another host until the first returns", server, "host_changed", { new_host_id: BO, new_host_name: "Bo", temporary: true }, 0],

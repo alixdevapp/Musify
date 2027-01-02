@@ -12,7 +12,7 @@
 ingress:
   # - the rules that are there already
   - hostname: together.example.org
-    path: ^/(ws|health)$
+    path: ^/(ws$|health$|sound/)
     service: http://127.0.0.1:7780
     originRequest:
       connectTimeout: 5s

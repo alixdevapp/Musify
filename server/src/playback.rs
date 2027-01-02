@@ -47,6 +47,7 @@ impl RoomInner {
                 owner_id: self.owner_id.clone(),
                 users: self.users(),
                 settings: Some(self.settings),
+                sounds: self.sound_infos(),
                 ..Default::default()
             },
             state: self.state.live_snapshot(now_ms),

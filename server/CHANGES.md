@@ -76,6 +76,8 @@ Numbers from 100 on; described in PROTOCOL.md.
 | Errors about a damaged record do not quote it | A name could have come into the log |
 | On Linux the program opens no more sockets or connections and starts no program once it listens, and its memory is not written to a disk after a fault | A connection that systemd hands over belongs to the network of the computer, and it can be turned into one to another service there, also from a container without a network |
 | Small receive buffers in the system | Everything that is sent faster than it is read |
+| Shared sound: the host's app puts the file that it plays into memory in pieces, and the guests fetch it with plain requests (`src/sounds.rs`) | Everybody had other sources, so they heard other recordings, which cannot be kept in time |
+| `picture` beside the names of people | The apps show the profile's picture |
 
 The removed marks and who created a room are never saved, because they consist of addresses.
 

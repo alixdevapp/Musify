@@ -35,13 +35,24 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      # The runner has 16 GB. Gradle, the Kotlin compiler and the test processes together need more, and
+      # GitHub then ends the job without a message. So compiling and testing take turns.
+      - name: Compile the app and its tests
+        working-directory: android
+        run: ./gradlew :app:compileMobileQuickUnitTestJavaWithJavac :app:compileTvQuickUnitTestJavaWithJavac --max-workers=2 --stacktrace
+
+      - name: Give the compiler's memory back
+        working-directory: android
+        run: ./gradlew --stop; pkill -f KotlinCompileDaemon || true
+
       - name: Run unit tests
         working-directory: android
-        run: eval "./gradlew testLocalFull $GRADLE_FLAGS"
+        run: ./gradlew testLocalFull testTv --max-workers=2 --stacktrace
 
-      - name: Run TV unit tests
+      - name: Give the tests' memory back
+        if: success()
         working-directory: android
-        run: eval "./gradlew :app:testTvDebugUnitTest $GRADLE_FLAGS"
+        run: ./gradlew --stop; pkill -f KotlinCompileDaemon || true
 
       - name: Run release lint
         working-directory: android

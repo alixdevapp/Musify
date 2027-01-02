@@ -154,7 +154,7 @@ pub fn valid_track_id(id: &str) -> bool {
 
 /// Only pictures of Spotify's picture server. With any other address, a host could learn the
 /// internet addresses of the guests, whose apps load it.
-fn allowed_picture(address: String) -> String {
+pub(crate) fn allowed_picture(address: String) -> String {
     let allowed = address
         .strip_prefix("https://i.scdn.co/image/")
         .is_some_and(|id| {
@@ -162,6 +162,16 @@ fn allowed_picture(address: String) -> String {
                 && id.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
         });
     if allowed { address } else { String::new() }
+}
+/// The kind of a sound file, such as `audio/mp4`.
+pub(crate) fn valid_mime(mime: &str) -> bool {
+    mime.len() <= 64
+        && mime.strip_prefix("audio/").is_some_and(|kind| {
+            !kind.is_empty()
+                && kind
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'-' | b'+'))
+        })
 }
 fn valid_isrc(isrc: String) -> String {
     let valid = isrc.len() == 12

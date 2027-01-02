@@ -1,10 +1,10 @@
-use crate::{config::*, server::Server, websocket};
+use crate::{config::*, server::Server, sounds::Piece, websocket};
 use bytes::Bytes;
 use http::{
     HeaderMap, Method, Request, Response, StatusCode, Uri,
     header::{self, HeaderName, HeaderValue},
 };
-use http_body_util::Full;
+use http_body_util::{BodyExt, Full, Limited};
 use hyper::{body::Incoming, server::conn::http1, service::service_fn};
 use hyper_util::rt::{TokioIo, TokioTimer};
 use std::{
@@ -17,6 +17,8 @@ use tokio::net::{TcpListener, TcpStream};
 use tokio_tungstenite::tungstenite::handshake::derive_accept_key;
 
 type Body = Full<Bytes>;
+
+const SOUND_PATH: &str = "/sound/";
 
 fn response(
     status: StatusCode,
@@ -198,8 +200,8 @@ impl Server {
         let _ = stream.set_nodelay(true);
         let server = self.clone();
         let service = service_fn(move |request| {
-            let response = server.clone().route(request, peer);
-            async move { Ok::<_, Infallible>(response) }
+            let server = server.clone();
+            async move { Ok::<_, Infallible>(server.route(request, peer).await) }
         });
         let connection = http1::Builder::new()
             .timer(TokioTimer::new())
@@ -217,10 +219,15 @@ impl Server {
             }
         }
     }
-    fn route(self: Arc<Self>, request: Request<Incoming>, peer: SocketAddr) -> Response<Body> {
+    async fn route(
+        self: Arc<Self>,
+        request: Request<Incoming>,
+        peer: SocketAddr,
+    ) -> Response<Body> {
         match request.uri().path() {
             "/health" => self.health(),
             "/ws" => self.upgrade(request, peer),
+            path if path.starts_with(SOUND_PATH) => self.serve_sound(request).await,
             _ => plain(StatusCode::NOT_FOUND, "404 page not found\n"),
         }
     }
@@ -231,6 +238,53 @@ impl Server {
             None => (StatusCode::SERVICE_UNAVAILABLE, "{\"status\":\"stuck\"}\n"),
         };
         response(status, "application/json", text)
+    }
+    /// `GET /sound/<sound_id>/<piece>` and `POST /sound/<sound_id>/<piece>/<key>`. Whoever knows the
+    /// long random texts may use them, so nothing of the request is needed that a page would have to
+    /// ask for first.
+    async fn serve_sound(&self, request: Request<Incoming>) -> Response<Body> {
+        if !origin_allowed(&request) {
+            return plain(StatusCode::FORBIDDEN, "Forbidden\n");
+        }
+        let origin = request.headers().get(header::ORIGIN).cloned();
+        let mut response = self.sound_response(request).await;
+        let headers = response.headers_mut();
+        headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+        if let Some(origin) = origin {
+            headers.insert(header::ACCESS_CONTROL_ALLOW_ORIGIN, origin);
+            headers.insert(header::VARY, HeaderValue::from_static("Origin"));
+        }
+        response
+    }
+    async fn sound_response(&self, request: Request<Incoming>) -> Response<Body> {
+        let gone = || plain(StatusCode::NOT_FOUND, "no such sound\n");
+        let path = request.uri().path()[SOUND_PATH.len()..].to_owned();
+        let parts = path.split('/').collect::<Vec<_>>();
+        let index = parts.get(1).and_then(|index| index.parse::<usize>().ok());
+        match (request.method(), parts.as_slice(), index) {
+            (&Method::GET, [id, _], Some(index)) => match self.piece(id, index).await {
+                Piece::Here(piece) => response(StatusCode::OK, "application/octet-stream", piece),
+                Piece::NotYet => plain(StatusCode::NO_CONTENT, ""),
+                Piece::Gone => gone(),
+                Piece::Busy => plain(StatusCode::SERVICE_UNAVAILABLE, "busy\n"),
+            },
+            (&Method::POST, [id, _, key], Some(index)) => {
+                let Some(length) = self.expected_piece(id, index, key) else {
+                    return gone();
+                };
+                let body = Limited::new(request.into_body(), length).collect();
+                let piece = match tokio::time::timeout(SOUND_UPLOAD_TIMEOUT, body).await {
+                    Ok(Ok(body)) => body.to_bytes(),
+                    _ => return plain(StatusCode::BAD_REQUEST, "incomplete\n"),
+                };
+                if self.add_piece(id, index, piece) {
+                    plain(StatusCode::OK, "")
+                } else {
+                    plain(StatusCode::BAD_REQUEST, "incomplete\n")
+                }
+            }
+            _ => gone(),
+        }
     }
     fn upgrade(
         self: Arc<Self>,

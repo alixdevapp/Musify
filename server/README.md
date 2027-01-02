@@ -1,6 +1,6 @@
 # Listen together: the server
 
-A small WebSocket server for rooms in which people hear the same music at the same time. Everyone plays the songs with their own app and from their own sources. The server passes on what plays, where, and what comes next. It carries no sound, needs no account and knows nothing about the services behind the songs.
+A small WebSocket server for rooms in which people hear the same music at the same time. The server passes on what plays, where, and what comes next. The host's app can share the file that it plays, which then waits in memory until the guests have fetched it, so that everyone hears the same recording; otherwise everyone plays the songs from their own sources. The server writes no sound to a disk, needs no account and knows nothing about the services behind the songs.
 
 It is [metroserver](https://github.com/MetrolistGroup/metroserver) by the Metrolist project with the changes that [CHANGES.md](CHANGES.md) lists.
 
@@ -78,7 +78,7 @@ Loads that strangers can make, on Linux, as the kernel counts them for a contain
 | 1,400 connections that send without a break | 39 MB | 90 MB; somebody else gets an answer within 0.6 s |
 | 10,000 half-open connections | 14 MB | 16 MB |
 
-The container therefore gets 512 MB. What gives way first is the processor (one core), then the connection to the internet; the memory stays below its limit.
+With up to 320 MB for shared sound the container therefore gets 1 GB. What gives way first is the processor (one core), then the connection to the internet; the memory stays below its limit.
 
 ## In a container behind a tunnel
 
@@ -106,9 +106,10 @@ Then the rule for the tunnel, `deploy/tunnel.example.yml`, and the file that the
 2. `node simulator/tunnel.mjs wss://together.example.org/ws` says that it is **not** believed when it comes from outside, because the tunnel replaces it. Otherwise people could choose their address, and the limits would count for nobody. Cloudflare answers such a connection itself with HTTP 403, which the program reports as not believed too.
 3. The first line of `journalctl --user -u together` says `Server listening` with the address `127.0.0.1:7780`. Another address, such as `[::]:8080`, means that the socket was not handed over.
 4. `grep Seccomp_filters /proc/$(podman inspect together --format '{{.State.Pid}}')/status` says 2 or more: one filter is Podman's, the other the server's own. The log has no line `The system does not limit what this program may ask for`.
-5. `podman stats --no-stream together` names 512 MB as the limit. A computer that does not hand `memory` over to its users would ignore it and name all of its memory.
+5. `podman stats --no-stream together` names 1 GB as the limit. A computer that does not hand `memory` over to its users would ignore it and name all of its memory.
 6. `podman kill --signal KILL together` while somebody is in a room: the server is back within seconds and the room goes on.
 7. `podman exec` finds no shell, and `podman inspect together --format '{{.HostConfig.NetworkMode}} {{.HostConfig.ReadonlyRootfs}} {{.EffectiveCaps}}'` says `none true []`.
+8. `https://together.example.org/sound/x/0` answers 404 with the text `no such sound`. Without that text it is the tunnel that answers, and no sound gets through.
 
 **Why the tunnel counts as a neighbour:** the kernel notes the address of the other side when a connection arrives at the socket, and the socket stays in the network in which systemd opened it. Which process accepts the connection, and in which network that process lives, makes no difference. Podman's documentation describes the same for [`Network=none`](https://github.com/containers/podman/blob/main/docs/tutorials/socket_activation.md). A test shows it on Linux with a network namespace of its own (`tests/given_socket.rs`).
 
@@ -136,7 +137,7 @@ Then the rule for the tunnel, `deploy/tunnel.example.yml`, and the file that the
 | Windows and Linux (kernel 5.15) | All tests, among them the examples, all limits and random bytes |
 | Linux | A socket handed over as systemd does it, also without a network of its own; what the program gives up by itself; the three loads above |
 | Every order in PROTOCOL.md | `simulator/check.mjs`, 179 comparisons |
-| Fedora with Podman, systemd and a Cloudflare tunnel | The seven checks above, `check.mjs` against the running container, and two rooms over the internet: tunnel ended (everybody back after 5 s) and server killed (after 2 s), and the song went on. The server used 1.6 MB of memory. |
+| Fedora with Podman, systemd and a Cloudflare tunnel | The first seven checks above, `check.mjs` against the running container, and two rooms over the internet: tunnel ended (everybody back after 5 s) and server killed (after 2 s), and the song went on. The server used 1.6 MB of memory. |
 
 ## Licence
 

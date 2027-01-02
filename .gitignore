@@ -21,6 +21,9 @@ build/
 /history/
 /docs/migration/
 /plugins/
+/desktop/
+/desktop-gravify/
+/desktop-gravify-look/
 
 # Private working notes, local device and packaging helpers, and the optional DJ voice model files.
 /AGENTS.md
