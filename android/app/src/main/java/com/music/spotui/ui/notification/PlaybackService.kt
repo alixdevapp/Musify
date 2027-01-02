@@ -42,7 +42,6 @@ import com.google.common.util.concurrent.MoreExecutors
 import com.music.spotui.MainActivity
 import com.music.spotui.audio.dac.DacVolume
 import com.music.spotui.auto.CarConnection
-import com.music.spotui.auto.CarResume
 import com.music.spotui.device.Autoplay
 import com.music.spotui.auto.CarLink
 import com.music.spotui.auto.CarQueue
@@ -133,20 +132,6 @@ class PlaybackService : MediaLibraryService(), PlaybackCommands {
 
     /** Follows whether the phone projects to a car through Android Auto. */
     private var carConnection: CarConnection? = null
-
-    /** Plays the last song again when a car connects. */
-    private val carResume by lazy {
-        CarResume(
-            this,
-            busy = { SongPlayer.playsOrWaits() || getSystemService(android.media.AudioManager::class.java).isMusicActive },
-            play = {
-                if (currentSongState.title.value.isNotBlank()) {
-                    Log.i(TAG_CAR, "The last song goes on in the car")
-                    SongPlayer.play()
-                }
-            },
-        )
-    }
 
     /**
      * Car controllers connected to the session, by [carKey]: in-car Android head units and the
@@ -245,9 +230,10 @@ class PlaybackService : MediaLibraryService(), PlaybackCommands {
         com.music.spotui.connect.RemoteFollow.setPhoneOnly(carActive)
         com.music.spotui.net.RadioUse.inCar = carActive
         SessionAnnouncements.carChanged(carActive)
-        carResume.carChanged(carActive)
         refreshSystemMediaButtons()
         sessionPlayer?.notifyQueueChanged()
+        // The last song is shown, paused, while a car is connected (see SessionPlayer.waitsInCar).
+        sessionPlayer?.startChanged()
     }
 
     /** Carries out what the home screen widgets ask for. */
@@ -1579,7 +1565,6 @@ class PlaybackService : MediaLibraryService(), PlaybackCommands {
         HomeCache.removeRetireListener(carLibrary.dropLists)
         carLibrary.clear()
         carConnection?.release()
-        carResume.release()
         carConnection = null
         com.music.spotui.cast.SpeakerCast.onSessionChange = null
         snapshotWrites?.dispose()

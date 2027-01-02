@@ -15,7 +15,6 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.widget.LinearLayout;
 import com.music.spotui.audio.PlayAlongside;
-import com.music.spotui.auto.CarResume;
 import com.music.spotui.cache.ThermalGuard;
 import com.music.spotui.device.PlayOnOpen;
 import com.music.spotui.di.PlaybackTransitionGuard;
@@ -126,14 +125,6 @@ final class PlaybackPage {
                 "Play now, play next or add to queue",
                 SongTapAsk.enabled(context),
                 (button, checked) -> SongTapAsk.setEnabled(context, checked));
-        // On by default. Musify plays the last song again when Android Auto connects.
-        SettingsKit.switchRow(
-                content,
-                null,
-                "Resume in the car",
-                "",
-                CarResume.enabled(context),
-                (button, checked) -> prefs.edit().putBoolean(CarResume.KEY, checked).apply());
         // On by default. While Android reports that the phone is hot, caching ahead pauses and
         // moving backgrounds stay still; the playing song is not affected.
         SettingsKit.switchRow(
